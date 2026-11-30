@@ -503,9 +503,7 @@ PR：未授权 / 已授权未执行 / <url>（base <目标分支>）| head <hash
 本地 checkpoint 与 closeout 也遵守该参考的精确暂存快照和 Git 事务检查。
 
 每次推送候选分支或更新 PR 前，按 [PR 前本地验证与增量复用](references/pre-pr-local-verification.md)
-执行交付前门禁：清零确定性检查、按影响面选择验证、只复用依赖输入未变的场景证据。它只决定
-交付前还要验证什么，不重复代码审查（由 `code-review` 负责）、提交资格（由
-`code-review-before-commit` 负责）或项目原生验证命令（由项目规则负责）。
+核对全部适用场景、有效复用记录与送审证据。发现本地失败或仍可完成的证据缺项时，进入 [戴明环修复](references/git-delivery.md#64-戴明环修复)。代码审查由 `code-review` 负责，提交资格由 `code-review-before-commit` 负责，原生验证按项目规则执行。
 
 **PR 收口门禁模式**：把评审者实际抓过的静态核对类固化为仓内收口脚本（参考
 QEDAgent `scripts/pr-closeout.mjs`：冲突标记扫描、领域门禁、冻结安装、触及
