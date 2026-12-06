@@ -11,7 +11,7 @@ MAPPING_FILES = {
     "meta-skills": "meta-skill-mapping.yaml",
     "independent-tools": "tool-mapping.yaml",
     "orchestration": "orchestration-mapping.yaml",
-    "task-management": "task-mapping.yaml",
+    "management": "management-mapping.yaml",
 }
 ROOT_MAPPING_DATA = json.loads(ROOT_MAPPING.read_text(encoding="utf-8"))
 DOMAIN_CHILDREN = {

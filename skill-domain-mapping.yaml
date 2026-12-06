@@ -594,9 +594,9 @@
         }
       }
     },
-    "task-management": {
-      "display_name": "任务管理",
-      "responsibility": "以滴答清单为唯一行动面板，路由每日任务与多源任务管家请求",
+    "management": {
+      "display_name": "管理",
+      "responsibility": "路由任务清单、排期呈现和个人数字资料整理",
       "intents": [
         "滴答清单",
         "TickTick",
@@ -609,20 +609,29 @@
         "甘特图",
         "任务时间线",
         "进度可视化",
-        "排期图"
+        "排期图",
+        "整理桌面图标",
+        "整理文件夹",
+        "分类目录编号",
+        "整理浏览器收藏夹"
       ],
-      "entry_path": "task-management/SKILL.md",
-      "routing_source": "task-management/references/task-mapping.yaml",
+      "entry_path": "management/SKILL.md",
+      "routing_source": "management/references/management-mapping.yaml",
       "skills": {
         "dida-task-manager": {
           "skill_name": "dida-task-manager",
           "description": "管理绑定到当前项目的滴答清单：读取、巡检、整理少量里程碑任务，并在明确授权时执行更新。用户提到滴答清单、TickTick、项目任务同步、定时巡检或清单整理时使用。",
-          "path": "task-management/dida-task-manager/SKILL.md"
+          "path": "management/dida-task-manager/SKILL.md"
         },
         "gantt-chart": {
           "skill_name": "gantt-chart",
           "description": "把任务、issue 或项目线渲染成终端甘特图并标注分组与完成状态。用 termaid 渲染 Mermaid gantt 源码，输出纯文本字符图；用于任务时间线、进度可视化、排期图、各组进度查看。只做呈现，不修改任务数据。",
-          "path": "task-management/gantt-chart/SKILL.md"
+          "path": "management/gantt-chart/SKILL.md"
+        },
+        "workspace-organizer": {
+          "skill_name": "workspace-organizer",
+          "description": "整理 Windows 桌面图标、桌面文件和指定文件夹，整理 Chrome 或 Edge 收藏夹，或从书签 HTML 生成可导入的整理版。支持按用途排布图标、带编号的分类目录、预览确认和按批次撤销。用户要求整理桌面、整理下载或项目目录、为分类文件夹统一编号、整理或导出浏览器收藏夹时使用。",
+          "path": "management/workspace-organizer/SKILL.md"
         }
       }
     }

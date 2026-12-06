@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "domain": "task-management",
+  "domain": "management",
   "source_of_truth": true,
   "routes": {
     "dida-task-manager": {
@@ -20,6 +20,14 @@
         "各组进度"
       ],
       "skill_name": "gantt-chart"
+    },
+    "workspace-organizer": {
+      "intent": [
+        "整理桌面图标或桌面文件",
+        "整理文件夹或为分类目录编号",
+        "整理或导出浏览器收藏夹"
+      ],
+      "skill_name": "workspace-organizer"
     }
   },
   "authority_scope": "domain_intent_routing",
