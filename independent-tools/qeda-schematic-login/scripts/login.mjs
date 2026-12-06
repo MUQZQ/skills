@@ -139,7 +139,7 @@ async function runCheck() {
 async function runCaptcha() {
   const account = argValue('account')
   const password = argValue('password', process.env.QEDA_SCHEMATIC_PASSWORD ?? '')
-  if (!password) throw new Error('请通过 QEDA_SCHEMATIC_PASSWORD 提供测试账号密码')
+  if (!password) throw new Error('请通过 QEDA_SCHEMATIC_PASSWORD 提供当前账号的密码')
   const outPath = process.argv.includes('--out') ? argValue('out') : 'qeda-captcha.png'
   const pages = await listPages()
   const page = findPage(pages, true)
@@ -208,11 +208,22 @@ async function runSubmit() {
   })()`)
   if (submitted !== 'submitted') throw new Error('提交失败：' + submitted)
   let portalDenied = false
+  let professionalSelected = false
   const deadline = Date.now() + 25000
   while (Date.now() < deadline) {
     await new Promise(r => setTimeout(r, 700))
     const state = await pageState(evalJs)
     portalDenied ||= state.portalDenied
+    if (!professionalSelected && state.url === SCHEMATIC + '/versionSelect.html') {
+      professionalSelected = await evalJs(`(() => {
+        const choice = [...document.querySelectorAll('.version-button')].find(button =>
+          button.textContent.trim() === '进入专业版' && button.getClientRects().length > 0
+        )
+        if (!choice) return false
+        choice.click()
+        return true
+      })()`)
+    }
     if (!state.login && !state.portalDenied && !state.transitioning && await authenticated(evalJs)) {
       console.log('LOGIN_OK 方枢业务会话已确认')
       ws.close()
