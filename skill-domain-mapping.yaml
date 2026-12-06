@@ -192,6 +192,11 @@
           "description": "检查、设计或按授权更新 Magpie 模型路由，按费用、效率和质量选择模型。适用于 Magpie 的 main/cheap 分组、免费与套餐优先、按量兜底、意图规则、单入口以及主 Agent 和子 Agent 的分工。",
           "path": "independent-tools/magpie-model-routing/SKILL.md"
         },
+        "obs-window-recording": {
+          "skill_name": "obs-window-recording",
+          "description": "通过 OBS Studio 在 Windows 自动录制指定桌面窗口、软件操作教程或产品演示，支持安装版核对、窗口预览、按步骤分段采集、无声素材验收和交接剪辑。用户要求录屏、补录视频镜头、根据指导文档录软件演示或由 Agent 操作并录像时使用。",
+          "path": "independent-tools/obs-window-recording/SKILL.md"
+        },
         "playwright-testing": {
           "skill_name": "playwright-testing",
           "description": "ParamCompare 项目 Playwright 浏览器端到端测试。当用户提到\"浏览器测试\"、\"UI自动化测试\"、\"E2E测试\"、\"页面测试\"、\"Playwright测试\"、\"端到端\"、\"端对端\"、\"测试页面操作\"、\"操作浏览器\"、\"写UI测试\"、\"截图验证\"、\"browser test\"时必须使用。用于编写、运行和调试基于 Playwright 的 NiceGUI 应用浏览器测试，包括 Monaco Editor、AG Grid、Quasar 组件的交互测试。",
@@ -209,8 +214,13 @@
         },
         "qeda-desktop-packaging": {
           "skill_name": "qeda-desktop-packaging",
-          "description": "QEDAgent 旧桌面架构（1030 交付线）Windows 安装包构建、版本号调整与交付核验：desktop:build、目录包、真机验收、VC++/PCB 客户工具暂存、NSIS，以及 asar/模型/帮助/端口/版本号/载荷的逐字节核验。当用户提到打包、出包、重新打包、安装包、NSIS、electron-builder、发行包、交付包、版本号调整、客户工具随包时使用。",
+          "description": "QEDAgent 旧桌面架构（1030 交付线）的 Windows 本地安装包构建、版本号调整与交付核验。仅用于明确指定的旧架构本地打包、本地打包故障排查或旧包核验，覆盖 desktop:build、electron-builder、NSIS 与客户工具随包。",
           "path": "independent-tools/qeda-desktop-packaging/SKILL.md"
+        },
+        "qeda-windows-release-cd": {
+          "skill_name": "qeda-windows-release-cd",
+          "description": "QEDAgent Windows 打包默认使用远端流水线。适用于「打包」「出包」「打个包」、upstream/release1130、DSH 组合安装器、Gitea Actions、Release 与 OBS 交付核验。只有明确指定本地打包才在本机执行构建。",
+          "path": "independent-tools/qeda-windows-release-cd/SKILL.md"
         },
         "qeda-schematic-login": {
           "skill_name": "qeda-schematic-login",

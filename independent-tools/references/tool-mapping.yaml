@@ -29,6 +29,14 @@
       ],
       "skill_name": "magpie-model-routing"
     },
+    "obs-window-recording": {
+      "intent": [
+        "用 OBS 自动录制指定桌面窗口",
+        "根据指导文档录制软件操作或发布演示",
+        "补录无声视频素材并交接剪辑"
+      ],
+      "skill_name": "obs-window-recording"
+    },
     "playwright-testing": {
       "intent": [
         "ParamCompare 浏览器端到端测试"
@@ -51,9 +59,8 @@
     },
     "qeda-desktop-packaging": {
       "intent": [
-        "QEDAgent 桌面安装包构建与交付",
-        "重新打包与版本号调整",
-        "electron-builder/NSIS 打包故障排查"
+        "明确指定在本机打包 QEDAgent 旧桌面架构（1030 交付线）",
+        "旧桌面安装包核验或本地 electron-builder/NSIS 排查"
       ],
       "skill_name": "qeda-desktop-packaging"
     },
@@ -63,6 +70,14 @@
         "实机验收前自动登录"
       ],
       "skill_name": "qeda-schematic-login"
+    },
+    "qeda-windows-release-cd": {
+      "intent": [
+        "QEDAgent 打包、出包或重打，默认使用远端流水线",
+        "upstream release1130、DSH 组合安装器、Gitea Actions 构建与交付",
+        "明确指定本地打包的 DSH 组合安装器"
+      ],
+      "skill_name": "qeda-windows-release-cd"
     },
     "qedai-submit-reimbursement": {
       "intent": [

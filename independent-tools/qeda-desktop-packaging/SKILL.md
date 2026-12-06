@@ -1,17 +1,13 @@
 ---
 name: qeda-desktop-packaging
 description: >
-  QEDAgent 旧桌面架构（1030 交付线）的 Windows 安装包构建、版本号调整与交付核验工作流。
-  当用户提到「打包」「出包」「重新打包」「打个包」「安装包」「NSIS」「electron-builder」
-  「发行包」「交付包」「版本号改成 X」「客户工具随包」「隐藏入口交付」时使用。
-  覆盖 desktop:build、目录包、真机验收、VC++/PCB 客户工具暂存、NSIS 生成，
-  以及 asar/模型/帮助/端口/版本号/载荷的逐字节核验。
+  QEDAgent 旧桌面架构（1030 交付线）的 Windows 本地安装包构建、版本号调整与交付核验。仅用于明确指定的旧架构本地打包、本地打包故障排查或旧包核验，覆盖 desktop:build、electron-builder、NSIS 与客户工具随包。
 ---
 
 # QEDAgent 桌面打包
 
 本 Skill 只负责 QEDAgent 旧桌面架构（`1030release-bugfix` / `release1030package`）的
-Windows 安装包构建与交付核验。DSH/新架构打包、CI 发布、代码评审不在本范围。
+Windows 本地安装包构建与交付核验。本地构建须由用户明确指定。一般出包请求由独立工具域路由到远端打包流程。
 
 权威背景在项目 `docs/development/desktop-distribution.md`；本 Skill 提供可执行的顺序、
 真实命令、坑位和验收清单，不复制该文档的完整论述。
