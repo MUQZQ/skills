@@ -126,7 +126,7 @@ description: 提交代码前的审查选择闸门。用户请求 commit 且未�
 ## 参考文档
 
 - `code-review/SKILL.md`：审查协调、路由和 P0/P1/P2 规则。
-- `branch-manager/SKILL.md`：分支、暂存与提交边界。
+- `independent-tools/branch-manager/SKILL.md`：分支、暂存与提交边界。
 
 ---
 

@@ -26,7 +26,13 @@ CONSUMERS = (
     Path.home() / ".zcode" / "skills",
     Path.home() / ".pi" / "agent" / "skills",
     Path.home() / ".workbuddy" / "skills",
+    Path.home() / ".codebuddy" / "skills",
 )
+
+
+def is_linked_worktree() -> bool:
+    """并行工作树的 .git 是文件；客户端的领域 Junction 只指向主检出。"""
+    return (ROOT / ".git").is_file()
 
 
 class AdditionalSkillDomainContractTest(unittest.TestCase):
@@ -67,6 +73,9 @@ class AdditionalSkillDomainContractTest(unittest.TestCase):
         for domain, children in DOMAIN_CHILDREN.items():
             self.assertEqual(children, set(mapping["domains"][domain]["skills"]))
 
+    @unittest.skipIf(
+        is_linked_worktree(), "工作树不是客户端的发布源，消费者检查只在主检出成立"
+    )
     def test_consumers_expose_parents_without_child_aliases(self):
         children = set().union(*DOMAIN_CHILDREN.values())
         for consumer in CONSUMERS:

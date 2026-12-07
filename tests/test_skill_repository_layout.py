@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Repository Skills must follow AGENTS -> domain Skill -> child Skill."""
 
+import contextlib
+import importlib.util
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,6 +22,7 @@ CONSUMERS = (
     Path.home() / ".zcode" / "skills",
     Path.home() / ".pi" / "agent" / "skills",
     Path.home() / ".workbuddy" / "skills",
+    Path.home() / ".codebuddy" / "skills",
 )
 
 ROOT_MAPPING_DATA = json.loads(
@@ -31,6 +36,25 @@ ROOT_SKILLS = set(DOMAIN_CHILDREN)
 MOVED_CHILDREN = {
     child: domain for domain, children in DOMAIN_CHILDREN.items() for child in children
 }
+
+
+def is_linked_worktree() -> bool:
+    """并行工作树的 .git 是文件；客户端的领域 Junction 只指向主检出。"""
+    return (ROOT / ".git").is_file()
+
+
+DIAGRAM_PATH = ROOT / "skill-domain-architecture.drawio"
+REGISTRY_VIEW_PATH = (
+    ROOT / "meta-skills" / "skill-registry" / "scripts" / "registry_view.py"
+)
+
+
+def load_registry_view():
+    """按文件路径加载登记器脚本，让契约测试与它共用同一份派生规则。"""
+    spec = importlib.util.spec_from_file_location("registry_view", REGISTRY_VIEW_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class SkillRepositoryLayoutContractTest(unittest.TestCase):
@@ -53,6 +77,9 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             with self.subTest(child=child):
                 self.assertFalse((ROOT / child).exists())
 
+    @unittest.skipIf(
+        is_linked_worktree(), "工作树不是客户端的发布源，消费者检查只在主检出成立"
+    )
     def test_consumers_expose_domains_without_child_aliases(self) -> None:
         aliases = set(MOVED_CHILDREN) | {"refactor-tdd"}
         for consumer in CONSUMERS:
@@ -345,6 +372,132 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("按 `../..`（向上两级）", provider)
         self.assertNotIn("向上三级", provider)
+
+    def test_derived_documents_match_the_root_registry(self) -> None:
+        self.assertEqual([], load_registry_view().collect_drift(ROOT))
+
+    def test_registry_view_reports_a_missing_final_newline(self) -> None:
+        view = load_registry_view()
+        sources = [
+            config["routing_source"]
+            for config in ROOT_MAPPING_DATA["domains"].values()
+            if config["routing_source"].endswith("mapping.yaml")
+        ]
+        with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
+            root = Path(directory)
+            for relative in sources:
+                (root / relative).parent.mkdir(parents=True)
+                (root / relative).write_text("{}\n", encoding="utf-8")
+            (root / view.REGISTRY_NAME).write_text("{}\n", encoding="utf-8")
+            self.assertEqual([], view.newline_drift(root, ROOT_MAPPING_DATA))
+
+            (root / sources[0]).write_text("{}", encoding="utf-8")
+            self.assertEqual(
+                [f"{sources[0]} 缺少文件末尾换行"],
+                view.newline_drift(root, ROOT_MAPPING_DATA),
+            )
+
+    def test_registry_view_requires_the_method_block_table(self) -> None:
+        view = load_registry_view()
+        with self.assertRaisesRegex(ValueError, "缺少「方法论块总览」"):
+            view.method_block_count("## 其它\n\n| 块 | 框架 |\n")
+        with self.assertRaisesRegex(ValueError, "没有识别到功能块"):
+            view.method_block_count("## 方法论块总览\n\n| 块 | 框架 |\n")
+
+    def test_registry_view_reports_stale_readme_regions(self) -> None:
+        view = load_registry_view()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        blocks = view.method_block_count(
+            (ROOT / "method-router" / "SKILL.md").read_text(encoding="utf-8")
+        )
+        self.assertEqual([], view.readme_drift(readme, ROOT_MAPPING_DATA, blocks))
+
+        stale = view.write_region(readme, view.COUNTS_REGION, ["过期内容"])
+        self.assertEqual(
+            [f"README 生成区 {view.COUNTS_REGION} 与根注册表不一致"],
+            view.readme_drift(stale, ROOT_MAPPING_DATA, blocks),
+        )
+        end_marker = view.END_TEMPLATE.format(name=view.COUNTS_REGION)
+        self.assertEqual(
+            [f"README 缺少生成区 {view.COUNTS_REGION} 的起止标记"],
+            view.readme_drift(
+                readme.replace(end_marker, ""), ROOT_MAPPING_DATA, blocks
+            ),
+        )
+
+    def test_registry_view_rewrite_leaves_a_fresh_readme_unchanged(self) -> None:
+        view = load_registry_view()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        blocks = view.method_block_count(
+            (ROOT / "method-router" / "SKILL.md").read_text(encoding="utf-8")
+        )
+        rewritten = readme
+        for name, lines in view.expected_regions(ROOT_MAPPING_DATA, blocks).items():
+            rewritten = view.write_region(rewritten, name, lines)
+        self.assertEqual(readme, rewritten)
+
+    def test_drawio_counts_track_the_root_registry(self) -> None:
+        view = load_registry_view()
+        diagram = DIAGRAM_PATH.read_text(encoding="utf-8")
+        counts = view.domain_counts(ROOT_MAPPING_DATA)
+        self.assertEqual([], view.diagram_drift(diagram, counts))
+
+        total = sum(counts.values())
+        stale = diagram.replace(f" · {total} 个具体 Skill", " · 0 个具体 Skill")
+        self.assertEqual(
+            [
+                "drawio 的领域卡片总数与根注册表不一致："
+                f"图中 [({len(counts)}, 0)]，注册表 [({len(counts)}, {total})]"
+            ],
+            view.diagram_drift(stale, counts),
+        )
+
+    def test_registry_view_counts_failed_and_hung_test_suites(self) -> None:
+        view = load_registry_view()
+        view.TEST_COMMANDS = (
+            (sys.executable, "-c", "import sys; sys.exit(3)"),
+            (sys.executable, "-c", "import time; time.sleep(30)"),
+            (sys.executable, "-c", "pass"),
+        )
+        view.TEST_TIMEOUT_SECONDS = 1
+        with contextlib.redirect_stderr(io.StringIO()) as stderr:
+            failed = view.run_test_suites(ROOT)
+        self.assertEqual(2, failed)
+        self.assertEqual(
+            [
+                "[1/3] 失败：-c import sys; sys.exit(3)",
+                "[2/3] 失败：-c import time; time.sleep(30)（超过 1 秒未结束）",
+                "[3/3] 通过：-c pass",
+            ],
+            stderr.getvalue().splitlines(),
+        )
+
+    def test_registry_view_check_fails_closed_on_a_broken_registry(self) -> None:
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
+            root = Path(directory)
+            (root / view.REGISTRY_NAME).write_text("{", encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()) as stderr:
+                exit_code = view.main(["--check", "--root", str(root)])
+        self.assertEqual(1, exit_code)
+        self.assertIn("无法完成校验", stderr.getvalue())
+
+    def test_registry_view_write_fails_closed_without_region_markers(self) -> None:
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
+            root = Path(directory)
+            (root / view.REGISTRY_NAME).write_text(
+                json.dumps(ROOT_MAPPING_DATA, ensure_ascii=False), encoding="utf-8"
+            )
+            (root / view.METHOD_SKILL).parent.mkdir(parents=True)
+            (root / view.METHOD_SKILL).write_text(
+                (ROOT / view.METHOD_SKILL).read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            (root / view.README_NAME).write_text("没有生成区\n", encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()) as stderr:
+                exit_code = view.main(["--write", "--root", str(root)])
+        self.assertEqual(1, exit_code)
+        self.assertIn("无法写入 README：README 缺少生成区", stderr.getvalue())
 
     def test_code_review_routes_design_documents_through_design_domain(self) -> None:
         review = (ROOT / "code-review" / "SKILL.md").read_text(encoding="utf-8")

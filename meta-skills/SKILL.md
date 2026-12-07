@@ -1,6 +1,6 @@
 ---
 name: meta-skills
-description: 元技能域统一入口。用于创建、修改、评估 Skill，或同步 AGENTS.md 与多客户端 Skill Junction。根据权威映射只选择一个主 Skill；用户显式指定叶子 Skill 时直接服从。
+description: 元技能域统一入口。用于创建、修改、评估 Skill，登记或调整 Skill 体系的注册表，或同步 AGENTS.md 与多客户端 Skill Junction。根据权威映射只选择一个主 Skill；用户显式指定叶子 Skill 时直接服从。
 ---
 
 # 元技能域

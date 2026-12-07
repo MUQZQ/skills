@@ -6,7 +6,7 @@
 ## AGENTS.md 的职责
 
 根目录 `AGENTS.md` 保存通用约束与整体运行约定，包括任务协调、方法论与执行能力的分工、阶段交接、Git 安全、输出语言和平台约定。
-它会由 `agents-sync` 同步到 Codex、Claude Code、OpenCode、ZCode 和 Pi，因此不承载本仓库专属的领域清单、
+它会由 `agents-sync` 同步到已核实的全局指令入口，因此不承载本仓库专属的领域清单、
 目录说明或维护手册。
 
 本仓库专属说明由本 README 维护；领域、Skill 名称、描述和物理路径的唯一注册源是
@@ -14,23 +14,30 @@
 
 ## 路由结构
 
+<!-- BEGIN GENERATED registry_view:domains：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
 | 领域 | 目录 | 职责 |
 |------|------|------|
-| 代码审查 | `code-review/` | 按语言和风险路由审查规则 |
-| 编码规范与重构 | `coding-standards/` | 通用编码约束和安全重构 |
-| 设计与视觉 | `design/` | UI/UX、前端视觉、高保真源稿和图示设计 |
-| 文学创作 | `literary-creation/` | 小说、网文、短篇故事与微短剧的选题和创作路由 |
-| 方法论 | `method-router/` | 分析、决策、改进和报告方法 |
-| 元技能 | `meta-skills/` | Skill 创建、评估和同步 |
-| 独立工具 | `independent-tools/` | 边界清晰的专业工具 |
-| 管理 | `management/` | 滴答任务、甘特图和桌面、文件夹及收藏夹整理 |
-| 编排 | `orchestration/` | 软件实施、开发验证与 Git 交付编排 |
-| 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻流程与踩坑防线 |
+| 代码审查 | `code-review/` | 按文件和风险类型路由审查规则并汇总结论 |
+| 编码规范与重构 | `coding-standards/` | 通用编码约束与安全重构流程路由 |
+| 设计与视觉 | `design/` | UI/UX、前端界面、高保真源稿、图示、可视化和办公文档设计路由 |
+| 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻的系统化流程：装配链先通、声明面四处一致、证据驱动验证 |
+| 独立工具 | `independent-tools/` | 边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 桌面打包）、ZCode 套餐切换 |
+| 文学创作 | `literary-creation/` | 小说、网文、短篇故事与微短剧的选题和创作能力路由 |
+| 元技能 | `meta-skills/` | Skill 创建、登记、评估与多客户端同步路由 |
+| 方法论 | `method-router/` | 方法论选择、跨阶段保持与证据反馈后的重选，指导任务判断、规划、检查和改进 |
+| 编排 | `orchestration/` | 软件实施、开发验证与 Git 交付阶段的编排路由 |
+| 管理 | `management/` | 路由任务清单、排期呈现和个人数字资料整理 |
+
+<!-- END GENERATED registry_view:domains -->
 
 根注册表负责领域、规范 `skill_name`、描述和仓库相对路径。领域映射只负责将领域内意图映射到
 规范 `skill_name`，不重复保存物理路径。父 Skill 读取领域映射后，再通过根注册表解析实际路径。
 
-当前根注册表包含 10 个领域、94 个注册 Skill；其中 `method-router` 注册 52 个方法论 Skill，按 10 个功能块组织。
+<!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
+当前根注册表包含 10 个领域、95 个注册 Skill；其中 `method-router` 注册 52 个方法论 Skill，按 10 个功能块组织。
+
+<!-- END GENERATED registry_view:counts -->
+
 `method-router/references/method-mapping.yaml` 是意图路由的权威配置，负责分类、上下文和路由链，
 不应以 README 或父 Skill 中的静态清单替代。
 
@@ -73,31 +80,27 @@ skill-domain-architecture.drawio 可编辑的领域总览
 <domain>/<skill>/SKILL.md       具体 Skill
 ```
 
-## 新增或移动 Skill
+## 维护流程
 
-1. 将 Skill 放入职责匹配的领域目录，确保 `SKILL.md` 包含 `name` 和 `description`。
-2. 更新 `skill-domain-mapping.yaml` 中的规范名称、描述和仓库相对路径。
-3. 只有领域意图发生变化时，才更新该领域的意图映射；领域映射只引用 `skill_name`。
-4. 运行仓库路由契约测试并使用 `agents-sync` 同步六套客户端的 Skill 与注册表入口。
-5. 不修改 `AGENTS.md`，除非通用 Agent 约束本身发生变化。
+新增、移动、下线 Skill 与新增领域由 `meta-skills/skill-registry` 负责，步骤见其
+[SKILL.md](meta-skills/skill-registry/SKILL.md)。上方领域表与计数句是从根注册表生成的，用
+`python meta-skills/skill-registry/scripts/registry_view.py --write` 更新，不手工编辑。
+`AGENTS.md` 不随 Skill 变化修改，除非通用 Agent 约束本身发生变化。
+本仓库只保留 `main` 一个分支：改动通过提交前检查后直接提交到 `main`，不另开分支或 PR。
 
 ## 跨客户端同步
 
-`meta-skills/agents-sync` 为 Codex、Claude Code、OpenCode、ZCode、Pi、WorkBuddy 和 CodeBuddy 创建一级领域 Junction。具体 Skill
+`meta-skills/agents-sync` 为各受管客户端创建一级领域 Junction，客户端清单以该 Skill 的「目标路径」一节为准。具体 Skill
 通过父域目录树发现，不创建顶层叶子别名。同步器同时把 `skill-domain-mapping.yaml` 以文件链接
-暴露到七个消费者的 skills 根目录，使父域可解析仓库内 Skill 路径。同步流程不会删除普通目录；
+暴露到各受管消费者的 skills 根目录，使父域可解析仓库内 Skill 路径。同步流程不会删除普通目录；
 发生冲突时先停止并要求人工处理。
 
 ## 提交前检查
 
-本仓库是权威 Skill 源，提交前过以下固定项，避免注册表与客户端漂移：
-
-1. **注册表一致** — 新增、移动、删除 Skill 时同步更新根注册表与所属域映射；计数以根注册表为准
-2. **计数同步** — `README.md` 与 `skill-domain-architecture.drawio` 中的域数/总数/各域子 Skill 数，以及 `tests/test_method_router_contract.py` 的计数断言，三者必须与根注册表实际条目一致
-3. **测试通过** — 运行下文「验证」一节的测试套件
-4. **客户端同步** — 运行 `meta-skills/agents-sync`，确认七客户端 Skill 与注册表入口指向权威源；AGENTS.md 仅同步五个已核实的指令入口，WorkBuddy 与 CodeBuddy 全局指令入口未核实
-5. **链接完整性** — 编辑 AGENTS.md 或 `skill-domain-mapping.yaml` 后确认硬链接组未被编辑工具打断（逐一验证权威源与实际受管目标的文件身份，不以固定链接数量代替），断开则重建
-6. **格式回归** — YAML/JSON 保留文件末尾换行，行尾风格与原文一致
+本仓库是权威 Skill 源。提交前运行
+`python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests`，
+再用 `meta-skills/agents-sync` 确认客户端指向权威源。各检查项由哪条命令保证，见
+[skill-registry 的校验一节](meta-skills/skill-registry/SKILL.md#校验)。
 
 ## 方法论驱动的运行架构
 
@@ -138,15 +141,4 @@ flowchart TB
 ```powershell
 & "D:\Program Files\draw.io\draw.io.exe" -x -f png --width 2000 --page-index 1 -o skill-domain-architecture.png skill-domain-architecture.drawio
 & "D:\Program Files\draw.io\draw.io.exe" -x -f png --width 2000 --page-index 2 -o skill-domain-architecture-skills.png skill-domain-architecture.drawio
-```
-
-## 验证
-
-```powershell
-python -m unittest tests.test_skill_repository_layout tests.test_additional_skill_domains
-python -m unittest tests.test_method_router_contract
-python -m unittest discover -s design\tests -p "test_*.py"
-python -m unittest discover -s orchestration\auto-code-generator\tests -p "test_auto_code_generator.py"
-node --test independent-tools/branch-manager/tools/pr-watch.test.mjs
-python -m unittest discover -s independent-tools\screenrecord-short-voiceover\tests -p "test_*.py"
 ```

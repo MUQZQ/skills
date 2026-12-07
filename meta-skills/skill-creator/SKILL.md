@@ -89,6 +89,8 @@ skill-name/
 
 说明本 Skill 在当前任务承担推进方法、专业执行或两者；兼具两者时不再叠加同职责 Skill。父域只路由与交接，叶子维护专业细节，根注册表只维护索引；不在三处重复保存工作流。
 
+引用其它 Skill 时写清归属：本仓 Skill 用规范 `skill_name` 加完整相对路径（`<领域>/<skill>/SKILL.md`）；本仓之外的项目级、平台或其它仓库提供的 Skill 属于外部可选依赖，标明来源，并写出它不存在时的替代做法。相对路径写错不会报错，只会在用到时静默指向不存在的文件。
+
 #### 渐进式披露
 
 Skill 使用三级加载系统：
@@ -414,7 +416,7 @@ description: >
    ```
    对于第 2 轮及以上，还需传入 `--previous-workspace <workspace>/iteration-<N-1>`。
 
-   **Cowork / 无头环境：** 如果 `webbrowser.open()` 不可用或环境没有显示器，使用 `--static <output_path>` 写入独立 HTML 文件而非启动服务器。当用户点击"提交所有审查"时，反馈将以 `feedback.json` 文件形式下载。下载后，将 `feedback.json` 复制到工作区目录，供下一轮迭代使用。
+   **无头环境：** 如果 `webbrowser.open()` 不可用或环境没有显示器，使用 `--static <output_path>` 写入独立 HTML 文件而非启动服务器。当用户点击"提交所有审查"时，反馈将以 `feedback.json` 文件形式下载。下载后，将 `feedback.json` 复制到工作区目录，供下一轮迭代使用。
 
 注意：请使用 generate_review.py 来创建查看器；无需写自定义 HTML。含中文输入时以 `python -X utf8 <skill-creator-path>/eval-viewer/generate_review.py ...` 启动（静态和服务模式均适用），避免 Windows 默认 GBK 将 UTF-8 元数据读错；仅设置 PYTHONIOENCODING 不能改变文件读取编码。
 
@@ -597,58 +599,7 @@ python -m scripts.run_loop \
 
 ### 第 4 步：应用结果
 
-从 JSON 输出中获取 `best_description` 并更新 skill 的 SKILL.md frontmatter。向用户展示前后对比并报告分数。
-
----
-
-### 打包和交付（仅在 `present_files` 工具可用时）
-
-检查你是否有权使用 `present_files` 工具。如果没有，跳过此步骤。如果有，打包 skill 并将 .skill 文件交付给用户：
-
-```bash
-python -m scripts.package_skill <path/to/skill-folder>
-```
-
-打包后，引导用户找到生成的 `.skill` 文件路径以便他们安装。
-
----
-
-## Claude.ai 特定说明
-
-在 Claude.ai 中，核心工作流相同（起草 → 测试 → 审查 → 改进 → 重复），但因为 Claude.ai 没有子 Agent，一些机制会改变。以下是需要调整的地方：
-
-**运行测试用例**：没有子 Agent 意味着没有并行执行。对于每个测试用例，读取 skill 的 SKILL.md，然后按照其指令自己完成测试 prompt。一次做一个。这不如独立子 Agent 严谨（你写了 skill 又运行它，所以你有完整上下文），但这是一个有用的健全性检查——人工审查步骤弥补了这一点。跳过基线运行——直接用 skill 按要求完成任务。
-
-**审查结果**：如果无法打开浏览器（例如 Claude.ai 的虚拟机没有显示器，或你在远程服务器上），完全跳过浏览器审查器。改为直接在对话中呈现结果。对于每个测试用例，显示 prompt 和输出。如果输出是用户需要看到的文件（如 .docx 或 .xlsx），保存到文件系统并告诉他们位置，让他们下载和检查。内联询问反馈："这个看起来怎么样？有什么想改的吗？"
-
-**基准测试**：跳过量化基准测试——它依赖基线比较，没有子 Agent 没有意义。专注于用户的定性反馈。
-
-**迭代循环**：和之前一样——改进 skill，重跑测试用例，询问反馈——只是中间没有浏览器审查器。如果你有文件系统，你仍然可以将结果组织到迭代目录中。
-
-**描述优化**：此部分需要 `claude` CLI 工具（具体是 `claude -p`），仅在 Claude Code 中可用。在 Claude.ai 上跳过。
-
-**盲对比**：需要子 Agent。跳过。
-
-**打包**：`package_skill.py` 脚本在任何有 Python 和文件系统的地方都能工作。在 Claude.ai 上，你可以运行它，用户下载生成的 `.skill` 文件。
-
-**更新现有 skill**：用户可能是要求你更新现有 skill，而非创建新的。此时：
-- **保留原始名称。** 注意 skill 的目录名和 `name` frontmatter 字段——不变地使用它们。例如，如果已安装的 skill 是 `research-helper`，输出 `research-helper.skill`（不是 `research-helper-v2`）。
-- **编辑前复制到可写位置。** 已安装的 skill 路径可能是只读的。复制到 `/tmp/skill-name/`，在那里编辑，从副本打包。
-- **如果手动打包，先在 `/tmp/` 中暂存**，然后复制到输出目录——直接写入可能因权限失败。
-
----
-
-## Cowork 特定说明
-
-如果你在 Cowork 中，主要需要注意的是：
-
-- 你有子 Agent，所以主工作流（并行启动测试用例、运行基线、评分等）全部可用。（然而，如果遇到严重的超时问题，OK 的是一次运行一个测试 prompt 而不是并行。）
-- 你没有浏览器或显示器，所以在生成 eval 查看器时，使用 `--static <output_path>` 写独立 HTML 文件而不是启动服务器。然后提供一个用户可以点击在浏览器中打开 HTML 的链接。
-- 不知为何，Cowork 设置似乎让 Claude 在运行测试后不愿意生成 eval 查看器，所以要重申：无论你在 Cowork 还是 Claude Code 中，运行测试后，你应该始终在你自己审查之前生成 eval 查看器供人工查看示例，使用 `generate_review.py`（不要写自己的自定义 HTML 代码）。抱歉但我要用全大写：在你**自己**评估输入之前，先生成 EVAL 查看器。你要尽快把它们交到人工面前！
-- 反馈工作方式不同：因为没有运行中的服务器，查看器的"提交所有审查"按钮会将 `feedback.json` 作为文件下载。然后你可以从那里读取（可能需要先请求访问权限）。
-- 打包可用——`package_skill.py` 只需要 Python 和文件系统。
-- 描述优化（`run_loop.py` / `run_eval.py`）在 Cowork 中应该也能用，因为它通过子进程使用 `claude -p` 而不是浏览器，但请留到你完全完成 skill 并且用户同意它状态良好之后再做。
-- **更新现有 skill**：用户可能是要求你更新现有 skill，而非创建新的。遵循上文 Claude.ai 部分的更新指导。
+从 JSON 输出中获取 `best_description` 并更新 skill 的 SKILL.md frontmatter。该 skill 已登记在本仓根注册表时，把注册表里它的 `description` 改成同一文本，再运行 `python meta-skills/skill-registry/scripts/registry_view.py --check` 确认注册表仍可解析。向用户展示前后对比并报告分数。
 
 ---
 
@@ -674,8 +625,8 @@ references/ 目录有额外的文档：
   - 创建 benchmark.json 并运行 `eval-viewer/generate_review.py` 帮助用户审查
   - 运行量化 eval
 - 重复直到你和用户都满意
-- 打包最终 skill 并返回给用户。
+- 内容稳定后登记入库：归属本仓的 skill 按 [skill-registry](../skill-registry/SKILL.md) 登记，再用 [agents-sync](../agents-sync/SKILL.md) 同步到客户端。
 
-如果有 TodoList，请添加步骤确保不遗漏。如果你在 Cowork 中，请特别把"创建 eval JSON 并运行 `eval-viewer/generate_review.py` 以便人工审查测试用例"放入 TodoList 中来确保它发生。
+如果有 TodoList，请添加步骤确保不遗漏，并特别把"创建 eval JSON 并运行 `eval-viewer/generate_review.py` 以便人工审查测试用例"放入其中，确保它发生。
 
 祝你好运！

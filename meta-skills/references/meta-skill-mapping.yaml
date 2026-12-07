@@ -16,6 +16,14 @@
         "修改或评估 Skill"
       ],
       "skill_name": "skill-creator"
+    },
+    "skill-registry": {
+      "intent": [
+        "登记、移动或下线 Skill",
+        "新增或调整领域",
+        "提交前检查与一致性校验"
+      ],
+      "skill_name": "skill-registry"
     }
   },
   "authority_scope": "domain_intent_routing",

@@ -280,9 +280,12 @@
     },
     "meta-skills": {
       "display_name": "元技能",
-      "responsibility": "Skill 创建、优化、评估与多客户端同步路由",
+      "responsibility": "Skill 创建、登记、评估与多客户端同步路由",
       "intents": [
         "创建或优化 Skill",
+        "登记、移动或下线 Skill",
+        "新增或调整领域",
+        "提交前检查与体系一致性校验",
         "同步 AGENTS 与 Junction"
       ],
       "entry_path": "meta-skills/SKILL.md",
@@ -290,13 +293,18 @@
       "skills": {
         "agents-sync": {
           "skill_name": "agents-sync",
-          "description": "同步五个已核实的全局指令入口，以及六客户端（含 WorkBuddy）的 Skill Junction 与注册表；不假定 WorkBuddy 全局指令位置。",
+          "description": "同步已核实的全局指令入口，以及全部受管客户端（含 WorkBuddy、CodeBuddy）的 Skill Junction 与注册表；WorkBuddy 与 CodeBuddy 的全局指令位置未核实，不创建假定入口。",
           "path": "meta-skills/agents-sync/SKILL.md"
         },
         "skill-creator": {
           "skill_name": "skill-creator",
           "description": "创建新 skill、修改和优化现有 skill、评估 skill 性能。当用户想要从零创建 skill、编辑或优化现有 skill、通过 eval 测试 skill、用方差分析对比 skill 性能、或优化 skill 描述以提高触发准确率时使用。",
           "path": "meta-skills/skill-creator/SKILL.md"
+        },
+        "skill-registry": {
+          "skill_name": "skill-registry",
+          "description": "维护 Skill 体系的注册表与派生物。当新增、移动、改名或下线本仓 Skill，新增或调整领域，做本仓提交前检查，校验根注册表与 README、架构图是否一致，或 Skill 内容写完需要登记入库时使用。只管体系结构，不写 Skill 内容，不同步客户端。",
+          "path": "meta-skills/skill-registry/SKILL.md"
         }
       }
     },

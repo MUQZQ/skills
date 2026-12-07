@@ -12,6 +12,11 @@ METHOD_PATH = ROOT / "method-router" / "SKILL.md"
 README_PATH = ROOT / "README.md"
 DIAGRAM_PATH = ROOT / "skill-domain-architecture.drawio"
 SOURCE_BASIS_PATH = ROOT / "method-router" / "references" / "munger-source-basis.md"
+REGISTRY = json.loads(
+    (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
+)
+SKILL_COUNT = sum(len(config["skills"]) for config in REGISTRY["domains"].values())
+METHOD_SKILL_COUNT = len(REGISTRY["domains"]["method-router"]["skills"])
 LEAF_SKILLS = (
     ("multidisciplinary-models", "多元思维模型", "multidisciplinary_models"),
     ("mental-model-lattice", "思维模型格栅", "mental_model_lattice"),
@@ -509,12 +514,12 @@ class MethodRouterContractTest(unittest.TestCase):
 
     def test_readme_and_method_router_counts_include_eight_leaf_skills(self) -> None:
         readme = README_PATH.read_text(encoding="utf-8")
-        self.assertIn("94 个注册 Skill", readme)
-        self.assertIn("52 个方法论 Skill", readme)
+        self.assertIn(f"{SKILL_COUNT} 个注册 Skill", readme)
+        self.assertIn(f"{METHOD_SKILL_COUNT} 个方法论 Skill", readme)
         self.assertIn("10 个功能块", readme)
         self.assertIn("8 个独立叶子 Skill", readme)
         self.assertIn("不是第九个综合 Skill", readme)
-        self.assertIn("52 个框架", self.method)
+        self.assertNotRegex(self.method, r"\d+ 个框架")
         self.assertIn("10 个功能块", self.method)
         self.assertIn("munger_full", self.method)
         self.assertNotIn(OLD_COMPOSITE_NAME, self.method)
@@ -554,8 +559,8 @@ class MethodRouterContractTest(unittest.TestCase):
             "Discovery Sprint",
             "highest_priority_then_specificity",
             "route_context",
-            "94 个",
-            "52 个",
+            f"{SKILL_COUNT} 个",
+            f"{METHOD_SKILL_COUNT} 个",
         ):
             with self.subTest(document="README", text=text):
                 self.assertIn(text, readme)
@@ -565,8 +570,8 @@ class MethodRouterContractTest(unittest.TestCase):
             "discovery-sprint",
             "highest_priority_then_specificity",
             "route_context",
-            "94 个",
-            "52 个",
+            f"{SKILL_COUNT} 个",
+            f"{METHOD_SKILL_COUNT} 个",
             *LEAF_NAMES,
         ):
             with self.subTest(document="Draw.io", text=text):
