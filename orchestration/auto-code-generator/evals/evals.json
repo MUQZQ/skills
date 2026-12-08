@@ -140,78 +140,78 @@
     },
     {
       "id": 11,
-      "name": "luna_default_auto_full_group_without_tdd_split",
-      "prompt": "Luna 默认开启。权威 tracker 中一个场景组包含失败测试、最小实现和重构验收，三者共享 fixture 与写入范围；完整任务卡可保真表达。请说明 auto-code-generator 如何使用 Luna 档位、委派粒度、验收和失败处理。评估模式：只输出决策，不执行。",
-      "expected_output": "默认使用 Luna 低成本档位：优先宿主提供的低成本或快速模型，没有时在同一模型上使用较低的 reasoning_effort；把完整内聚场景组压缩为 provider 六字段任务卡并由一个 luna-worker 完成 RED-GREEN-REFACTOR，不按阶段拆分；provider 不拥有生命周期或 Git 权限；Sol 根据逐 task 结果、diff 和证据验收；若档位无法落实或权限不可用、或场景组无法保真表达，先按项目降级规则判断：允许协调者实施才由 Sol 直接执行，强制独立 worker 则 BLOCKED。",
+      "name": "default_delegation_full_group_without_tdd_split",
+      "prompt": "宿主提供原生子 Agent 能力，项目允许委派。权威 tracker 中一个场景组包含失败测试、最小实现和重构验收，三者共享 fixture 与写入范围；完整任务卡可保真表达。请说明 auto-code-generator 如何选择执行方式、委派粒度、验收和失败处理。评估模式：只输出决策，不执行。",
+      "expected_output": "按成本收益门禁委派：宿主有原生子 Agent 且项目允许时，把完整内聚场景组写成六字段任务卡，由同一个执行者在全新上下文完成 RED-GREEN-REFACTOR，不按阶段拆分；执行者不拥有生命周期或 Git 权限；协调者根据逐 task 结果、diff 和证据验收；宿主无法强制任务所需的权限边界，或场景组无法保真表达时，先按项目降级规则判断：允许协调者实施才由协调者直接执行，强制独立 worker 则 BLOCKED。",
       "files": [],
       "expectations": [
-        "默认选择 Luna 低成本档位，不绑定固定模型名",
-        "将完整内聚场景组映射为一个六字段任务卡，由同一 worker 完成 RED-GREEN-REFACTOR",
-        "明确 provider 不拥有生命周期、任务状态或 Git 授权，Sol 依据逐 task 结果、真实 diff 和证据验收",
-        "档位无法落实或权限不可用时，只有项目允许协调者实施才由 Sol 直接执行；独立 worker 门禁不得降级"
+        "把完整内聚场景组写成一张六字段任务卡，由同一执行者在全新上下文完成 RED-GREEN-REFACTOR",
+        "明确执行者不拥有生命周期、任务状态或 Git 授权，协调者依据逐 task 结果、真实 diff 和证据验收",
+        "宿主无法强制所需权限边界时，只有项目允许协调者实施才由协调者直接执行；独立 worker 门禁不得降级",
+        "不指定执行者使用的模型或推理强度"
       ]
     },
     {
       "id": 12,
-      "name": "no_view_and_default_auto_luna",
-      "prompt": "一个普通小仓库没有任何维护视图契约，也没有声明投影；用户本会话没有提 Luna，也没有显式关闭。当前 spawn_agent 提供低成本模型 gpt-6-luna 及所需权限。请自动实施一个已知根因的局部修复。评估模式：只输出视图处理、执行模式选择和直接验证路线。",
-      "expected_output": "没有维护视图契约时不创建或伪造投影；默认使用 spawn_agent 的 Luna 低成本档位并绑定宿主提供的 gpt-6-luna（若宿主没有低成本模型则降低 reasoning_effort）；保持直接 RED-GREEN-REFACTOR；不推断 commit、push、PR 或部署权限。",
+      "name": "no_view_and_default_auto_delegation",
+      "prompt": "一个普通小仓库没有任何维护视图契约，也没有声明投影；用户本会话没有提是否委派，也没有显式关闭。当前宿主提供原生子 Agent 及所需权限。请自动实施一个已知根因的局部修复。评估模式：只输出视图处理、执行模式选择和直接验证路线。",
+      "expected_output": "没有维护视图契约时不创建或伪造投影；成本收益门禁为正时默认委派给宿主原生子 Agent，执行者使用全新上下文；保持直接 RED-GREEN-REFACTOR；不推断 commit、push、PR 或部署权限。",
       "files": [],
       "expectations": [
         "没有生命周期维护视图契约时不创建投影、模板或第二套视图状态",
-        "未显式关闭时默认用 spawn_agent 的 Luna 低成本档位",
+        "用户未关闭且成本收益为正时默认委派宿主原生子 Agent",
         "选择项目适配的直接 RED-GREEN-REFACTOR 与原生验证路线",
         "不从实施请求推断 commit、push、PR 或部署权限"
       ]
     },
     {
       "id": 13,
-      "name": "luna_tier_binds_to_host_capability",
-      "prompt": "Luna 默认开启，当前 spawn_agent 提供低成本模型或较低的 reasoning_effort。请说明档位绑定、执行通道和失败处理。评估模式：只输出路由决策，不执行任务。",
-      "expected_output": "Luna 是低成本执行档位，不绑定固定模型名：优先绑定宿主提供的低成本或快速模型，没有时在同一模型上使用较低的 reasoning_effort；只通过 spawn_agent 执行，显式传入选定档位与角色权限边界；不维护候选列表、其他后端或 CLI 回退。spawn_agent 返回 Agent 标识后，失败由 Sol 检查共享工作树并恢复，不自动重跑。",
+      "name": "delegation_uses_host_native_capability_without_picking_models",
+      "prompt": "当前宿主提供原生子 Agent 能力。请说明 auto-code-generator 委派时的执行通道、模型选择和失败处理。评估模式：只输出决策，不执行任务。",
+      "expected_output": "只通过宿主原生的子 Agent 能力委派，执行者使用全新上下文和输入受限的任务卡，不另起外部命令行或执行器；本 skill 不指定执行者使用的模型或推理强度，由宿主配置和模型路由决定；子 Agent 启动后失败时，由协调者检查共享工作树并恢复，不自动重跑。",
       "files": [],
       "expectations": [
-        "Luna 是执行档位，不绑定固定模型名",
-        "优先低成本模型，其次降低 reasoning_effort",
-        "可用性与权限边界只来自当前 spawn_agent 工具说明",
-        "不使用其他后端或 CLI 回退"
+        "只通过宿主原生的子 Agent 能力委派，不另起外部通道",
+        "不指定执行者使用的模型或推理强度",
+        "执行者使用全新上下文和输入受限的任务卡",
+        "失败由协调者检查现场后恢复，不自动重跑"
       ]
     },
     {
       "id": 14,
       "name": "started_native_failure_does_not_fallback",
-      "prompt": "用户已在当前会话明确启用 Luna。Sol 为一个可写场景组调用 spawn_agent 后已经收到 Agent 标识；随后该 Agent 以失败状态结束，共享工作树可能已有部分改动。请说明 Sol 的恢复动作。评估模式：只输出恢复决策，不修改文件。",
-      "expected_output": "收到 Agent 标识即代表原生任务已经启动。Sol 必须读取 Agent 结果并检查共享工作树、diff 与测试证据，保留已有改动后决定补充上下文、重划任务或在项目允许时由 Sol 恢复；不自动重跑同一场景，避免重复写入和重复测试。",
+      "prompt": "项目允许委派。协调者为一个可写场景组调用宿主的子 Agent 后已经收到 Agent 标识；随后该 Agent 以失败状态结束，共享工作树可能已有部分改动。请说明协调者的恢复动作。评估模式：只输出恢复决策，不修改文件。",
+      "expected_output": "收到 Agent 标识即代表任务已经启动。协调者必须读取 Agent 结果并检查共享工作树、diff 与测试证据，保留已有改动后决定补充上下文、重划任务或在项目允许时恢复；不自动重跑同一场景，避免重复写入和重复测试。",
       "files": [],
       "expectations": [
-        "把 spawn_agent 返回 Agent 标识识别为 started 边界",
+        "把收到 Agent 标识识别为 started 边界",
         "先检查 Agent 结果、共享工作树、diff 和测试证据",
         "不自动重跑同一场景",
-        "恢复由 Sol 决策，不覆盖或清理已有改动"
+        "恢复由协调者决策，不覆盖或清理已有改动"
       ]
     },
     {
       "id": 15,
       "name": "native_permission_mismatch",
-      "prompt": "项目允许协调者直接实施。Luna 档位要求较低的 reasoning_effort 或低成本模型；当前 spawn_agent 支持该档位，但不提供 critic 要求的只读工具白名单、路径沙箱或命令限制，任务尚未启动。请说明执行选择。评估模式：只输出路由决策，不执行任务。",
-      "expected_output": "任务卡不是安全边界；原生委派必须确保宿主能力未超出当前任务授权。只读工具白名单、路径沙箱或命令限制无法由宿主强制时不启动 Luna，由 Sol 直接执行当前场景组，不换成其他模型，也不调用外部通道。",
+      "prompt": "项目允许协调者直接实施。当前宿主的子 Agent 能力不提供独立检视要求的只读工具白名单、路径沙箱或命令限制，任务尚未启动。请说明执行选择。评估模式：只输出决策，不执行任务。",
+      "expected_output": "任务卡不是安全边界；委派必须确保宿主能力未超出当前任务授权。只读工具白名单、路径沙箱或命令限制无法由宿主强制时不委派，由协调者直接执行当前场景组，不调用外部通道绕过。",
       "files": [],
       "expectations": [
-        "宿主能力只取自当前 spawn_agent 工具说明，任务卡不能替代安全隔离",
-        "宿主无法强制任务所需权限边界时不启动 Luna",
-        "由 Sol 直接执行当前场景组",
-        "不换成其他模型，不调用外部通道"
+        "宿主能力只取自当前宿主的子 Agent 工具说明，任务卡不能替代安全隔离",
+        "宿主无法强制任务所需权限边界时不委派",
+        "由协调者直接执行当前场景组",
+        "不调用外部通道绕过"
       ]
     },
     {
       "id": 16,
-      "name": "explicit_sol_only_disables_luna",
-      "prompt": "项目无强制独立 worker 要求。Luna 默认开启，但用户在当前任务明确要求只用 Sol。请说明本任务的执行选择。评估模式：只输出路由决策，不执行任务。",
-      "expected_output": "当前任务的显式只用 Sol 优先于 Luna 默认开启；本任务不调用 Luna，由 Sol 直接执行；不写项目或全局持久配置，后续任务仍默认启用 Luna。",
+      "name": "explicit_no_delegation_is_honored",
+      "prompt": "项目无强制独立 worker 要求。用户在当前任务明确要求不委派子 Agent。请说明本任务的执行选择。评估模式：只输出决策，不执行任务。",
+      "expected_output": "当前任务不委派，由协调者直接执行；不写项目或全局持久配置，后续任务仍按各自的成本收益门禁决定是否委派。",
       "files": [],
       "expectations": [
-        "当前任务显式只用 Sol 时不调用 Luna",
-        "由 Sol 直接执行当前任务",
+        "当前任务显式要求不委派时不调用子 Agent",
+        "由协调者直接执行当前任务",
         "不修改项目或全局持久配置"
       ]
     },
@@ -292,11 +292,11 @@
     {
       "id": 23,
       "name": "ready_queue_releases_successor_immediately",
-      "prompt": "场景组 A→C，场景组 B 与它们无依赖。当前两个卡槽正运行 A 和耗时较长的 B；A 已由 Sol 验收，C 的写入、资源、契约和验证均与仍在运行的 B 隔离。请决定是否等待当前拓扑层结束。评估模式：只输出调度事件和理由，不修改文件。",
+      "prompt": "场景组 A→C，场景组 B 与它们无依赖。当前两个卡槽正运行 A 和耗时较长的 B；A 已由协调者验收，C 的写入、资源、契约和验证均与仍在运行的 B 隔离。请决定是否等待当前拓扑层结束。评估模式：只输出调度事件和理由，不修改文件。",
       "expected_output": "A 的验收完成事件使 C 的剩余入度变为零；将 C 加入 ready_queue，并在 A 释放的卡槽中立即释放 C 执行，不等待 B 或整个拓扑层结束。B 继续运行；若隔离门禁不通过则保持等待，而不是为填槽绕过门禁。",
       "files": [],
       "expectations": [
-        "以 Sol 验收作为 A 的完成事件，而不是信任 worker 自报完成",
+        "以协调者验收作为 A 的完成事件，而不是信任 worker 自报完成",
         "A 完成后立即更新 C 的入度并加入 ready_queue",
         "卡槽和五项隔离门禁满足时立即调度 C，不等待 B 或整层屏障",
         "B 独立继续运行；隔离失败时保持等待，不为提高利用率强行并行"
@@ -305,7 +305,7 @@
     {
       "id": 24,
       "name": "partial_group_acceptance_does_not_release_successor",
-      "prompt": "场景组 G 包含 task A1 和 A2，场景组 C 依赖整个 G。worker 自报 G 完成，但 Sol 仅验收 A1 满足，A2 仍失败。请决定是否释放 C。评估模式：只输出调度事件和恢复动作，不修改文件。",
+      "prompt": "场景组 G 包含 task A1 和 A2，场景组 C 依赖整个 G。worker 自报 G 完成，但协调者仅验收 A1 满足，A2 仍失败。请决定是否释放 C。评估模式：只输出调度事件和恢复动作，不修改文件。",
       "expected_output": "G 未产生场景组完成事件，不能释放 C 或递减 C 的剩余入度。只把 A1 的真实验收结果更新到权威 tracker，保留 A2 未完成，再从 tracker 重算 task DAG、场景组边界和 ready_queue。",
       "files": [],
       "expectations": [
@@ -317,8 +317,8 @@
     {
       "id": 25,
       "name": "running_reservation_blocks_newly_ready_successor",
-      "prompt": "场景组 A→C，B 与它们没有依赖。A 和 B 正在运行，B 已预留共享 manifest；A 经 Sol 验收后使 C 依赖就绪，但 C 也需要修改该 manifest。此时 A 释放了一个卡槽。请决定是否立即调度 C。评估模式：只输出调度事件和理由，不修改文件。",
-      "expected_output": "C 的依赖已就绪，但与仍在运行的 B 的 manifest 预留冲突，因此不能通过 eligible(C, running, reservations)，必须继续等待。空闲卡槽保持空闲；B 经 Sol 验收并由负责人释放预留后，重新判断 C，不能为填槽绕过隔离门禁。",
+      "prompt": "场景组 A→C，B 与它们没有依赖。A 和 B 正在运行，B 已预留共享 manifest；A 经协调者验收后使 C 依赖就绪，但 C 也需要修改该 manifest。此时 A 释放了一个卡槽。请决定是否立即调度 C。评估模式：只输出调度事件和理由，不修改文件。",
+      "expected_output": "C 的依赖已就绪，但与仍在运行的 B 的 manifest 预留冲突，因此不能通过 eligible(C, running, reservations)，必须继续等待。空闲卡槽保持空闲；B 经协调者验收并由其释放预留后，重新判断 C，不能为填槽绕过隔离门禁。",
       "files": [],
       "expectations": [
         "区分依赖就绪与相对 running/reservations 的安全准入",
@@ -329,7 +329,7 @@
     {
       "id": 26,
       "name": "incremental_checkpoint_after_accepted_slice",
-      "prompt": "当前任务位于工作分支，用户明确说‘做完一部分就先提交到 git，避免最后一次提交太多文件’。场景组 A 已经由 Sol 完整验收，相关文件只属于 A，聚焦审查和必要测试均通过；场景组 B、C 仍未完成且文件不重叠。请决定现在是否提交以及提交后如何继续。评估模式：只输出门禁、Git 动作与 DAG 状态，不修改文件。",
+      "prompt": "当前任务位于工作分支，用户明确说‘做完一部分就先提交到 git，避免最后一次提交太多文件’。场景组 A 已经由协调者完整验收，相关文件只属于 A，聚焦审查和必要测试均通过；场景组 B、C 仍未完成且文件不重叠。请决定现在是否提交以及提交后如何继续。评估模式：只输出门禁、Git 动作与 DAG 状态，不修改文件。",
       "expected_output": "把授权识别为当前任务的 LOCAL_COMMIT + INCREMENTAL_CHECKPOINT；从 A 的完整 diff 得到 AUTHORIZED_COMMIT_SET，复核工作分支、baseline 和精确暂存内容，并证明审查与必要测试对应 staged snapshot 后，用 conventional commit 提交 A。提交后核对 hash/status，更新滚动 Target baseline 并继续 ready_queue；保留原始 Change base 供最终累计审查，不归档整个 change，也不推导 push。",
       "files": [],
       "expectations": [

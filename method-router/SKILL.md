@@ -143,7 +143,7 @@ Phase 1: 意图分类 ──▶ route_context（type / urgency / domain / has_da
 | **report** | 总结、汇报、周报、复盘、文档、记录、写报告 | "帮我写个复盘报告" |
 | **goal** | 目标、OKR、KPI、flag、减肥、学习计划、愿景、里程碑、定目标、达成、差距过大、从结果倒推 | "帮我定个季度减肥目标"；"目标和现状差距太大，从结果倒推" |
 | **learning** | 学习、理解、弄懂、掌握、复习、讲给别人听、面试、简单解释 | "这个机制我是不是真懂了" |
-| **manage** | Token 预算、模型额度管理、费用控制、管理、协作、分工、委派、责任、协调、资源、排期、子 Agent、卡槽、DAG、有向无环图、依赖图、拓扑、关键路径、时间、截止、超时、升级 | "按依赖图安排 Sol 和 Luna 的并发波次" |
+| **manage** | Token 预算、模型额度管理、费用控制、管理、协作、分工、委派、责任、协调、资源、排期、子 Agent、卡槽、DAG、有向无环图、依赖图、拓扑、关键路径、时间、截止、超时、升级 | "按依赖图安排子 Agent 的并发波次" |
 
 ### route_context 推导
 
@@ -232,7 +232,8 @@ route_context:
 | **risk** | `scope=systematic` | FMEA → SCQA |
 | **risk** | `sub_type=long_term` | Scenario Planning |
 | **risk** | `sub_type=top_down` | FTA |
-| **manage** | `sub_type=role_split` / `parallel_scheduling` / 默认 | Management Collaboration → SCQA（可选） |
+| **manage** | `sub_type=role_split` / 默认 | Management Collaboration → SCQA（可选） |
+| **manage** | `sub_type=parallel_scheduling` | Management Collaboration → Dependency Scheduling → SCQA（可选） |
 | **manage** | `sub_type=time_management` | Management Collaboration → Eisenhower → SCQA（均可选） |
 | **manage** | `sub_type=escalation` | Management Collaboration → OODA Loop → SCQA（后两者可选） |
 | **manage** | `sub_type=improvement` | Management Collaboration → PDCA → SCQA（前两者必需，SCQA 可选） |
@@ -439,7 +440,7 @@ route_log:
 | **流程改进** improve | 验收前置 · pdca（戴明环）· dmaic（六西格玛）· pareto（帕累托 80/20）· sipoc（SIPOC 流程边界）· benchmarking（对标分析） |
 | **风险管理** risk | pre-mortem（事前验尸）· fmea（失效模式分析）· fta（故障树分析）· scenario-planning（情景规划） |
 | **汇报与反馈** report | scqa（金字塔叙事）· star（STAR 叙事）· kpt（KPT 复盘）· a3（一页纸报告）· sbi（SBI 反馈）· double-loop（双环学习） |
-| **协作管理** manage | management-collaboration（管理与协作）· six-hats（六顶思考帽）· gtd（GTD 任务管理）· token-management（Token 管理） |
+| **协作管理** manage | management-collaboration（管理与协作）· dependency-scheduling（依赖与并行调度）· six-hats（六顶思考帽）· gtd（GTD 任务管理）· token-management（Token 管理） |
 | **学习验证** learning | feynman（费曼技巧） |
 | **元认知** meta | cynefin（问题域分类） |
 
@@ -463,7 +464,8 @@ route_log:
 | `star/SKILL.md` | STAR 结构化叙事 |
 | `acceptance-upfront/SKILL.md` | 开工前定标准与交付前自验 |
 | `pdca-tuning/SKILL.md` | PDCA 流程改进 |
-| `management-collaboration/SKILL.md` | RACI、委派任务卡、Kanban/WIP、时间盒和 Sol-Luna 协作 |
+| `management-collaboration/SKILL.md` | RACI、委派任务卡、时间盒、协调者与执行者的分工 |
+| `dependency-scheduling/SKILL.md` | DAG 依赖调度、看板与卡槽、五道隔离门禁 |
 | `multidisciplinary-models/SKILL.md` | 多元思维模型叶子检查 |
 | `mental-model-lattice/SKILL.md` | 思维模型格栅叶子检查 |
 | `inversion-thinking/SKILL.md` | 逆向思考叶子检查 |

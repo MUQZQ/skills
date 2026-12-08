@@ -1,4 +1,5 @@
-# 方法论路由映射表 v3.12
+# 方法论路由映射表 v3.13
+# v3.13: +dependency-scheduling 依赖与并行调度(manage/parallel_scheduling)，management-collaboration 收窄为分工、委派、时间盒与升级
 # v3.12: +有运行证据的非紧急技术故障诊断
 # v3.11: +验收前置，供通用交付路由和专业实施流程复用
 # v3.10: +token-management 模型用量与额度管理(manage/token_management)
@@ -9,11 +10,11 @@
 # v3.6: +确定性路由契约、显式上下文字段、类型兜底和可审计 rationale
 # v3.5: +Discovery Sprint，覆盖空白任务的联网调研、头脑风暴和首个实验
 # v3.4: +18 新框架（鱼骨图/二阶思考/Impact-Effort/六顶帽/帕累托/SMART/OKR/SBI/JTBD/SCAMPER/情景规划/Kano/SIPOC/费曼/对标/FTA/GTD/双环学习）+ goal/learning 分类
-version: '3.12'
+version: '3.13'
 authority_scope: domain_intent_routing
 source_of_truth: true
 registry_source: ../../skill-domain-mapping.yaml
-last_updated: '2026-11-28'
+last_updated: '2026-12-09'
 route_context:
   fields:
     type: required; classify to one of diagnose/decide/design/improve/risk/report/manage/goal/learning
@@ -180,9 +181,9 @@ classification:
     - 模型费用控制
     examples:
     - 如何分配模型 Token 和套餐额度
-    - Sol 和 Luna 怎么分工
+    - 主 Agent 和子 Agent 怎么分工
     - 如何安排多个子 Agent 协作
-    - 如何避免 Luna 超时
+    - 如何避免子 Agent 超时
   goal:
     keywords:
     - 目标
@@ -497,10 +498,13 @@ routes:
   - skill_name: management-collaboration
     order: 1
     mandatory: true
-  - skill_name: scqa
+  - skill_name: dependency-scheduling
     order: 2
+    mandatory: true
+  - skill_name: scqa
+    order: 3
     mandatory: false
-  rationale: 因为存在并行卡槽与依赖波次，选择 Management Collaboration 而非无依赖的任务清单
+  rationale: 因为存在并行卡槽与依赖波次，选择 Management Collaboration 建立分工后交给 Dependency Scheduling 而非无依赖的任务清单
 - type: manage
   condition:
     sub_type: time_management
@@ -875,6 +879,8 @@ skill_registry:
   - skill_name: star
     category: report
   - skill_name: management-collaboration
+    category: manage
+  - skill_name: dependency-scheduling
     category: manage
   - skill_name: token-management
     category: manage

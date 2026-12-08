@@ -402,17 +402,6 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         self.assertNotIn("共 14 个", method)
         self.assertNotIn("ADR（缺失）", method)
 
-        provider = (
-            ROOT
-            / "orchestration"
-            / "auto-code-generator"
-            / "references"
-            / "execution-providers"
-            / "sol-luna.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("按 `../..`（向上两级）", provider)
-        self.assertNotIn("向上三级", provider)
-
     def test_derived_documents_match_the_root_registry(self) -> None:
         self.assertEqual([], load_registry_view().collect_drift(ROOT))
 

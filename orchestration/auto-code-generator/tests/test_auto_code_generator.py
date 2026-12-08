@@ -9,7 +9,9 @@ from pathlib import Path
 
 SKILLS_ROOT = Path(__file__).resolve().parents[3]
 AUTO_ROOT = SKILLS_ROOT / "orchestration" / "auto-code-generator"
-PROVIDER_ROOT = SKILLS_ROOT / "_providers" / "sol-luna"
+METHOD_ROOT = SKILLS_ROOT / "method-router"
+MANAGEMENT_ROOT = METHOD_ROOT / "management-collaboration"
+SCHEDULING_ROOT = METHOD_ROOT / "dependency-scheduling"
 
 
 CONTRACT_REFERENCES = (
@@ -17,7 +19,18 @@ CONTRACT_REFERENCES = (
     "references/git-delivery.md",
     "references/pre-pr-local-verification.md",
     "references/project-workflows.md",
-    "references/execution-providers/sol-luna.md",
+)
+# 派发线上不该再出现的具名实现：模型名、宿主专有词、成本档位和已删除的适配层。
+RETIRED_DELEGATION_TOKENS = (
+    "luna",
+    "sol-luna",
+    "spawn_agent",
+    "fork_turns",
+    "reasoning_effort",
+    "低成本模型",
+    "低成本执行档位",
+    "_providers",
+    "execution-providers",
 )
 
 
@@ -28,17 +41,19 @@ def read_contract_text() -> str:
 
 
 class AutoCodeGeneratorContractTests(unittest.TestCase):
-    def test_skill_provider_contract_path_is_resolved_from_skill_directory(self) -> None:
-        adapter = (AUTO_ROOT / "references/execution-providers/sol-luna.md").read_text(
-            encoding="utf-8"
+    def test_cross_skill_references_resolve_from_the_skill_file(self) -> None:
+        # 跨 Skill 引用写成「规范 skill_name 加完整相对路径」；路径写错不会报错，只会静默指向不存在的文件。
+        skill_path = AUTO_ROOT / "SKILL.md"
+        references = re.findall(
+            r"\[[^]]+\]\((\.\./\.\./method-router/[^)#]+)\)",
+            skill_path.read_text(encoding="utf-8"),
         )
-        relative_root = re.search(r"按 `([^`]+)`（向上两级）定位权威 skills 根目录", adapter)
-        self.assertIsNotNone(relative_root)
-        provider_contract = (
-            AUTO_ROOT / relative_root.group(1) / "_providers/sol-luna/CONTRACT.md"
-        ).resolve()
-        self.assertEqual(PROVIDER_ROOT.resolve(), provider_contract.parent)
-        self.assertTrue(provider_contract.is_file())
+        self.assertIn(
+            "../../method-router/dependency-scheduling/references/dag-scheduling.md",
+            references,
+        )
+        for reference in references:
+            self.assertTrue((skill_path.parent / reference).resolve().is_file(), reference)
 
     def test_all_explicit_skill_reference_links_resolve(self) -> None:
         skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -72,21 +87,17 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
 
     def test_project_policy_overrides_fallback_at_execution_boundaries(self) -> None:
         skill = read_contract_text()
-        adapter = (
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md"
-        ).read_text(encoding="utf-8")
         for phrase in (
             "没有活动 change 不等于没有项目流程",
             "本 skill 后文的 fallback 默认值不叠加生效",
             "不强行填入 DEMO_FAST/FULL",
             "不得仅因本 skill 把架构列为 Strict 而二次升级",
-            "先把项目实际测试策略传入 assignment 和 provider",
+            "先把项目实际测试策略写入 assignment",
             "不能等同于 `qeda-vibe-coding` 收敛 schema",
             "没有 tracker 时仅用当前对话协调",
+            "以下闭环只在项目要求、用户选择 TDD，或 fallback 适用 TDD 时执行",
         ):
             self.assertIn(phrase, skill)
-        self.assertIn("不由 provider 增加 RED 门禁", adapter)
-        self.assertIn("适用 TDD 时", adapter)
 
     def test_planning_git_and_verification_have_separate_state_rules(self) -> None:
         skill = read_contract_text()
@@ -163,77 +174,75 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         ):
             self.assertGreaterEqual(len(by_name[name]["expectations"]), 3)
 
-    def test_luna_tier_binds_to_host_capability_without_fallback(self) -> None:
+    def test_delegation_line_is_model_and_host_agnostic(self) -> None:
         active_files = (
+            SKILLS_ROOT / "AGENTS.md",
+            METHOD_ROOT / "SKILL.md",
+            METHOD_ROOT / "references" / "method-mapping.yaml",
+            MANAGEMENT_ROOT / "SKILL.md",
+            SCHEDULING_ROOT / "SKILL.md",
+            SCHEDULING_ROOT / "references" / "dag-scheduling.md",
             AUTO_ROOT / "SKILL.md",
+            *(AUTO_ROOT / path for path in CONTRACT_REFERENCES),
             AUTO_ROOT / "evals" / "evals.json",
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md",
-            PROVIDER_ROOT / "CONTRACT.md",
         )
 
         for path in active_files:
             content = path.read_text(encoding="utf-8")
-            self.assertIn("低成本执行档位", content, path)
-            for retired in (
-                "deepseek",
-                "DeepSeek",
-                "gpt-5.3-codex-spark",
-                "gpt-5.4-mini",
-                "gpt-5.6-terra",
-                "codex_exec",
-                "claude_code",
-                "modelOverrides",
-            ):
-                self.assertNotIn(retired, content, path)
+            with self.subTest(path=path):
+                for retired in RETIRED_DELEGATION_TOKENS:
+                    self.assertFalse(
+                        retired in content.lower(), f"{retired!r} 仍在 {path.name} 中"
+                    )
+                # “Sol”曾是协调者的代称；按整词匹配，避免误伤 solution 之类的词。
+                self.assertIsNone(re.search(r"(?<![A-Za-z])Sol(?![A-Za-z])", content))
 
-        for path in (
-            AUTO_ROOT / "SKILL.md",
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md",
-            PROVIDER_ROOT / "CONTRACT.md",
+        for removed in (
+            SKILLS_ROOT / "_providers",
+            AUTO_ROOT / "references" / "execution-providers",
         ):
-            content = path.read_text(encoding="utf-8")
-            self.assertIn("spawn_agent", content, path)
-            self.assertIn("reasoning_effort", content, path)
-            self.assertIn('fork_turns="none"', content, path)
-            self.assertIn("由 Sol 直接执行", content, path)
+            self.assertFalse(removed.exists(), removed)
 
-        adapter = (
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("宿主实际能力面", adapter)
-        self.assertIn("宿主能力超出当前授权", adapter)
-        self.assertIn("不调用外部通道", adapter)
-        self.assertIn("不调用外部 runner", adapter)
+    def test_delegation_rules_are_owned_by_the_collaboration_method(self) -> None:
+        # 通用委派规则只在方法论里定义一次；执行层写明自己的落点并引用它。
+        management = (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
 
-    def test_luna_permission_gate_fails_closed_without_host_enforcement(self) -> None:
-        contract_files = (
-            AUTO_ROOT / "SKILL.md",
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md",
-            PROVIDER_ROOT / "CONTRACT.md",
+        for phrase in (
+            "任务卡不是安全边界",
+            "宿主无法强制",
+            "由协调者直接执行",
+            "只用宿主原生的子 Agent 能力",
+            "不指定执行者使用的模型或推理强度",
+            "不自动重跑",
+            "用户在当前任务明确要求不委派",
+        ):
+            self.assertIn(phrase, management)
+        self.assertIn(
+            "[管理与协作方法论](../../method-router/management-collaboration/SKILL.md)",
+            skill,
         )
+        self.assertIn("### 3.8 委派边界", skill)
 
-        for path in contract_files:
-            content = path.read_text(encoding="utf-8")
-            self.assertIn("任务卡不是安全边界", content, path)
-            self.assertIn("只读工具白名单", content, path)
-            self.assertIn("路径沙箱", content, path)
-            self.assertIn("命令限制", content, path)
-            self.assertIn("宿主无法强制", content, path)
-            self.assertIn("由 Sol 直接执行", content, path)
+    def test_delegation_permission_gate_fails_closed_without_host_enforcement(self) -> None:
+        management = (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
 
-        for retired in (
-            "luna-models.json",
-            "scripts/sol_luna.py",
-            "scripts/bootstrap.sh",
-            "tests/test_sol_luna.py",
-            "references/project-template/AGENTS.md",
-            "references/project-template/CLAUDE.md",
-            "references/project-template/.claude/agents/luna-scout.md",
-            "references/project-template/.claude/agents/luna-worker.md",
-            "references/project-template/.claude/agents/luna-critic.md",
-            "references/project-template/.claude/agents/luna-tester.md",
+        for content, owner in ((management, "方法论"), (skill, "执行层")):
+            for phrase in (
+                "任务卡不是安全边界",
+                "宿主无法强制",
+                "由协调者直接执行",
+                "BLOCKED",
+            ):
+                self.assertIn(phrase, content, owner)
+        for phrase in (
+            "只读工具白名单",
+            "路径沙箱",
+            "命令限制",
+            "不调用外部通道",
         ):
-            self.assertFalse((PROVIDER_ROOT / retired).exists(), retired)
+            self.assertIn(phrase, skill)
 
     def test_maintained_view_initialization_and_drift_contract_is_explicit(self) -> None:
         skill = read_contract_text()
@@ -249,36 +258,34 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, skill)
 
-    def test_sol_luna_adapter_preserves_a_cohesive_scenario_group(self) -> None:
-        adapter = (
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md"
-        ).read_text(encoding="utf-8")
+    def test_scheduling_method_owns_gates_and_cohesive_units(self) -> None:
+        scheduling = (SCHEDULING_ROOT / "SKILL.md").read_text(encoding="utf-8")
 
         for phrase in (
-            "Luna 默认开启",
-            "只用 Sol",
-            "低成本执行档位",
-            "完整内聚场景组",
-            "六字段任务卡",
-            "不得拆分 RED、GREEN、REFACTOR",
-            "充分利用可用卡槽",
-            "领导协调、依赖确认、证据",
-            "安全隔离证据不足时串行优先",
-            "任务不清晰先问 Sol",
-            "NEEDS_CONTEXT` / `NEEDS_COORDINATION",
-            "provider 不适用",
+            "依赖就绪不等于安全可并行",
+            "无法证明隔离时串行",
+            "不为填满卡槽拆分内聚的工作项",
+            "同一个执行者在同一上下文完成",
+            "执行者自报完成不释放后继",
+            "五道隔离门禁",
+            "冻结相关 WIP",
         ):
-            self.assertIn(phrase, adapter)
+            self.assertIn(phrase, scheduling)
+        for gate in ("依赖", "写入", "资源", "契约", "验证"):
+            self.assertRegex(scheduling, rf"(?m)^\| {gate} \|")
 
-    def test_shared_provider_is_not_a_user_triggered_skill(self) -> None:
-        self.assertTrue((PROVIDER_ROOT / "CONTRACT.md").is_file())
-        self.assertFalse((PROVIDER_ROOT / "SKILL.md").exists())
-        self.assertTrue((PROVIDER_ROOT / "references" / "result-schema.json").is_file())
+    def test_return_contract_lives_with_the_collaboration_method(self) -> None:
+        contract = MANAGEMENT_ROOT / "references" / "return-contract.json"
+        self.assertTrue(contract.is_file())
+        self.assertIn(
+            "references/return-contract.json",
+            (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8"),
+        )
 
-    def test_provider_result_statuses_match_auto_code_contract(self) -> None:
+    def test_return_contract_statuses_match_auto_code_contract(self) -> None:
         skill = read_contract_text()
         schema = json.loads(
-            (PROVIDER_ROOT / "references" / "result-schema.json").read_text(
+            (MANAGEMENT_ROOT / "references" / "return-contract.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -301,25 +308,17 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         for status in (*group_statuses, *task_statuses):
             self.assertIn(f"`{status}`", skill)
 
-    def test_shared_dag_method_and_auto_code_projection_are_explicit(self) -> None:
+    def test_scheduling_method_and_auto_code_projection_are_explicit(self) -> None:
         skill = read_contract_text()
-        router = (SKILLS_ROOT / "method-router" / "SKILL.md").read_text(
+        router = (METHOD_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        mapping = (METHOD_ROOT / "references" / "method-mapping.yaml").read_text(
             encoding="utf-8"
         )
-        mapping = (
-            SKILLS_ROOT / "method-router" / "references" / "method-mapping.yaml"
-        ).read_text(encoding="utf-8")
-        management = (
-            SKILLS_ROOT / "method-router" / "management-collaboration" / "SKILL.md"
-        ).read_text(encoding="utf-8")
-        dag_method_path = (
-            SKILLS_ROOT
-            / "method-router"
-            / "management-collaboration"
-            / "references"
-            / "dag-scheduling.md"
-        )
+        scheduling = (SCHEDULING_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        dag_method_path = SCHEDULING_ROOT / "references" / "dag-scheduling.md"
         self.assertTrue(dag_method_path.is_file())
+        # 算法只住在调度 skill 里，分工 skill 不留副本。
+        self.assertFalse((MANAGEMENT_ROOT / "references" / "dag-scheduling.md").exists())
         dag_method = dag_method_path.read_text(encoding="utf-8")
         evals = json.loads(
             (AUTO_ROOT / "evals" / "evals.json").read_text(encoding="utf-8")
@@ -329,7 +328,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         for phrase in ("DAG", "有向无环图", "依赖图", "拓扑", "关键路径"):
             self.assertIn(phrase, router)
             self.assertIn(phrase, mapping)
-        self.assertIn("references/dag-scheduling.md", management)
+        self.assertIn("references/dag-scheduling.md", scheduling)
         for phrase in (
             "u → v",
             "未知节点",
@@ -350,7 +349,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             "task DAG",
             "场景组 DAG",
             "五项隔离门禁",
-            "../../method-router/management-collaboration/references/dag-scheduling.md",
+            "../../method-router/dependency-scheduling/references/dag-scheduling.md",
             "完成事件驱动",
             "ready_queue",
             "不等待同一拓扑层全部结束",
@@ -372,7 +371,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             }.issubset(eval_by_name)
         )
         release_eval = eval_by_name["ready_queue_releases_successor_immediately"]
-        self.assertIn("A 已由 Sol 验收", release_eval["prompt"])
+        self.assertIn("A 已由协调者验收", release_eval["prompt"])
         self.assertIn("立即释放 C", release_eval["expected_output"])
         self.assertIn("不等待 B", release_eval["expected_output"])
         partial_eval = eval_by_name[
@@ -478,13 +477,11 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, closeout["expected_output"])
 
-    def test_time_management_reaches_assignment_provider_and_result_contract(self) -> None:
+    def test_time_management_reaches_assignment_and_return_contract(self) -> None:
         skill = read_contract_text()
-        adapter = (
-            AUTO_ROOT / "references" / "execution-providers" / "sol-luna.md"
-        ).read_text(encoding="utf-8")
+        management = (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8")
         schema = json.loads(
-            (PROVIDER_ROOT / "references" / "result-schema.json").read_text(
+            (MANAGEMENT_ROOT / "references" / "return-contract.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -497,10 +494,8 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             "timeout_action:",
         ):
             self.assertIn(phrase, skill)
-        self.assertIn("六字段任务卡的“约束”", adapter)
+        self.assertIn("写进任务卡的“约束”", management)
         for phrase in (
-            "统一返回验收规则",
-            "原生 Luna",
             "更新 tracker 前",
             "带 timebox 的结果不得使用 `N/A`",
         ):

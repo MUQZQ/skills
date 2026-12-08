@@ -11,7 +11,7 @@ description: >
   状态账本或 Git 授权。
 ---
 
-# 自动代码生成器 v5.6
+# 自动代码生成器 v5.7
 
 ## 定位
 
@@ -128,7 +128,7 @@ Detect & Route
 
 每次执行都输出一句所有权决定：`因为 {证据}，由 {owner} 管理生命周期；本 skill 仅负责 {范围}`。
 
-此决定约束后续每个阶段、worker assignment、provider 指令和最终报告。项目已定义入口、风险档位、
+此决定约束后续每个阶段、worker assignment 和最终报告。项目已定义入口、风险档位、
 测试顺序、基线或收尾规则时，直接使用其原名与要求；本 skill 后文的 fallback 默认值不叠加生效。
 项目流程适配按 [项目工作流适配](references/project-workflows.md) 的当前阶段读取；
 不把参考项目某个版本的规则冻结成通用默认值。活动变更优先、Vibe 收敛、Strict worker 与收尾要求
@@ -288,17 +288,18 @@ change 投影与 prospective current view，由官方生命周期负责同步与
 
 ### 3.3 DAG 方法投影和安全并行
 
-并行调度前完整读取并执行共享方法
-`../../method-router/management-collaboration/references/dag-scheduling.md`。共享方法拥有节点/边校验、环检测、
-图收缩、拓扑层、关键路径、`ready_queue`、完成事件驱动释放和失败后继隔离；本阶段只负责自动编码领域投影：
+并行调度前完整读取并执行 [dependency-scheduling](../../method-router/dependency-scheduling/SKILL.md) 的
+[`references/dag-scheduling.md`](../../method-router/dependency-scheduling/references/dag-scheduling.md)。共享方法拥有节点/边校验、环检测、
+图收缩、拓扑层、关键路径、`ready_queue`、完成事件驱动释放和失败后继隔离，并定义五道隔离门禁的通用判断标准；
+本阶段只负责自动编码领域投影：
 
 - 从权威 tracker 构建 `task DAG`，节点保持 tracker task 的正式依赖和验收身份；
 - 把 3.2 已批准的内聚分组作为收缩映射，组内顺序写入 `internal_order`，跨组依赖形成临时`场景组 DAG`；
 - 把下述五项隔离门禁实现为共享方法的 `eligible(node)`，只有依赖就绪且安全准入的组才能执行；
-- 只有组内全部底层 task 和组级场景都经 3.6 的 Sol 验收满足，才产生一次场景组完成事件；worker 自报完成不能释放后继或改写权威状态。
+- 只有组内全部底层 task 和组级场景都经 3.6 的协调者验收满足，才产生一次场景组完成事件；worker 自报完成不能释放后继或改写权威状态。
 
 DAG 调度的目标是缩短关键路径和总执行时长，同时控制上下文、冲突和失败恢复成本；不以填满卡槽或最大化并发数为目标。
-运行时按完成事件驱动：Sol 验收整个场景组后立即更新后继入度，把新就绪且通过隔离门禁的组加入
+运行时按完成事件驱动：协调者验收整个场景组后立即更新后继入度，把新就绪且通过隔离门禁的组加入
 `ready_queue`，有空闲卡槽就立即调度，不等待同一拓扑层全部结束。拓扑层只用于解释依赖结构和估算并行
 机会，不是执行屏障，也不落盘为第二状态源。部分 task 合格不能释放依赖整个场景组的后继；先按 3.6
 更新已合格 task，再从权威 tracker 重算 `task DAG`、场景组边界和 `ready_queue`。
@@ -318,9 +319,11 @@ DAG 调度的目标是缩短关键路径和总执行时长，同时控制上下�
 ### 3.4 Worker assignment
 
 有子 Agent 能力且项目允许时，每个 Strict 独立场景组使用上下文全新、输入受限的 worker。其他档位按
-成本收益选择协调者直做或使用同一合同。worker 不拥有 task 状态、Git、归档或整个 change 的完成判定。
+成本收益选择协调者直做或使用同一任务卡。worker 不拥有 task 状态、Git、归档或整个 change 的完成判定。
 
-每次 assignment 直接在调用中包含：
+每次 assignment 直接在调用中包含。它是 [management-collaboration](../../method-router/management-collaboration/SKILL.md)
+六字段任务卡在自动编码领域的展开：`group_goal` 与 `tasks` 属于目标，`allowed_writes` 是允许范围，
+`forbidden_scope` 是禁止范围，其余字段分别归入约束、预期输出和验证证据：
 
 ```yaml
 change: 当前 change 与 schema，或 fallback 计划标识
@@ -336,7 +339,7 @@ forbidden_scope: 排除项、相邻任务、Git 和生命周期状态
 focused_tests: 组级命令及其覆盖的底层任务/场景
 task_checkpoints: 每个 task 需要返回的 diff、测试和验收证据
 group_acceptance: 组完成所需的组合场景证据
-return_contract: group_status、逐 task 的 task_result 与证据、实际修改文件、命令结果、疑虑、协调事项
+return_contract: group_status、逐 task 的 task_result 与证据、实际修改文件、命令结果、疑虑、协调事项，结构见 management-collaboration 的 references/return-contract.json
 time_management:
   timebox: 本轮时间预算
   critical_path: 本组在场景组 DAG 中的关键路径信息
@@ -350,8 +353,8 @@ time_management:
 
 ### 3.5 场景组内 TDD
 
-先把项目实际测试策略传入 assignment 和 provider：项目不强制 TDD 时可先实现后补测试，并如实
-报告“测试补齐”；不得因下述步骤、provider 中的 TDD 描述或输出指标重新强制 RED。
+先把项目实际测试策略写入 assignment：项目不强制 TDD 时可先实现后补测试，并如实
+报告“测试补齐”；不得因下述步骤或输出指标重新强制 RED。
 以下闭环只在项目要求、用户选择 TDD，或 fallback 适用 TDD 时执行。
 
 对可观察行为变更，在同一场景组和 worker 内执行完整闭环，不把 RED、GREEN、REFACTOR 或紧密相连的
@@ -387,18 +390,18 @@ worker 返回后，协调者必须检查共享工作树中的：
 [Git 与交付](references/git-delivery.md) 的“增量交付检查点”及“Git 与外部动作边界”；
 只有完整验收的交付切片才可提交，不触发归档，也不替代逐 task 验收。
 
-### 3.8 Luna 执行模式
+### 3.8 委派边界
 
-委派前完整读取 [Luna 原生执行适配](references/execution-providers/sol-luna.md) 及其指向的
-共享契约。Luna 是低成本执行档位，不绑定固定模型名：按宿主当前 `spawn_agent` 说明，优先使用
-宿主提供的低成本或快速模型；没有这种模型时，在同一模型上使用较低的 `reasoning_effort`。
-调用时显式传入所选模型或较低的精力档位、`fork_turns="none"` 和输入受限任务卡。
-任务卡不是安全边界；任务要求只读工具白名单、路径沙箱或命令限制而宿主无法强制时，
-不得把自然语言约束当作隔离。档位无法落实或宿主能力超出当前授权时，只有项目允许协调者实施
-才由 Sol 直接执行；项目要求独立 worker 时保持 BLOCKED，不调用外部通道绕过。
-原生 Luna 使用适配文档的统一返回验收规则，由 Sol 在更新 tracker 前核对实际 diff、逐 task
-证据与时间盒；带 timebox 的结果不得使用 `N/A`。已启动任务失败时先检查现场，再恢复原 worker、
-重划边界或按项目允许的方式接管，不自动重复执行。
+委派边界按 [管理与协作方法论](../../method-router/management-collaboration/SKILL.md) 的铁律 R6、R7
+和「委派边界」执行：只用宿主原生的子 Agent 能力，执行者使用全新上下文和输入受限的任务卡；本 skill
+不指定执行者使用的模型或推理强度，由宿主配置和模型路由决定。落到本 skill 的三条：
+
+- 任务卡不是安全边界。宿主无法强制任务所需的只读工具白名单、路径沙箱或命令限制时不委派：项目允许
+  协调者实施才由协调者直接执行，项目要求独立 worker 时保持 BLOCKED，不调用外部通道绕过。
+- 执行者按 [返回契约](../../method-router/management-collaboration/references/return-contract.json)
+  返回，由协调者在更新 tracker 前核对实际 diff、逐 task 证据与时间盒；带 timebox 的结果不得使用 `N/A`。
+- 已启动的 worker 失败时先检查共享工作树、diff、测试和返回结果，再恢复原 worker、重划边界或按项目
+  允许的方式接管，不自动重复执行。
 
 ## Stage 4：Review & Verify final state
 
@@ -569,6 +572,6 @@ QEDAgent `scripts/pr-closeout.mjs`：冲突标记扫描、领域门禁、冻结�
 
 ---
 
-*版本：5.6*
-*最后更新：2026-11-18*
-*变更：v5.6 增生命周期结论门禁模式（门禁读提交树、结论精确首行、归档与基础映射、独立复核）与四条对应反例；新增验收级声明覆盖模式（验收覆盖单位=产品声明而非改动面；全量动态装载>静态排查；状态断言收敛等待；工具失败与系统失败分离记录；前提类失败=交付边界合规路径）与五条对应实战反例；v5.4 增行为搬移类守卫通道与 PR 收口门禁模式；v5.3 增缺陷修复验证两类通道匹配规则与 PR 前本地验证增量复用；按 V97 修正 Strict 收尾命令。*
+*版本：5.7*
+*最后更新：2026-12-09*
+*变更：v5.7 去掉模型档位与宿主专有词，委派边界改为引用管理与协作方法论，并行调度改引 dependency-scheduling，assignment 归并到六字段任务卡；v5.6 增生命周期结论门禁模式（门禁读提交树、结论精确首行、归档与基础映射、独立复核）与四条对应反例；新增验收级声明覆盖模式（验收覆盖单位=产品声明而非改动面；全量动态装载>静态排查；状态断言收敛等待；工具失败与系统失败分离记录；前提类失败=交付边界合规路径）与五条对应实战反例；v5.4 增行为搬移类守卫通道与 PR 收口门禁模式；v5.3 增缺陷修复验证两类通道匹配规则与 PR 前本地验证增量复用；按 V97 修正 Strict 收尾命令。*

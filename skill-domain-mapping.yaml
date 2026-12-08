@@ -397,8 +397,13 @@
         },
         "management-collaboration": {
           "skill_name": "management-collaboration",
-          "description": "管理与协作方法论。用于多 Agent 或多人任务中的角色分工、责任归属、任务委派、并行卡槽、依赖波次、 阻塞升级、反馈闭环和复盘改进。当用户提到管理、协作、分工、委派、协调、责任、资源、排期、 子 Agent、卡槽、DAG、有向无环图、依赖图、拓扑、关键路径或团队效率时使用；不替代项目自身的 生命周期、授权和 Git 规则。",
+          "description": "管理与协作方法论。用于多 Agent 或多人任务中的角色分工、责任归属、任务委派、时间盒、阻塞升级、反馈闭环和复盘改进。当用户提到管理、协作、分工、委派、责任、协调、资源、排期、子 Agent、卡槽、DAG、有向无环图、依赖图、拓扑、关键路径或团队效率时使用；并行与依赖调度由 dependency-scheduling 承担；不替代项目自身的生命周期、授权和 Git 规则。",
           "path": "method-router/management-collaboration/SKILL.md"
+        },
+        "dependency-scheduling": {
+          "skill_name": "dependency-scheduling",
+          "description": "依赖与并行调度方法论。用有向无环图表达工作项的硬依赖，经五道隔离门禁决定哪些工作可以同时执行，并在完成、失败或边界变化时释放或冻结后继。当用户提到并行调度、子 Agent 卡槽、DAG、有向无环图、依赖图、依赖波次、拓扑、关键路径、WIP 或看板时使用；责任分工、任务卡和时间盒由 management-collaboration 负责，不替代项目自身的任务状态、授权和 Git 规则。",
+          "path": "method-router/dependency-scheduling/SKILL.md"
         },
         "multidisciplinary-models": {
           "skill_name": "multidisciplinary-models",

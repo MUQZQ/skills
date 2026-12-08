@@ -452,8 +452,8 @@ class MethodRouterContractTest(unittest.TestCase):
     def test_eight_leaf_routes_are_narrow_unique_and_learning_does_not_hit(
         self,
     ) -> None:
-        self.assertIn("version: '3.12'", self.mapping)
-        self.assertIn("last_updated: '2026-11-28'", self.mapping)
+        self.assertIn("version: '3.13'", self.mapping)
+        self.assertIn("last_updated: '2026-12-09'", self.mapping)
         decide_block = self.mapping.split("\n  decide:\n", 1)[1].split(
             "\n  design:\n", 1
         )[0]
