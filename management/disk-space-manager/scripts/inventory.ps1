@@ -154,7 +154,8 @@ function Show-SystemUsage {
     }
 }
 
-function Show-Tree([string[]]$PathList, [int]$MinimumBytes, [int]$TopN) {
+function Show-Tree([string[]]$PathList, [long]$MinimumBytes, [int]$TopN) {
+    # 阈值用 64 位整数：-MinMb 达到 2048 时按 32 位算会溢出，结果是整段盘点没有输出。
     foreach ($rawPath in $PathList) {
         $path = ConvertTo-NormalPath $rawPath
         if (-not (Test-Path -LiteralPath $path)) { "## $path：不存在"; continue }
@@ -198,9 +199,11 @@ function Show-Tree([string[]]$PathList, [int]$MinimumBytes, [int]$TopN) {
         "## $path  合计 $(Format-Size $total.Bytes) / $($total.Files) 个文件"
         if ($usedBefore -ge 0) { Write-VolumeGapLine $path $total.Bytes $usedBefore }
         $shown = 0
+        $qualified = 0
         foreach ($child in ($children | Sort-Object { $_.Stats.Bytes } -Descending)) {
             if ($child.Stats.Bytes -lt $MinimumBytes) { break }
-            if ($shown -ge $TopN) { break }
+            $qualified++
+            if ($shown -ge $TopN) { continue }
             $shown++
             $suffix = ''
             if (-not $child.IsDirectory) { $suffix = '  [文件]' }
@@ -209,7 +212,10 @@ function Show-Tree([string[]]$PathList, [int]$MinimumBytes, [int]$TopN) {
         $notes = @()
         if ($linkCount -gt 0) { $notes += "$linkCount 个链接未计入" }
         if ($total.Errors -gt 0 -or $listErrors -gt 0) { $notes += "读不到 $($total.Errors + $listErrors) 项" }
-        $rest = $children.Count - $shown
+        # 达到阈值但被 -Top 截掉的，与不足阈值的分开说：混在一起会让人以为大项已经列全了。
+        $hidden = $qualified - $shown
+        if ($hidden -gt 0) { $notes += "另有 $hidden 项达到阈值，超出 -Top $TopN 未列出" }
+        $rest = $children.Count - $qualified
         if ($rest -gt 0) { $notes += "其余 $rest 项不足 $([math]::Round($MinimumBytes / 1MB)) MB 未列出" }
         if ($notes.Count -gt 0) { "（$($notes -join '；')）" }
     }
@@ -275,8 +281,9 @@ function Show-RecycleBin([string]$DriveLetter) {
     $root = ConvertTo-NormalPath ('{0}:\$Recycle.Bin' -f $DriveLetter)
     if (-not (Test-Path -LiteralPath $root)) { "盘 $DriveLetter 上没有回收站目录"; return }
     foreach ($sidDir in (Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction SilentlyContinue)) {
-        $items = @(Get-ChildItem -LiteralPath $sidDir.FullName -Force -ErrorAction SilentlyContinue)
-        if ($items.Count -le 1) { continue }
+        # 只有 desktop.ini 的目录是空的。按「条目数不超过 1」判断，会把只含一个孤儿的目录漏掉。
+        $items = @(Get-ChildItem -LiteralPath $sidDir.FullName -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'desktop.ini' })
+        if ($items.Count -eq 0) { continue }
         "=== 盘 $DriveLetter 的回收站（所有者 $($sidDir.Name)）==="
         $dataNames = @{}
         $recordNames = @{}
@@ -286,7 +293,6 @@ function Show-RecycleBin([string]$DriveLetter) {
             if (-not $item.PSIsContainer -and $item.Name.StartsWith('$I')) { $recordNames[$item.Name] = $true }
         }
         foreach ($item in ($items | Sort-Object LastWriteTime)) {
-            if ($item.Name -eq 'desktop.ini') { continue }
             if (-not $item.PSIsContainer -and $item.Name.StartsWith('$I')) {
                 $size = 0L
                 try {
@@ -298,7 +304,11 @@ function Show-RecycleBin([string]$DriveLetter) {
                         $length = [BitConverter]::ToInt32($bytes, 24)
                         $original = [System.Text.Encoding]::Unicode.GetString($bytes, 28, ($length - 1) * 2)
                     } else {
-                        $original = [System.Text.Encoding]::Unicode.GetString($bytes, 24, ($bytes.Length - 24 - 2))
+                        # 版本 1 的原路径放在固定 520 字节的缓冲区里，以空字符结尾，后面全是填充
+                        # （旧系统上还可能残留旧数据）。解码到第一个空字符为止。
+                        $original = [System.Text.Encoding]::Unicode.GetString($bytes, 24, $bytes.Length - 24)
+                        $terminator = $original.IndexOf([char]0)
+                        if ($terminator -ge 0) { $original = $original.Substring(0, $terminator) }
                     }
                     $state = ''
                     if (-not $dataNames.ContainsKey('$R' + $item.Name.Substring(2))) { $state = '  [数据文件已不存在]' }
@@ -339,52 +349,119 @@ function Show-RecycleBin([string]$DriveLetter) {
     }
 }
 
+function Invoke-GitLines([string]$RepoPath, [string[]]$GitArguments, [System.Collections.Generic.List[string]]$Failures) {
+    # 跑一条 git 命令并取输出行。失败时 git 把报错写到 stderr，照单全收会把报错误读成
+    # 「没有未提交改动」「分支 0 个」；这里记下失败的命令，报告里如实写「没查到」。
+    $output = @(& git -C $RepoPath -c core.fsmonitor=false @GitArguments 2>&1 | ForEach-Object { [string]$_ })
+    if ($LASTEXITCODE -ne 0) {
+        $detail = $output | Where-Object { $_ } | Select-Object -First 1
+        $Failures.Add("git $($GitArguments -join ' ') 失败（退出码 $LASTEXITCODE）：$detail")
+        return
+    }
+    $output | Where-Object { $_ }
+}
+
+function Format-KnownCount($Count) {
+    # git 查询失败时数量未知，显示「未查到」；显示成 0 会被读成「没有」。
+    if ($null -eq $Count) { return '未查到' }
+    return [string]$Count
+}
+
 function Get-RepoReport([string]$RepoPath) {
     # 返回哈希表而不是直接打印，便于调用方决定输出形式。
-    $report = @{ Remotes = @(); Unpushed = @(); BranchCount = 0; Head = ''; LastCommit = ''; DirtyCount = 0; DirtySample = @(); StashCount = 0 }
+    # 数量为 $null 表示没查到（对应的 git 命令失败），失败原因列在 GitErrors 里。
+    $report = @{
+        Remotes = @(); Unpushed = @(); BranchCount = $null; Head = ''; LastCommit = ''
+        DirtyCount = $null; DirtySample = @(); StashCount = $null; GitErrors = @(); IsBare = $false
+    }
+    $failures = New-Object System.Collections.Generic.List[string]
     try {
-        $report.Remotes = @(& git -C $RepoPath remote -v 2>&1 | ForEach-Object { [string]$_ })
-        $heads = @(& git -C $RepoPath for-each-ref --format='%(objectname) %(refname:short)' refs/heads 2>&1 | ForEach-Object { [string]$_ } | Where-Object { $_ })
-        $report.BranchCount = $heads.Count
+        # 裸仓库没有工作树，「未提交改动」和贮藏无从查起，报告里不列这两项。
+        $bare = & git -C $RepoPath rev-parse --is-bare-repository 2>$null
+        $report.IsBare = ($LASTEXITCODE -eq 0 -and "$bare".Trim() -eq 'true')
+        $report.Remotes = @(Invoke-GitLines $RepoPath @('remote', '-v') $failures)
+        $before = $failures.Count
+        $heads = @(Invoke-GitLines $RepoPath @('for-each-ref', '--format=%(objectname) %(refname:short)', 'refs/heads') $failures)
+        if ($failures.Count -eq $before) { $report.BranchCount = $heads.Count }
         foreach ($head in $heads) {
             $parts = $head.Split(' ', 2)
             if ($parts.Count -ne 2) { continue }
             # 分支提交不在任何远端跟踪引用里 = 本机独有的未推送工作，删掉就没了。
-            $contained = @(& git -C $RepoPath for-each-ref --contains $parts[0] --format='%(refname)' refs/remotes 2>&1 | ForEach-Object { [string]$_ } | Where-Object { $_ })
-            if ($contained.Count -eq 0) { $report.Unpushed += ('{0} ({1})' -f $parts[1], $parts[0].Substring(0, [math]::Min(10, $parts[0].Length))) }
+            $before = $failures.Count
+            $contained = @(Invoke-GitLines $RepoPath @('for-each-ref', '--contains', $parts[0], '--format=%(refname)', 'refs/remotes') $failures)
+            if ($failures.Count -gt $before) {
+                $report.Unpushed += ('{0} （无法确认是否已推送，见下方 git 失败）' -f $parts[1])
+            } elseif ($contained.Count -eq 0) {
+                $report.Unpushed += ('{0} ({1})' -f $parts[1], $parts[0].Substring(0, [math]::Min(10, $parts[0].Length)))
+            }
         }
-        $report.Head = (& git -C $RepoPath rev-parse --short HEAD 2>&1 | ForEach-Object { [string]$_ }) -join ''
-        $report.LastCommit = (& git -C $RepoPath log -1 --format='%ad %s' --date=short 2>&1 | ForEach-Object { [string]$_ }) -join ''
-        $status = @(& git -C $RepoPath -c core.fsmonitor=false status --porcelain --untracked-files=normal 2>&1 | ForEach-Object { [string]$_ } | Where-Object { $_ })
-        $report.DirtyCount = $status.Count
-        $report.DirtySample = @($status | Select-Object -First 12)
-        $report.StashCount = @(& git -C $RepoPath stash list 2>&1 | ForEach-Object { [string]$_ } | Where-Object { $_ }).Count
+        # HEAD 解析不出来有两种情况：当前分支还没有提交（刚建的仓库、orphan 分支都是这样），
+        # 这是正常状态，不算检查失败；仓库本身读不了才是。HEAD 仍指向某个分支名，就属于前一种。
+        $head = & git -C $RepoPath rev-parse --short HEAD 2>$null
+        $headExit = $LASTEXITCODE
+        if ($headExit -eq 0) {
+            $report.Head = ($head | ForEach-Object { [string]$_ }) -join ''
+            $report.LastCommit = (Invoke-GitLines $RepoPath @('log', '-1', '--format=%ad %s', '--date=short') $failures) -join ''
+        } else {
+            & git -C $RepoPath symbolic-ref --quiet HEAD 2>$null | Out-Null
+            if ($LASTEXITCODE -eq 0 -and $failures.Count -eq 0) {
+                $report.Head = '（尚无提交）'
+                $report.LastCommit = '-'
+            } else {
+                $failures.Add("git rev-parse --short HEAD 失败（退出码 $headExit），HEAD 也不是指向分支名的符号引用")
+                $report.Head = '未查到'
+            }
+        }
+        if ($report.IsBare) { $report.DirtyCount = '不适用'; $report.StashCount = '不适用' } else {
+            $before = $failures.Count
+            $status = @(Invoke-GitLines $RepoPath @('status', '--porcelain', '--untracked-files=normal') $failures)
+            if ($failures.Count -eq $before) {
+                $report.DirtyCount = $status.Count
+                $report.DirtySample = @($status | Select-Object -First 12)
+            }
+            $before = $failures.Count
+            $stash = @(Invoke-GitLines $RepoPath @('stash', 'list') $failures)
+            if ($failures.Count -eq $before) { $report.StashCount = $stash.Count }
+        }
     } catch {
-        Write-Warning "仓库检查失败：$RepoPath  $($_.Exception.Message)"
+        $failures.Add("仓库检查失败：$($_.Exception.Message)")
     }
+    $report.GitErrors = @($failures)
+    if ($failures.Count -gt 0) { $script:checkFailed = $true }
     return $report
 }
 
 function Write-RepoReport([string]$Name, $Report) {
-    "  仓库：$Name  分支 $($Report.BranchCount) 个，HEAD $($Report.Head)，最近提交 $($Report.LastCommit)"
+    $kind = '仓库'
+    if ($Report.IsBare) { $kind = '裸仓库' }
+    "  ${kind}：$Name  分支 $(Format-KnownCount $Report.BranchCount) 个，HEAD $($Report.Head)，最近提交 $($Report.LastCommit)"
     foreach ($line in $Report.Remotes) { "    $line" }
     foreach ($line in $Report.Unpushed) { "    未推送分支：$line" }
-    "  未提交/未跟踪条目：$($Report.DirtyCount)   贮藏：$($Report.StashCount)"
+    "  未提交/未跟踪条目：$(Format-KnownCount $Report.DirtyCount)   贮藏：$(Format-KnownCount $Report.StashCount)"
     foreach ($line in $Report.DirtySample) { "    $line" }
+    foreach ($line in $Report.GitErrors) { "    git 检查失败：$line" }
+}
+
+function Test-RepoPath([string]$Path) {
+    # 是不是仓库：有 .git 的是普通仓库或工作树；没有 .git 而本身是裸仓库的，只能问 git。
+    if (Test-Path -LiteralPath (Join-Path $Path '.git')) { return $true }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return $false }
+    $bare = & git -C $Path rev-parse --is-bare-repository 2>$null
+    return ($LASTEXITCODE -eq 0 -and "$bare".Trim() -eq 'true')
 }
 
 function Show-Repo([string]$RepoPath, [switch]$RecurseChildren) {
     $path = ConvertTo-NormalPath $RepoPath
     if (-not (Test-Path -LiteralPath $path)) { "目录不存在：$path"; return }
     if (-not $RecurseChildren) {
-        if (-not (Test-Path -LiteralPath (Join-Path $path '.git'))) { "不是 git 仓库：$path"; return }
+        if (-not (Test-RepoPath $path)) { "不是 git 仓库：$path"; return }
         Write-RepoReport $path (Get-RepoReport $path)
         return
     }
     # 被删的往往是一个装了多个项目的工作目录：逐个子目录看，区分仓库与普通目录。
     foreach ($child in (Get-ChildItem -LiteralPath $path -Force | Sort-Object Name)) {
         if (-not $child.PSIsContainer) { "  文件  {0}  {1:N1} MB  {2}" -f $child.Name, ($child.Length / 1MB), $child.LastWriteTime.ToString('yyyy-MM-dd'); continue }
-        if (Test-Path -LiteralPath (Join-Path $child.FullName '.git')) {
+        if (Test-RepoPath $child.FullName) {
             Write-RepoReport $child.Name (Get-RepoReport $child.FullName)
         } else {
             $stats = Get-TreeStats $child.FullName
@@ -438,6 +515,11 @@ function Show-Processes([string]$Prefixes) {
     $hits.Values | Sort-Object Name | ForEach-Object { '  {0}({1})  {2}' -f $_.Name, $_.Id, $_.Where }
 }
 
+# 盘点本身不改任何东西，但「没查到」不能带着退出码 0 返回，否则调用方会把没报错当成没问题。
+$script:checkFailed = $false
+# 兜住未被局部处理的终止性错误：打印原因并以非 0 退出，而不是静默地什么都不输出。
+trap { "错误：$($_.Exception.Message)"; exit 1 }
+
 switch ($PSCmdlet.ParameterSetName) {
     'Drives' { Show-Drives }
     'Tree' { Show-Tree (Split-PathList $Paths) ([long]$MinMb * 1MB) $Top }
@@ -448,3 +530,5 @@ switch ($PSCmdlet.ParameterSetName) {
     'Processes' { Show-Processes $ProcessPrefixes }
     'System' { Show-SystemUsage }
 }
+if ($script:checkFailed) { exit 1 }
+exit 0

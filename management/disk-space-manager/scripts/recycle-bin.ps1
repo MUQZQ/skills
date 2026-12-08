@@ -2,8 +2,9 @@
 #
 # 清空分两步。先走系统接口 Clear-RecycleBin；它不认识「孤儿文件」（只有数据、没有 $I 登记记录，
 # 回收站界面里也看不到），遇到时会报「找不到文件」并半途中止。随后对本技能自己列出的剩余项
-# 直接删除：孤儿数据（体积达到 -MinOrphanBytes 的）和悬空的登记记录。
-# desktop.ini 永不触碰，范围限定在指定盘的回收站目录内。
+# 直接删除：孤儿数据（体积达到 -MinOrphanBytes 的）和悬空的登记记录。孤儿清掉之后再请系统接口
+# 收尾一次；仍有残留就计入失败，退出码非 0。
+# desktop.ini 永不触碰，范围限定在指定盘的回收站目录内当前用户的目录下；别的用户的目录只列出、不处理。
 #
 # 清空前先用 inventory.ps1 -BinDrive 看清原路径：被删的目录里可能藏着未推送的分支。
 #
@@ -33,6 +34,22 @@ function Get-BinSize([string]$BinRoot) {
     return @{ Bytes = $bytes; Files = $files; Errors = $errors }
 }
 
+function Test-BinDirectoryPresent([string]$SidDirectory) {
+    # 目录还在不在。用 Get-Item 而不是 Test-Path：悬空的联接在 Test-Path 下也算「不存在」，
+    # 而它列不出条目，应当算读不到，不能算没有。系统接口清空后把用户目录一并删掉的情况倒是真没有。
+    return $null -ne (Get-Item -LiteralPath $SidDirectory -Force -ErrorAction SilentlyContinue)
+}
+
+function Get-BinEntries([string]$SidDirectory) {
+    # 回收站的条目都直接放在用户目录下，数直接子项就知道是不是空的——不能只看体积：
+    # 0 字节的孤儿文件和被删空的目录占着条目，体积却是 0。
+    # 列不出条目等于没检查：错误数一起交回去，不能让列不出的目录被当成「空的」。
+    if (-not (Test-BinDirectoryPresent $SidDirectory)) { return @{ Count = 0; Errors = 0 } }
+    $listErrors = @()
+    $items = @(Get-ChildItem -LiteralPath $SidDirectory -Force -ErrorVariable listErrors -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'desktop.ini' })
+    return @{ Count = $items.Count; Errors = $listErrors.Count }
+}
+
 function Remove-BinLeftovers([string]$SidDir, [int64]$MinimumBytes) {
     # 只处理三类：没有对应数据的 $I 记录、没有对应记录的 $R 数据、名字不符合任何规则的孤儿条目。
     # 小于阈值的孤儿保留并列出，避免为了几 KB 去动来历不明的东西。
@@ -40,9 +57,13 @@ function Remove-BinLeftovers([string]$SidDir, [int64]$MinimumBytes) {
     # 「提示文字 + 哈希表」拼成的数组，取 .Bytes 会失败。
     $removedBytes = 0L
     $removedCount = 0
-    $failedCount = 0
     $keptCount = 0
-    $items = @(Get-ChildItem -LiteralPath $SidDir -Force -ErrorAction SilentlyContinue)
+    if (-not (Test-BinDirectoryPresent $SidDir)) { return @{ Bytes = $removedBytes; Removed = 0; Failed = 0; Kept = 0 } }
+    $listErrors = @()
+    $items = @(Get-ChildItem -LiteralPath $SidDir -Force -ErrorVariable listErrors -ErrorAction SilentlyContinue)
+    # 列不出的条目等于没检查：计入失败，退出码才会非 0。
+    $failedCount = $listErrors.Count
+    if ($failedCount -gt 0) { Write-Host "  有 $failedCount 项读不到，未处理" }
     $dataNames = @{}
     $recordNames = @{}
     foreach ($item in $items) {
@@ -52,6 +73,12 @@ function Remove-BinLeftovers([string]$SidDir, [int64]$MinimumBytes) {
     }
     foreach ($item in $items) {
         if ($item.Name -eq 'desktop.ini') { continue }
+        # 条目本身是链接时不按体积判断：跟进它的目标去统计，会凭别处的体积把它判成该删的大目录。
+        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            $keptCount++
+            Write-Host "  保留（链接）：$($item.Name)"
+            continue
+        }
         $kind = ''
         $bytes = 0L
         $isDirectory = $item.PSIsContainer
@@ -77,9 +104,9 @@ function Remove-BinLeftovers([string]$SidDir, [int64]$MinimumBytes) {
         }
         try {
             if ($isDirectory) {
-                # 被删目录里可能带链接，用 rd 删除：只删链接本身，不跟进。
-                & cmd.exe /c rd /s /q $item.FullName
-                if (Test-Path -LiteralPath $item.FullName) { throw '目录仍然存在（可能有文件被占用）' }
+                # 被删目录里可能带链接，用 rd 删除：只删链接本身，不跟进。路径由公共函数加引号后传入。
+                $deleteExit = Remove-TreeWithRd $item.FullName
+                if ($deleteExit -ne 0 -or (Test-Path -LiteralPath $item.FullName)) { throw "目录仍然存在（rd 退出码 $deleteExit，可能有文件被占用）" }
             } else {
                 Remove-Item -LiteralPath $item.FullName -Force -ErrorAction Stop
             }
@@ -96,33 +123,70 @@ function Remove-BinLeftovers([string]$SidDir, [int64]$MinimumBytes) {
 
 $totalRemoved = 0L
 $totalFailed = 0
-foreach ($rawLetter in (Split-PathList $Drive)) {
+$invalidDrive = $false
+# 回收站里每个用户一个以 SID 命名的目录。直接删除只对当前用户的目录做：别的用户的目录
+# （包括已删除账户留下的）不归当前调用方，系统接口也不会碰它们。
+$currentSid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+foreach ($rawLetter in (Split-CommaList $Drive)) {
     $letter = $rawLetter.TrimEnd(':').ToUpperInvariant()
-    if ($letter -notmatch '^[A-Z]$') { "忽略无效盘符：$rawLetter"; continue }
+    # 盘符写错不能只是跳过：调用方会以为这个盘已经处理过。
+    if ($letter -notmatch '^[A-Z]$') { "无效盘符：$rawLetter"; $invalidDrive = $true; continue }
     # 单引号：$Recycle 必须保持字面量。局部变量不能叫 $BinRoot：PowerShell 变量名不区分
     # 大小写，那会与同名参数变成同一个变量，参数在这里被覆盖后 -BinRoot 就形同虚设，
     # 脚本会去清真实回收站。
     $binDirectory = $letter + ':\$Recycle.Bin'
-    if ($BinRoot) { $binDirectory = ConvertTo-NormalPath $BinRoot }
+    if ($BinRoot) { $binDirectory = Resolve-FullDiskPath $BinRoot }
     $before = Get-BinSize $binDirectory
     '盘 {0}：回收站当前 {1} GB / {2} 个文件{3}' -f $letter, (Format-Gb $before.Bytes), $before.Files, $(if ($before.Errors -gt 0) { "（读不到 $($before.Errors) 项）" } else { '' })
     if (-not $Purge) { continue }
-    if ($before.Bytes -eq 0) { '  是空的，无需处理'; continue }
-    if (-not (Test-Path -LiteralPath $binDirectory)) { continue }
+    if (-not (Test-Path -LiteralPath $binDirectory)) { '  没有回收站目录，无需处理'; continue }
+    $listErrors = @()
+    $sidDirectories = @(Get-ChildItem -LiteralPath $binDirectory -Force -Directory -ErrorVariable listErrors -ErrorAction SilentlyContinue)
+    if ($listErrors.Count -gt 0) { "  有 $($listErrors.Count) 项读不到，未处理"; $totalFailed += $listErrors.Count }
+    $ownDirectories = New-Object System.Collections.Generic.List[string]
+    $entryCount = 0L
+    $unreadable = 0L
+    foreach ($sidDirectory in $sidDirectories) {
+        if ($sidDirectory.Name -ne $currentSid) { "  跳过（不是当前用户的回收站目录，未处理）：$($sidDirectory.Name)"; continue }
+        $ownDirectories.Add($sidDirectory.FullName)
+        $entries = Get-BinEntries $sidDirectory.FullName
+        $entryCount += $entries.Count
+        $unreadable += $entries.Errors
+    }
+    # 空不空看条目数，不看体积。有读不到的条目时不能当成空的：照常往下走，
+    # 下面的直接删除会再把读不到的项计成失败。
+    if ($entryCount -eq 0 -and $unreadable -eq 0) { '  是空的，无需处理'; continue }
 
     if (-not $BinRoot) {
         try {
             Clear-RecycleBin -DriveLetter $letter -Force -ErrorAction Stop
             '  系统接口：已清空'
         } catch {
-            # 多半是因为存在孤儿条目；剩余项由下面的直接删除接手，所以这里不算失败。
+            # 多半是因为存在孤儿条目；剩余项由下面的直接删除接手，这里先不算失败。
             "  系统接口未完成：$($_.Exception.Message)（存在孤儿条目时常见，下面直接处理剩余项）"
         }
     }
-    foreach ($sidDir in (Get-ChildItem -LiteralPath $binDirectory -Force -Directory -ErrorAction SilentlyContinue)) {
-        $result = Remove-BinLeftovers $sidDir.FullName $MinOrphanBytes
+    foreach ($sidDirectory in $ownDirectories) {
+        $result = Remove-BinLeftovers $sidDirectory $MinOrphanBytes
         $totalRemoved += $result.Bytes
         $totalFailed += $result.Failed
+    }
+    if (-not $BinRoot) {
+        # 系统接口遇到孤儿条目会半途中止，正常的成对条目也被留了下来。孤儿清掉之后再请它收尾一次；
+        # 仍有残留就是真清不掉，计入失败。
+        $remaining = 0L
+        foreach ($sidDirectory in $ownDirectories) { $remaining += (Get-BinEntries $sidDirectory).Count }
+        if ($remaining -gt 0) {
+            try {
+                Clear-RecycleBin -DriveLetter $letter -Force -ErrorAction Stop
+                '  系统接口：剩余条目已清空'
+            } catch {
+                "  系统接口仍未完成：$($_.Exception.Message)"
+            }
+            $remaining = 0L
+            foreach ($sidDirectory in $ownDirectories) { $remaining += (Get-BinEntries $sidDirectory).Count }
+        }
+        if ($remaining -gt 0) { "  仍有 $remaining 项未能清空"; $totalFailed++ }
     }
     $after = Get-BinSize $binDirectory
     '  清空后：{0} GB / {1} 个文件' -f (Format-Gb $after.Bytes), $after.Files
@@ -130,6 +194,6 @@ foreach ($rawLetter in (Split-PathList $Drive)) {
 
 if ($Purge) {
     "直接删除的孤儿条目共 $(Format-Gb $totalRemoved) GB；失败 $totalFailed 项"
-    if ($totalFailed -gt 0) { exit 1 }
 }
+if ($invalidDrive -or $totalFailed -gt 0) { exit 1 }
 exit 0

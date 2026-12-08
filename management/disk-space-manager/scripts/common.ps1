@@ -48,11 +48,27 @@ function ConvertTo-PrefixPath([string]$Path) {
     return $normalized + '\'
 }
 
+function Split-CommaList([string]$List) {
+    # 按逗号拆开、去掉首尾空白。用于目录名、盘符这类不含逗号的短值。
+    if ([string]::IsNullOrEmpty($List)) { return @() }
+    return @($List -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+}
+
 function Split-PathList([string]$List) {
     # powershell.exe -File 把每个参数原样作为一个字符串传入，数组没法直接传，
     # 所以多个路径放在一个参数里、用逗号分隔，在这里拆开。
+    # 目录名里也可以有逗号。不能见逗号就拆：「myapp,old」会被拆成 myapp 与 old，
+    # 前半截指向另一个真实目录，删的是它（实测）。清单里的每一项都必须是完整路径
+    # （盘符或共享开头），所以只在「逗号后面是另一条完整路径的开头」处拆开，其余逗号留在路径里；
+    # 只传一条带逗号的路径时，后面那截不是路径的开头，自然接回原处。
     if ([string]::IsNullOrEmpty($List)) { return @() }
-    return @($List -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $items = New-Object System.Collections.Generic.List[string]
+    foreach ($fragment in ($List -split ',')) {
+        $startsPath = $fragment -match '^\s*(?:[A-Za-z]:[\\/]|\\\\)'
+        if ($items.Count -gt 0 -and -not $startsPath) { $items[$items.Count - 1] = $items[$items.Count - 1] + ',' + $fragment }
+        else { $items.Add($fragment.Trim()) }
+    }
+    return @($items | Where-Object { $_ })
 }
 
 function Test-PathStartsWith([string]$Path, [string]$Prefix) {
@@ -148,6 +164,15 @@ namespace DiskSpaceManager {
         public long Errors;
         public DateTime Newest = DateTime.MinValue;
         public DateTime Oldest = DateTime.MaxValue;
+        // 遍历时发现的仓库元数据目录（HEAD、objects、refs 齐全的目录）。
+        public List<string> GitDirectories = new List<string>();
+    }
+
+    public class FileStamp {
+        // 文件的路径、长度与最后写入时间。转移脚本删源前用它核对源树在复制期间没有变化。
+        public string Path;
+        public long Length;
+        public long WriteTicks;
     }
 
     public static class Native {
@@ -177,23 +202,30 @@ namespace DiskSpaceManager {
 
         // 深度优先遍历。遇到重解析点（目录联接、符号链接）只上报、不进入：
         // 既防止成环，也避免把链接目标的体积重复计入，更是删除时不误伤别处数据的前提。
-        // visit 的参数：路径、长度（链接为 0）、是否为链接。
-        static void Walk(string root, TreeStats acc, Action<string, long, bool> visit) {
+        // visit 的参数：路径、长度（链接与目录为 0）、是否为链接、是否为目录。
+        // 目录也要上报：树里的 .git 多数是目录，不上报目录就查不出仓库。
+        static void Walk(string root, TreeStats acc, Action<string, long, bool, bool> visit) {
             Stack<string> stack = new Stack<string>();
             stack.Push(root);
             while (stack.Count > 0) {
                 string d = stack.Pop();
                 List<string> entries = ListEntries(d);
                 if (entries == null) { acc.Errors++; continue; }
+                bool hasHead = false, hasObjects = false, hasRefs = false;
                 foreach (string e in entries) {
+                    string leaf = Path.GetFileName(e);
+                    if (string.Equals(leaf, "HEAD", StringComparison.OrdinalIgnoreCase)) hasHead = true;
+                    if (string.Equals(leaf, "objects", StringComparison.OrdinalIgnoreCase)) hasObjects = true;
+                    if (string.Equals(leaf, "refs", StringComparison.OrdinalIgnoreCase)) hasRefs = true;
                     try {
                         FileAttributes a = File.GetAttributes(e);
                         if ((a & FileAttributes.ReparsePoint) != 0) {
-                            if (visit != null) visit(PlainPath(e), 0, true);
+                            if (visit != null) visit(PlainPath(e), 0, true, false);
                             continue;
                         }
                         if ((a & FileAttributes.Directory) != 0) {
                             acc.Dirs++;
+                            if (visit != null) visit(PlainPath(e), 0, false, true);
                             stack.Push(PlainPath(e));
                         } else {
                             FileInfo fi = new FileInfo(e);
@@ -202,12 +234,15 @@ namespace DiskSpaceManager {
                             DateTime t = fi.LastWriteTime;
                             if (t > acc.Newest) acc.Newest = t;
                             if (t < acc.Oldest) acc.Oldest = t;
-                            if (visit != null) visit(PlainPath(e), fi.Length, false);
+                            if (visit != null) visit(PlainPath(e), fi.Length, false, false);
                         }
                     } catch {
                         acc.Errors++;
                     }
                 }
+                // 同时有 HEAD、objects、refs 的目录就是仓库的元数据目录：.git 是这样，
+                // 裸仓库也是这样，而裸仓库的名字可以任意（未必以 .git 结尾），只能按内容认。
+                if (hasHead && hasObjects && hasRefs) acc.GitDirectories.Add(d);
             }
         }
 
@@ -220,7 +255,7 @@ namespace DiskSpaceManager {
         public static List<KeyValuePair<string, long>> Files(string root, out long errors) {
             TreeStats acc = new TreeStats();
             List<KeyValuePair<string, long>> files = new List<KeyValuePair<string, long>>();
-            Walk(root, acc, delegate(string p, long len, bool isLink) { if (!isLink) files.Add(new KeyValuePair<string, long>(p, len)); });
+            Walk(root, acc, delegate(string p, long len, bool isLink, bool isDir) { if (!isLink && !isDir) files.Add(new KeyValuePair<string, long>(p, len)); });
             errors = acc.Errors;
             return files;
         }
@@ -228,9 +263,46 @@ namespace DiskSpaceManager {
         public static List<string> Links(string root, out long errors) {
             TreeStats acc = new TreeStats();
             List<string> links = new List<string>();
-            Walk(root, acc, delegate(string p, long len, bool isLink) { if (isLink) links.Add(p); });
+            Walk(root, acc, delegate(string p, long len, bool isLink, bool isDir) { if (isLink) links.Add(p); });
             errors = acc.Errors;
             return links;
+        }
+
+        public static List<FileStamp> Stamps(string root, out long errors) {
+            TreeStats acc = new TreeStats();
+            List<FileStamp> stamps = new List<FileStamp>();
+            Walk(root, acc, delegate(string p, long len, bool isLink, bool isDir) {
+                if (isLink || isDir) return;
+                try {
+                    FileStamp stamp = new FileStamp();
+                    stamp.Path = p;
+                    stamp.Length = len;
+                    stamp.WriteTicks = File.GetLastWriteTimeUtc(LongPath(p)).Ticks;
+                    stamps.Add(stamp);
+                } catch {
+                    acc.Errors++;
+                }
+            });
+            errors = acc.Errors;
+            return stamps;
+        }
+
+        public static List<string> DotGitEntries(string root, out long errors) {
+            // 树里的仓库标记，每一处都意味着这里有一个仓库、子仓库或工作树：
+            //   1. 名为 .git 的条目（目录，或工作树、子模块里那个指向元数据的文件）；
+            //   2. 本身就是仓库元数据目录的目录（HEAD、objects、refs 齐全），目标自己也可以是其中之一。
+            // 不进入链接，所以名字叫 .git 的联接本身不算。
+            TreeStats acc = new TreeStats();
+            List<string> found = new List<string>();
+            Walk(root, acc, delegate(string p, long len, bool isLink, bool isDir) {
+                if (!isLink && string.Equals(Path.GetFileName(p), ".git", StringComparison.OrdinalIgnoreCase)) found.Add(p);
+            });
+            foreach (string gitDirectory in acc.GitDirectories) {
+                // 名字叫 .git 的目录已经按名字记过一次，不再重复计。
+                if (!found.Contains(gitDirectory)) found.Add(gitDirectory);
+            }
+            errors = acc.Errors;
+            return found;
         }
 
         public static string Sha256(string path) {
@@ -292,6 +364,63 @@ function Get-TreeLinksClassified([string]$Path) {
         })
     }
     return [pscustomobject]@{ Root = $root; Links = $result; Errors = $errors }
+}
+
+function Get-RelativePathBelow([string]$Path, [string]$Root) {
+    # 「Root 之下的相对路径」。盘根已经带分隔符，不能再按「长度 + 1」去截，
+    # 否则 Z:\alpha.txt 会被截成 lpha.txt。
+    $prefix = ConvertTo-PrefixPath $Root
+    if (-not $Path.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "路径不在指定目录之内：$Path（根：$Root）"
+    }
+    return $Path.Substring($prefix.Length)
+}
+
+function Remove-TreeWithRd([string]$Path) {
+    # 用 cmd 的 rd /s /q 递归删除一棵树：它只摘掉链接本身、不跟进（见 pitfalls.md「删除含链接的树」）。
+    # 路径不能直接作为参数交给 cmd.exe：PowerShell 只在参数含空白时加引号，目录名里的
+    # & ; = , 会被 cmd 当成命令连接符或参数分隔符，轻则删错目录，重则执行任意命令
+    # （实测目录名 foo;bar 让 rd 删掉了同级的 foo）。这里自己拼命令行并强制加引号。
+    # 引号之内 cmd 仍会展开 %变量%，所以带 % 的路径直接拒绝，不删。
+    # 路径先规范化再判断：Z:\sub\.. 这样的路径写法上不是盘根，实际就是整个盘（实测会清空整盘）。
+    $full = Resolve-FullDiskPath $Path
+    if ($full -match '^[A-Za-z]:\\$' -or $full -match '^\\\\[^\\]+\\[^\\]+$') { throw "拒绝删除盘根或共享根目录：$full" }
+    if (-not (Test-Path -LiteralPath $full -PathType Container)) { throw "不是存在的目录：$full" }
+    if ($full -match '[%"\r\n]') { throw "路径带 % 或双引号，不能安全地交给 rd：$full" }
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = $(if ($env:ComSpec) { $env:ComSpec } else { 'cmd.exe' })
+    $startInfo.Arguments = '/d /v:off /c rd /s /q "' + $full + '"'
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $process = [System.Diagnostics.Process]::Start($startInfo)
+    $process.WaitForExit()
+    return $process.ExitCode
+}
+
+function Get-TreeGitMarks([string]$Path, [ref]$Errors) {
+    # 树里的 .git 条目（目录或文件），每一处都是一个仓库、子仓库或工作树。
+    $count = 0L
+    $marks = [DiskSpaceManager.Native]::DotGitEntries((ConvertTo-NormalPath $Path), [ref]$count)
+    $Errors.Value = $count
+    return ,$marks
+}
+
+function Get-TreeFileStamps([string]$Path, [ref]$Errors) {
+    $count = 0L
+    $stamps = [DiskSpaceManager.Native]::Stamps((ConvertTo-NormalPath $Path), [ref]$count)
+    $Errors.Value = $count
+    return ,$stamps
+}
+
+function Test-SameTree($Before, $After) {
+    # 两份文件快照是否完全一致：路径集合、长度、最后写入时间都相同才算。
+    $seen = @{}
+    foreach ($stamp in $Before) { $seen[$stamp.Path] = "$($stamp.Length):$($stamp.WriteTicks)" }
+    foreach ($stamp in $After) {
+        if (-not $seen.ContainsKey($stamp.Path)) { return $false }
+        if ($seen[$stamp.Path] -ne "$($stamp.Length):$($stamp.WriteTicks)") { return $false }
+    }
+    return $seen.Count -eq $After.Count
 }
 
 function Write-StatsLine([string]$Name, $Stats, [string]$Suffix = '') {

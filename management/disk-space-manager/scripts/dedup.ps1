@@ -96,16 +96,18 @@ function Invoke-Plan([string]$DupDirectory, [string[]]$KeepRoots, [string]$PlanF
             $noCandidateBytes += $length
             continue
         }
-        $relative = $path.Substring($DupDirectory.Length + 1)
+        $relative = Get-RelativePathBelow $path $DupDirectory
         $ordered = Get-OrderedCandidates $byName[$leaf] $relative
         $hash = ''
         try { $hash = Get-Sha256 $path } catch { $errorCount++; "哈希失败（保留）：$path  $($_.Exception.Message)"; continue }
         $keptPath = $null
+        # 保留侧算不出哈希的候选数。有候选没法比对时，这个文件既不能算重复，也不能算「内容不同」。
+        $unhashed = 0
         foreach ($candidate in $ordered) {
             $candidateHash = $null
             if (-not $hashCache.TryGetValue($candidate, [ref]$candidateHash)) {
-                try { $candidateHash = Get-Sha256 $candidate } catch { $errorCount++; "哈希失败（保留侧，不影响保留）：$candidate  $($_.Exception.Message)" }
-                if ($null -ne $candidateHash) { $hashCache.Add($candidate, $candidateHash) }
+                try { $candidateHash = Get-Sha256 $candidate } catch { "哈希失败（保留侧，不影响保留）：$candidate  $($_.Exception.Message)" }
+                if ($null -ne $candidateHash) { $hashCache.Add($candidate, $candidateHash) } else { $unhashed++ }
             }
             if ($candidateHash -eq $hash) { $keptPath = $candidate; break }
         }
@@ -113,6 +115,9 @@ function Invoke-Plan([string]$DupDirectory, [string[]]$KeepRoots, [string]$PlanF
             $duplicateCount++
             $duplicateBytes += $length
             $plan.Add([pscustomobject]@{ TempPath = $path; RefPath = $keptPath; Size = $length; SHA256 = $hash })
+        } elseif ($unhashed -gt 0) {
+            # 每个文件只记一次失败，并且不与「内容不同」重复计入：四类相加才等于重复目录的文件总数。
+            $errorCount++
         } else {
             $differCount++
             $differBytes += $length

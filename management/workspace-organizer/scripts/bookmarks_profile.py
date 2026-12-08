@@ -75,13 +75,31 @@ def unpack(record):
 
 
 def bookmark_tree(contents):
+    document = json.loads(contents)
+    if not isinstance(document, dict):
+        raise ValueError("收藏夹文件的结构不受支持")
+    # 开着账号同步的配置带有 sync_metadata。隔离浏览器写回时会丢掉它，真正的配置随后会被
+    # 浏览器当成一份从没同步过的数据重新合并，所以这种配置不在这里处理。
+    if document.get("sync_metadata"):
+        raise ValueError(
+            "收藏夹带有账号同步元数据，不能用隔离浏览器准备：请改用原地整理，或先关闭书签同步"
+        )
+    roots = document.get("roots")
+    if not isinstance(roots, dict) or not all(
+        isinstance(node, dict) for node in roots.values()
+    ):
+        raise ValueError("收藏夹文件的 roots 结构不受支持")
     result = {}
 
     def visit(node, parent):
+        if not isinstance(node, dict):
+            raise ValueError("收藏夹的节点结构不受支持")
         identifier = node["id"]
         if identifier in result:
             raise ValueError("收藏夹的节点标识不唯一")
         children = node.get("children", [])
+        if not isinstance(children, list):
+            raise ValueError("收藏夹的节点结构不受支持")
         result[identifier] = {
             "parent": parent,
             "title": node["name"],
@@ -92,9 +110,19 @@ def bookmark_tree(contents):
         for child in children:
             visit(child, identifier)
 
-    for root in json.loads(contents)["roots"].values():
+    for root in roots.values():
         visit(root, None)
     return result
+
+
+def without_root_titles(tree):
+    # 根目录的名字由浏览器按界面语言生成，隔离浏览器写出的名字可以与真正的浏览器不同，
+    # 所以根名差异既不算预览范围外的变化，也不用它判断方案有没有带来变化。
+    # 方案确有改动时写回的是隔离浏览器生成的文件，根名以它写出的为准。
+    return {
+        identifier: {**node, "title": None} if node["parent"] is None else node
+        for identifier, node in tree.items()
+    }
 
 
 def confirm_result(original, candidate, plan):
@@ -131,7 +159,7 @@ def confirm_result(original, candidate, plan):
             expected[node["parent"]]["children"].remove(move["id"])
             expected[target]["children"].append(move["id"])
             node["parent"] = target
-    if expected != actual:
+    if without_root_titles(expected) != without_root_titles(actual):
         raise ValueError("结果包含预览范围外的书签、目录或顺序变化")
 
 
@@ -171,16 +199,23 @@ def prepare_candidate(browser, original, plan):
                         },
                     )
                     if "error" in result:
-                        raise ValueError("隔离配置中的原生整理失败")
+                        # 保留原生整理返回的原因：只说「失败」，调用方无从判断该改方案还是重试。
+                        raise ValueError(f"隔离配置中的原生整理失败：{result['error']}")
                 finally:
                     context.close()
             except Error as error:
-                raise ValueError("隔离浏览器启动或原生书签操作失败") from error
+                # Playwright 的错误文本里有管理页抛出的原因，例如同名冲突；把它带出来。
+                raise ValueError(
+                    f"隔离浏览器启动或原生书签操作失败：{error}"
+                ) from error
         candidate = source_file.read_bytes()
     confirm_result(original, candidate, plan)
-    return (
-        original if bookmark_tree(original) == bookmark_tree(candidate) else candidate
-    )
+    if without_root_titles(bookmark_tree(original)) == without_root_titles(
+        bookmark_tree(candidate)
+    ):
+        # 方案没有带来任何变化时交回原文件，不让隔离浏览器的写法（如根名）覆盖真实配置。
+        return original
+    return candidate
 
 
 def atomic_write(target, expected, updated, browser):
@@ -333,5 +368,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # 标准输出与错误输出都要按 UTF-8 写：失败原因走 stderr，里面有中文。
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

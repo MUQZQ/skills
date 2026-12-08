@@ -58,10 +58,14 @@ description: 整理 Windows 桌面图标、桌面文件和指定文件夹，整�
 
 原配置无法通过受控管理页调用时，Windows 可以用 [收藏夹批次脚本](scripts/bookmarks_profile.py) 处理 Chrome、Edge 默认用户数据目录中的本地收藏夹。准备阶段需要已安装的浏览器和可运行的 Playwright。每个配置使用各自的批次文件，里面保存原文件与已核对的整理结果。批次文件放在本机的私有目录。
 
+开着账号同步的收藏夹带有同步元数据，脚本会拒绝处理：隔离浏览器写回时会丢掉它，真正的配置随后会被浏览器当成从没同步过的数据重新合并。这种情况改用原地整理，或先关闭书签同步再运行。收藏夹栏这类根目录的名字由浏览器按界面语言生成，脚本核对结果时不比较根名，方案没有带来变化时交回原文件。
+
 1. 运行 `python bookmarks_profile.py snapshot chrome Default <批次.json>` 生成原文件备份和清单。Edge 使用 `edge`。使用经确认的实际配置目录名，例如 `Profile 1`。
 2. 预览改名、新建、移动清单。确认后，使用上一步返回的 `source_sha256`，连同 `renames`、`folders` 和 `moves` 写入方案 JSON。运行 `python bookmarks_profile.py prepare <批次.json> <方案.json>`。脚本用隔离浏览器的原生接口准备结果，核对整棵树的预期变化。
 3. 目标浏览器及后台进程正常退出后，运行 `python bookmarks_profile.py apply <批次.json>`。脚本会复核原文件并写回经过核对的结果。如果无法退出或发现预览后有变化，保留原文件并报告具体原因。重新打开浏览器后核对分类名称、书签数量和位置。
 4. 撤销时在目标浏览器正常退出后运行 `python bookmarks_profile.py undo <批次.json>`。已有新改动时保留当前收藏夹，避免用旧备份覆盖本轮之后的数据。
+
+改脚本后在仓库根运行 `python -B -m unittest discover -s management/workspace-organizer/tests -p "test_*.py"`。测试只在临时配置和替身上读写，不碰正在使用的浏览器配置；其中一项需要已安装的浏览器与 Playwright，缺少时跳过。
 
 ### 整理 HTML
 
