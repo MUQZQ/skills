@@ -34,7 +34,11 @@ description: 整理 Windows 桌面图标、桌面文件和指定文件夹，整�
 ## 桌面图标原地排布
 
 1. 检查 Windows 桌面会话是否可达。用 `pwsh -STA -File scripts/desktop.ps1 -Action inspect` 调用 [桌面图标脚本](scripts/desktop.ps1)，读取 Windows Shell 的图标和当前范围，也可用具备等效位置读取能力的桌面工具。工具不可用时提供预览与具体阻塞。 [Windows Shell 图标位置接口](https://devblogs.microsoft.com/oldnewthing/20130318-00/?p=4933)
-2. 记录图标的唯一身份、所在显示器及原坐标。预览用区域表示用途，例如工作快捷方式在左，常用文档在右。每个目标应在可用显示区域内，且具体位置与其他图标无冲突。自动排列或网格设置妨碍目标布局时，在应用前说明影响。
+2. 记录图标的唯一身份、所在显示器及原坐标，按用途分组。默认给每组安排一个小方阵，在预览中列出组名、数量、规格和位置。保留用户指定原位的图标，并把它们的网格位置计入占用。
+   - 默认 1–9 个图标用 **3×3 小方阵**，10–16 个用 **4×4 小方阵**。超过 16 个时拆成相邻的同用途方阵，每块按各自数量选规格。用户明确指定规格时按指定容量分块。
+   - 组内从左到右填满一行，再进入下一行。各组顶部对齐，相邻组至少留一个空网格列。两三个图标可放在第一行，组内剩余位置留空。
+   - 按实际网格间距和显示器可用区域安排位置。一排放不下时按组换到下一排。若完整方阵仍无法容纳，把受影响组及可选布局列入预览。
+   - 自动排列或网格设置影响排布时，预览中说明所需调整。关闭自动排列后重新读回网格。若只是坐标原点等量平移，按新原点换算同一份已确认布局；若图标、间距或可用区域发生其他变化，重新预览。
 3. 根据确认的坐标逐项定位并读回，同样按图标身份恢复原坐标。显示配置或图标已变化时，保留受影响项并报告。图标排布批次只改布局。
 
 批次 JSON 保存 `bounds`、`before` 和 `target`。后两项是同一组选定图标的 `{id, x, y}` 数组。确认后运行 `pwsh -STA -File scripts/desktop.ps1 -Action apply -Batch <批次.json>`，把返回的 `actual` 和检查结果写入批次记录。撤销使用 `-Action undo` 读取该记录。仅以 `verified` 和实际坐标读回作为成功依据。
@@ -44,11 +48,20 @@ description: 整理 Windows 桌面图标、桌面文件和指定文件夹，整�
 ### 原地整理
 
 1. 确认浏览器和配置文件。优先复用已经可用且经过测试的书签接口。对于已获授权且可执行页面函数的受控浏览器，打开 Chrome 的「书签管理器」或 Edge 的「收藏夹管理」，使用 [原地整理脚本](scripts/bookmarks_native.js)；也可在能读回父文件夹和顺序的原生管理界面逐项执行。使用扩展时先确认目标配置及书签权限。未经该宿主验证的接入保持待验证。
-2. 保存原始书签树或等效快照，至少记录被移动项、原父文件夹和同级顺序。按主题提出目标结构，优先复用合适的现有目录。相同链接可出现在不同目录，先标记疑似重复，保留链接和标题。
-3. 确认后仅在选定配置内移动书签或新建分类目录。核对节点和目标父目录，使用原生书签操作，避免直接写入浏览器正在管理的书签文件。撤销按原父目录和同级顺序恢复。缺少接口、权限或无法核对配置文件时，告知限制并保留 HTML 路径。
-4. 新宿主接入在独立测试配置文件中验证。依次读取整理前、应用后、撤销后的书签树，按节点验证原父目录与同级顺序。参考 [Chrome 书签 API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks) 与 [Edge 支持的扩展 API](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)。
+2. 保存原始书签树或等效快照，记录每个待处理项目的原父文件夹与同级顺序。优先复用合适的现有目录。相同链接可出现在不同目录，先在预览中标记疑似重复。
+3. 分类目录需要编号时，用四位数字紧接用途名，例如 `0001AI平台与服务`。同一批整理 Chrome 和 Edge 时，先确定统一的「编号与用途」对应表。已有编号且对应一致的目录继续复用。已有无编号目录列入改名预览，新类别列入新建预览。遇到同号异名、同名重复或两边既有编号冲突时，先列出冲突，让用户选择。收藏夹栏、其他收藏夹、移动收藏夹等浏览器内置根目录沿用原名。
+4. 确认后只按预览改名、新建和移动。分别回读每个浏览器，核对编号、归类去向、书签总数和原有链接。保留每一批的撤销记录，逆序恢复书签原文件夹和同级顺序、移除本批新建且已为空的目录、恢复原分类名称。新宿主接入先用隔离配置验证。 [Chrome 书签 API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks) [Edge 扩展接口](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)
 
-在受控管理页执行脚本函数时，以 `{action: "inspect"}` 读取稳定快照并保存。在用户确认后传入 `{action: "apply", snapshot, moves, folders}`。`moves` 每项是 `{id, parent}`，指定书签和目标目录。`folders` 每项是 `{key, parent, title}`，可在已有目录下创建新目录，移动项用 `key` 引用。保存返回的快照和撤销记录，即使有部分失败也要保存。撤销用 `{action: "undo", snapshot, undo}`，传入上次返回的快照和记录。报告中以实际读回为准。
+有受控原生管理页时，以 `{action: "inspect"}` 读取并保存快照。确认后把 `{action: "apply", snapshot, renames, folders, moves}` 交给原地整理脚本。`renames` 每项是 `{id, before, title}`，其中 `before` 是原分类名称。`folders` 每项是 `{key, parent, title}`。`moves` 每项是 `{id, parent}`，可以用 `key` 指向本批新建目录。保存脚本返回的快照和已执行操作，即使有部分失败。撤销用 `{action: "undo", snapshot, undo}` 传入上次返回的记录。
+
+### 用独立配置准备并写回
+
+原配置无法通过受控管理页调用时，Windows 可以用 [收藏夹批次脚本](scripts/bookmarks_profile.py) 处理 Chrome、Edge 默认用户数据目录中的本地收藏夹。准备阶段需要已安装的浏览器和可运行的 Playwright。每个配置使用各自的批次文件，里面保存原文件与已核对的整理结果。批次文件放在本机的私有目录。
+
+1. 运行 `python bookmarks_profile.py snapshot chrome Default <批次.json>` 生成原文件备份和清单。Edge 使用 `edge`。使用经确认的实际配置目录名，例如 `Profile 1`。
+2. 预览改名、新建、移动清单。确认后，使用上一步返回的 `source_sha256`，连同 `renames`、`folders` 和 `moves` 写入方案 JSON。运行 `python bookmarks_profile.py prepare <批次.json> <方案.json>`。脚本用隔离浏览器的原生接口准备结果，核对整棵树的预期变化。
+3. 目标浏览器及后台进程正常退出后，运行 `python bookmarks_profile.py apply <批次.json>`。脚本会复核原文件并写回经过核对的结果。如果无法退出或发现预览后有变化，保留原文件并报告具体原因。重新打开浏览器后核对分类名称、书签数量和位置。
+4. 撤销时在目标浏览器正常退出后运行 `python bookmarks_profile.py undo <批次.json>`。已有新改动时保留当前收藏夹，避免用旧备份覆盖本轮之后的数据。
 
 ### 整理 HTML
 

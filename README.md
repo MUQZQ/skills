@@ -23,14 +23,14 @@
 | 方法论 | `method-router/` | 分析、决策、改进和报告方法 |
 | 元技能 | `meta-skills/` | Skill 创建、评估和同步 |
 | 独立工具 | `independent-tools/` | 边界清晰的专业工具 |
-| 管理 | `management/` | 滴答任务、甘特图和桌面、文件夹及收藏夹整理 |
+| 管理 | `management/` | 滴答任务、甘特图、桌面与文件夹及收藏夹整理、磁盘空间清理转移 |
 | 编排 | `orchestration/` | 软件实施、开发验证与 Git 交付编排 |
 | 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻流程与踩坑防线 |
 
 根注册表负责领域、规范 `skill_name`、描述和仓库相对路径。领域映射只负责将领域内意图映射到
 规范 `skill_name`，不重复保存物理路径。父 Skill 读取领域映射后，再通过根注册表解析实际路径。
 
-当前根注册表包含 10 个领域、94 个注册 Skill；其中 `method-router` 注册 52 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、95 个注册 Skill；其中 `method-router` 注册 52 个方法论 Skill，按 10 个功能块组织。
 `method-router/references/method-mapping.yaml` 是意图路由的权威配置，负责分类、上下文和路由链，
 不应以 README 或父 Skill 中的静态清单替代。
 

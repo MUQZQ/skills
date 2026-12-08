@@ -1,5 +1,5 @@
 /* 在已选配置文件的原生收藏夹管理页中调用。 */
-async ({ action, snapshot, moves = [], folders = [], undo = [] }) => {
+async ({ action, snapshot, moves = [], folders = [], renames = [], undo = [] }) => {
   const page = location.origin;
   if (!["chrome://bookmarks", "edge://favorites", "chrome://favorites"].includes(page)) {
     throw new Error("需要选定配置文件的原生收藏夹管理页");
@@ -28,6 +28,12 @@ async ({ action, snapshot, moves = [], folders = [], undo = [] }) => {
   if (!equal(current, snapshot)) throw new Error("收藏夹与预览的快照不一致");
 
   const nodes = new Map(current.map((node) => [node.id, node]));
+  function folderConflict(claims, parentId, title, exceptId) {
+    const prefix = title.match(/^[0-9]{4}(?=[^0-9])/)?.[0];
+    return claims.some((node) => node.id !== exceptId && node.parentId === parentId && !node.url
+      && (node.title.toLowerCase() === title.toLowerCase()
+        || (prefix && node.title.match(/^[0-9]{4}(?=[^0-9])/)?.[0] === prefix)));
+  }
   const confirmed = [];
   const report = () => ({ snapshot: current, undo: confirmed });
   async function run(write) {
@@ -37,18 +43,34 @@ async ({ action, snapshot, moves = [], folders = [], undo = [] }) => {
   }
 
   if (action === "apply") {
+    const claims = [...current];
+    const renamed = new Set();
+    for (const change of renames) {
+      const node = nodes.get(change.id);
+      const parent = nodes.get(node?.parentId);
+      if (!node || node.url || node.unmodifiable || !parent?.parentId || parent.unmodifiable
+          || node.title !== change.before || typeof change.title !== "string"
+          || !change.title.trim() || renamed.has(change.id)) {
+        throw new Error("待改名目录、原名称或新名称无效");
+      }
+      if (folderConflict(claims, node.parentId, change.title, node.id)) {
+        throw new Error("目标存在同名收藏夹或重复编号");
+      }
+      renamed.add(node.id);
+      claims.push({ id: node.id, parentId: node.parentId, title: change.title });
+    }
     const aliases = new Map();
     for (const folder of folders) {
       const parent = nodes.get(folder.parent);
-      if (!parent?.parentId || parent.url || parent.unmodifiable || !folder.title?.trim()
+      if (!parent?.parentId || parent.url || parent.unmodifiable || typeof folder.title !== "string" || !folder.title.trim()
           || !folder.key || nodes.has(folder.key) || aliases.has(folder.key)) {
         throw new Error("新目录的名称、父目录或代号无效");
       }
-      if (current.some((n) => n.parentId === folder.parent && !n.url && n.title === folder.title)
-          || [...aliases.values()].some((f) => f.parent === folder.parent && f.title === folder.title)) {
-        throw new Error("目标已有同名收藏夹，请使用已有目录");
+      if (folderConflict(claims, folder.parent, folder.title, null)) {
+        throw new Error("目标存在同名收藏夹或重复编号");
       }
       aliases.set(folder.key, folder);
+      claims.push({ id: folder.key, parentId: folder.parent, title: folder.title });
     }
     const processed = new Set();
     for (const move of moves) {
@@ -64,6 +86,14 @@ async ({ action, snapshot, moves = [], folders = [], undo = [] }) => {
 
     const created = new Map();
     try {
+      for (const change of renames) {
+        if (change.before === change.title) continue;
+        await run(async () => {
+          await api.update(change.id, { title: change.title });
+          confirmed.push({ kind: "rename", id: change.id, parent: nodes.get(change.id).parentId,
+            before: change.before, after: change.title });
+        });
+      }
       for (const folder of folders) {
         await run(async () => {
           const item = await api.create({ parentId: folder.parent, title: folder.title });
@@ -100,6 +130,16 @@ async ({ action, snapshot, moves = [], folders = [], undo = [] }) => {
               throw new Error("撤销指向无效书签或目录");
             }
             await api.move(operation.id, { parentId: operation.parent, index: operation.index });
+          } else if (operation.kind === "rename") {
+            const folder = current.find(({ id }) => id === operation.id);
+            const parent = nodes.get(operation.parent);
+            if (!folder || folder.parentId !== operation.parent || folder.title !== operation.after
+                || folder.url || folder.unmodifiable || !parent?.parentId || parent.unmodifiable
+                || typeof operation.before !== "string" || !operation.before.trim()
+                || folderConflict(current, folder.parentId, operation.before, folder.id)) {
+              throw new Error("已改名目录发生变化，或原名称和编号被占用");
+            }
+            await api.update(operation.id, { title: operation.before });
           } else if (operation.kind === "folder") {
             const folder = current.find(({ id }) => id === operation.id);
             if (folder?.parentId !== operation.parent || folder.url || folder.unmodifiable

@@ -606,7 +606,7 @@
     },
     "management": {
       "display_name": "管理",
-      "responsibility": "路由任务清单、排期呈现和个人数字资料整理",
+      "responsibility": "路由任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
       "intents": [
         "滴答清单",
         "TickTick",
@@ -623,7 +623,11 @@
         "整理桌面图标",
         "整理文件夹",
         "分类目录编号",
-        "整理浏览器收藏夹"
+        "整理浏览器收藏夹",
+        "磁盘空间盘点",
+        "清理磁盘空间",
+        "跨盘转移大文件",
+        "重复文件去重"
       ],
       "entry_path": "management/SKILL.md",
       "routing_source": "management/references/management-mapping.yaml",
@@ -642,6 +646,11 @@
           "skill_name": "workspace-organizer",
           "description": "整理 Windows 桌面图标、桌面文件和指定文件夹，整理 Chrome 或 Edge 收藏夹，或从书签 HTML 生成可导入的整理版。支持按用途排布图标、带编号的分类目录、预览确认和按批次撤销。用户要求整理桌面、整理下载或项目目录、为分类文件夹统一编号、整理或导出浏览器收藏夹时使用。",
           "path": "management/workspace-organizer/SKILL.md"
+        },
+        "disk-space-manager": {
+          "skill_name": "disk-space-manager",
+          "description": "盘点、清理、去重和跨盘转移本机存储空间，处理缓存与构建产物、回收站、重复文件、目录联接这些容易误删的对象。用户提到系统盘或 C 盘满了、空间不足、哪个目录最占地方、清理缓存或构建产物、清空回收站、机械盘与固态盘之间搬大文件、重复文件去重、把 target 或 node_modules 挪到别的盘、归档虚拟机和安装包时使用；用户只说「整理一下磁盘」「看看硬盘被什么占了」时也要使用。",
+          "path": "management/disk-space-manager/SKILL.md"
         }
       }
     }
