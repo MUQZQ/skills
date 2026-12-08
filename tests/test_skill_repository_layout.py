@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 CONSUMERS = (
@@ -55,6 +56,45 @@ def load_registry_view():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def copy_repository_inputs(view, root: Path) -> None:
+    """把校验会读到的几个文件按原样复制到临时目录，注册表和 README 除外。"""
+    for relative in (
+        view.METHOD_SKILL,
+        view.DIAGRAM_NAME,
+        *(
+            config["routing_source"]
+            for config in ROOT_MAPPING_DATA["domains"].values()
+            if config["routing_source"].endswith("mapping.yaml")
+        ),
+    ):
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, root / relative)
+
+
+def readme_with_empty_regions(view) -> str:
+    """只带两个空生成区的 README，等着被 --write 填充。"""
+    lines = []
+    for name in (view.DOMAINS_REGION, view.COUNTS_REGION):
+        lines += [
+            view.BEGIN_TEMPLATE.format(name=name),
+            view.END_TEMPLATE.format(name=name),
+        ]
+    return "\n".join(lines) + "\n"
+
+
+def fake_test_runner(outcomes: dict[str, object], timeouts: list[int]):
+    """代替 subprocess.run：按命令末尾那段代码决定结果，不真的启动进程。"""
+
+    def run(command, cwd, check, timeout, env=None):
+        timeouts.append(timeout)
+        outcome = outcomes[command[-1]]
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return subprocess.CompletedProcess(command, outcome)
+
+    return run
 
 
 class SkillRepositoryLayoutContractTest(unittest.TestCase):
@@ -452,6 +492,56 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             view.diagram_drift(stale, counts),
         )
 
+    def test_drawio_check_counts_the_leaf_boxes_in_each_container(self) -> None:
+        view = load_registry_view()
+        diagram = DIAGRAM_PATH.read_text(encoding="utf-8")
+        counts = view.domain_counts(ROOT_MAPPING_DATA)
+        key = "meta-skills"
+        container = re.search(
+            rf'<mxCell id="([^"]+)" value="[^"]*· {key} · (\d+)"', diagram
+        )
+        identifier, number = container.group(1), int(container.group(2))
+        extra_box = (
+            f'<mxCell id="probe-leaf" value="probe" vertex="1" parent="{identifier}">'
+            '<mxGeometry x="20" y="400" width="320" height="42" as="geometry" /></mxCell>'
+        )
+        with_extra_box = diagram.replace(
+            f'<mxCell id="{identifier}"', extra_box + f'<mxCell id="{identifier}"', 1
+        )
+        self.assertEqual(
+            [
+                "drawio 的「领域到 Skill」页里标题计数与叶子方框数不一致："
+                f"{key} 标题写 {number} 个、画出 {number + 1} 个方框"
+            ],
+            view.diagram_drift(with_extra_box, counts),
+        )
+
+    def test_drawio_check_rejects_broken_xml_and_conflicting_duplicates(self) -> None:
+        view = load_registry_view()
+        counts = view.domain_counts(ROOT_MAPPING_DATA)
+        with self.assertRaisesRegex(ValueError, "不是合法的 XML"):
+            view.diagram_drift("<mxfile><diagram>", counts)
+
+        diagram = DIAGRAM_PATH.read_text(encoding="utf-8")
+        key = "meta-skills"
+        card = re.search(
+            rf'<mxCell id="[^"]+" value="[^"]*&lt;b&gt;{key}&lt;/b&gt;.*?</mxCell>',
+            diagram,
+        )
+        conflicting = card.group(0).replace(
+            f"{counts[key]} 个子 Skill", f"{counts[key] + 1} 个子 Skill"
+        )
+        drift = view.diagram_drift(
+            diagram.replace(card.group(0), card.group(0) + conflicting), counts
+        )
+        self.assertEqual(
+            [
+                "drawio 里重复出现的领域卡片数字不一致："
+                f"{{'{key}': [{counts[key]}, {counts[key] + 1}]}}"
+            ],
+            [item for item in drift if "重复出现" in item],
+        )
+
     def test_registry_view_counts_failed_and_hung_test_suites(self) -> None:
         view = load_registry_view()
         view.TEST_COMMANDS = (
@@ -460,9 +550,21 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             (sys.executable, "-c", "pass"),
         )
         view.TEST_TIMEOUT_SECONDS = 1
-        with contextlib.redirect_stderr(io.StringIO()) as stderr:
+        timeouts = []
+        outcomes = {
+            "import sys; sys.exit(3)": 3,
+            "import time; time.sleep(30)": subprocess.TimeoutExpired("sleep", 1),
+            "pass": 0,
+        }
+        with (
+            mock.patch.object(
+                subprocess, "run", new=fake_test_runner(outcomes, timeouts)
+            ),
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
             failed = view.run_test_suites(ROOT)
         self.assertEqual(2, failed)
+        self.assertEqual([1, 1, 1], timeouts)
         self.assertEqual(
             [
                 "[1/3] 失败：-c import sys; sys.exit(3)",
@@ -472,32 +574,193 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             stderr.getvalue().splitlines(),
         )
 
+    def test_registry_view_names_the_suite_it_cannot_start(self) -> None:
+        view = load_registry_view()
+        view.TEST_COMMANDS = (("node", "--test", "x.test.mjs"),)
+        missing = {"x.test.mjs": FileNotFoundError(2, "找不到文件", "node")}
+        with (
+            mock.patch.object(subprocess, "run", new=fake_test_runner(missing, [])),
+            self.assertRaisesRegex(OSError, "无法启动 --test x.test.mjs"),
+        ):
+            view.run_test_suites(ROOT)
+
     def test_registry_view_check_fails_closed_on_a_broken_registry(self) -> None:
         view = load_registry_view()
         with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
             root = Path(directory)
-            (root / view.REGISTRY_NAME).write_text("{", encoding="utf-8")
+            path = root / view.REGISTRY_NAME
+            copy_repository_inputs(view, root)
+            broken = [
+                ("{", "无法解析根注册表"),
+                ("[]", "根注册表结构不完整：domains 应是非空对象"),
+                (
+                    '{"domains": {"meta-skills": {}}}',
+                    "根注册表结构不完整：领域 meta-skills 缺少 skills 对象",
+                ),
+            ]
+            broken += [
+                (
+                    json.dumps({"domains": {"meta-skills": {"skills": {}, field: 1}}}),
+                    f"根注册表结构不完整：领域 meta-skills 的 {field} 应是字符串",
+                )
+                for field in view.DOMAIN_TEXT_FIELDS
+            ]
+            for text, message in broken:
+                with self.subTest(message=message):
+                    path.write_text(text, encoding="utf-8")
+                    with contextlib.redirect_stderr(io.StringIO()) as stderr:
+                        exit_code = view.main(["--check", "--root", directory])
+                    self.assertEqual(1, exit_code)
+                    self.assertIn(f"无法完成校验：{message}", stderr.getvalue())
+
+    def test_registry_view_check_reports_a_missing_registry_field(self) -> None:
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
+            root = Path(directory)
+            (root / view.REGISTRY_NAME).write_text(
+                '{"domains": {"probe": {"skills": {}}}}', encoding="utf-8"
+            )
+            copy_repository_inputs(view, root)
+            (root / view.README_NAME).write_text(
+                readme_with_empty_regions(view), encoding="utf-8"
+            )
             with contextlib.redirect_stderr(io.StringIO()) as stderr:
-                exit_code = view.main(["--check", "--root", str(root)])
+                exit_code = view.main(["--check", "--root", directory])
         self.assertEqual(1, exit_code)
-        self.assertIn("无法完成校验", stderr.getvalue())
+        self.assertIn("根注册表的领域条目缺少字段 'entry_path'", stderr.getvalue())
 
     def test_registry_view_write_fails_closed_without_region_markers(self) -> None:
         view = load_registry_view()
         with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
             root = Path(directory)
-            (root / view.REGISTRY_NAME).write_text(
-                json.dumps(ROOT_MAPPING_DATA, ensure_ascii=False), encoding="utf-8"
-            )
-            (root / view.METHOD_SKILL).parent.mkdir(parents=True)
-            (root / view.METHOD_SKILL).write_text(
-                (ROOT / view.METHOD_SKILL).read_text(encoding="utf-8"), encoding="utf-8"
-            )
+            shutil.copy2(ROOT / view.REGISTRY_NAME, root / view.REGISTRY_NAME)
+            copy_repository_inputs(view, root)
             (root / view.README_NAME).write_text("没有生成区\n", encoding="utf-8")
             with contextlib.redirect_stderr(io.StringIO()) as stderr:
-                exit_code = view.main(["--write", "--root", str(root)])
+                exit_code = view.main(["--write", "--root", directory])
         self.assertEqual(1, exit_code)
         self.assertIn("无法写入 README：README 缺少生成区", stderr.getvalue())
+
+    def test_registry_view_write_with_tests_writes_first_then_runs_tests(self) -> None:
+        view = load_registry_view()
+        view.TEST_COMMANDS = ((sys.executable, "-c", "pass"),)
+        with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
+            root = Path(directory)
+            shutil.copy2(ROOT / view.REGISTRY_NAME, root / view.REGISTRY_NAME)
+            copy_repository_inputs(view, root)
+            (root / view.README_NAME).write_text(
+                readme_with_empty_regions(view), encoding="utf-8"
+            )
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with (
+                mock.patch.object(
+                    subprocess, "run", new=fake_test_runner({"pass": 0}, [])
+                ),
+                contextlib.redirect_stdout(stdout),
+                contextlib.redirect_stderr(stderr),
+            ):
+                exit_code = view.main(["--write", "--with-tests", "--root", directory])
+            readme = (root / view.README_NAME).read_text(encoding="utf-8")
+        self.assertEqual(0, exit_code)
+        self.assertEqual(
+            ["派生物与根注册表一致", "已更新 README 的生成区"],
+            stdout.getvalue().splitlines(),
+        )
+        self.assertEqual(["[1/1] 通过：-c pass"], stderr.getvalue().splitlines())
+        blocks = view.method_block_count(
+            (ROOT / "method-router" / "SKILL.md").read_text(encoding="utf-8")
+        )
+        self.assertEqual([], view.readme_drift(readme, ROOT_MAPPING_DATA, blocks))
+
+    def test_registry_view_keeps_captured_output_in_one_encoding(self) -> None:
+        view = load_registry_view()
+        view.TEST_COMMANDS = ((sys.executable, "-c", "pass"),)
+        pinned = "utf-8:backslashreplace"
+        for stdout_tty, stderr_tty in (
+            (True, True),
+            (False, True),
+            (True, False),
+            (False, False),
+        ):
+            with self.subTest(stdout_tty=stdout_tty, stderr_tty=stderr_tty):
+                seen = []
+
+                def run(command, cwd, check, timeout, env=None):
+                    seen.append(env)
+                    return subprocess.CompletedProcess(command, 0)
+
+                with (
+                    mock.patch.object(subprocess, "run", new=run),
+                    mock.patch.object(
+                        sys, "stdout", mock.Mock(**{"isatty.return_value": stdout_tty})
+                    ),
+                    mock.patch.object(
+                        sys, "stderr", mock.Mock(**{"isatty.return_value": stderr_tty})
+                    ),
+                ):
+                    view.run_test_suites(ROOT)
+                if stdout_tty and stderr_tty:
+                    self.assertEqual([None], seen)
+                else:
+                    self.assertEqual(1, len(seen))
+                    self.assertEqual(pinned, seen[0]["PYTHONIOENCODING"])
+                    self.assertEqual(
+                        {**os.environ, "PYTHONIOENCODING": pinned}, seen[0]
+                    )
+
+    def test_registry_view_pins_its_own_captured_output(self) -> None:
+        view = load_registry_view()
+        for tty in (True, False):
+            with self.subTest(tty=tty):
+                streams = [mock.Mock(**{"isatty.return_value": tty}) for _ in range(2)]
+                with (
+                    mock.patch.object(sys, "stdout", streams[0]),
+                    mock.patch.object(sys, "stderr", streams[1]),
+                ):
+                    exit_code = view.main(["--root", str(ROOT)])
+                self.assertEqual(0, exit_code)
+                for stream in streams:
+                    stream.reconfigure.assert_called_once_with(
+                        encoding=None if tty else "utf-8", errors="backslashreplace"
+                    )
+
+    def test_pre_commit_gate_runs_every_tracked_test_file(self) -> None:
+        view = load_registry_view()
+        targets = view.tracked_test_targets(ROOT)
+        if targets is None:
+            self.skipTest("不在 git 检出里或没有 git，列不出受跟踪的测试文件")
+        self.assertEqual([], sorted(targets - view.covered_test_targets()))
+        self.assertIn(
+            "tests", targets - view.covered_test_targets(view.TEST_COMMANDS[1:])
+        )
+        self.assertEqual(
+            {"tests", "a/b.test.mjs"},
+            view.covered_test_targets(
+                (
+                    (sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+                    ("node", "--test", "a/b.test.mjs"),
+                )
+            ),
+        )
+
+    def test_pre_commit_gate_guard_recognizes_two_test_namings(self) -> None:
+        view = load_registry_view()
+        listed = subprocess.CompletedProcess(
+            ("git", "ls-files"),
+            0,
+            stdout=(
+                b"tests/test_a.py\0tests/helper.py\0tools/x.test.mjs\0"
+                b"foo_test.py\0a.test.js\0"
+            ),
+        )
+        with mock.patch.object(subprocess, "run", return_value=listed):
+            self.assertEqual(
+                {"tests", "tools/x.test.mjs"}, view.tracked_test_targets(ROOT)
+            )
+        with mock.patch.object(
+            subprocess, "run", side_effect=FileNotFoundError(2, "找不到 git", "git")
+        ):
+            self.assertIsNone(view.tracked_test_targets(ROOT))
 
     def test_code_review_routes_design_documents_through_design_domain(self) -> None:
         review = (ROOT / "code-review" / "SKILL.md").read_text(encoding="utf-8")

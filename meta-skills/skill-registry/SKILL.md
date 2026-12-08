@@ -27,7 +27,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 - 在 `main` 的检出里工作。本仓只保留 `main` 一个分支，改动直接提交到 `main`，不为主题另开分支或 PR。
 - 待登记的 Skill 已写完，`SKILL.md` 以 `---` 开头，frontmatter 含 `name` 与 `description`。
-- 本机有 Python 3。脚本只用到标准库；`--with-tests` 另需 `node` 运行其中一个套件。
+- 本机有 Python 3.12 或更高：两个契约测试用到了 `os.path.isjunction`。`--with-tests` 另需 `node` 运行其中两个套件。
 
 ## 场景路由
 
@@ -63,7 +63,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 ### 新增 Skill
 
 1. 确认 Skill 已放在职责匹配的领域下，路径为 `<领域>/<skill>/SKILL.md`。
-2. 在根注册表该领域的 `skills` 下加一项：`skill_name`、目录名、frontmatter 的 `name` 三者相同；`description` 与 frontmatter 的 `description` 同文；`path` 写 `<领域>/<skill>/SKILL.md`。
+2. 在根注册表该领域的 `skills` 下加一项，`path` 写 `<领域>/<skill>/SKILL.md`。本仓对新登记的 Skill 约定目录名、`skill_name`、frontmatter 的 `name` 三者相同，两处 `description` 写成同一文本。测试只强制 `skill_name` 等于 frontmatter 的 `name`，其余几项靠登记时遵守。
 3. 域内需要按意图区分它时，按上一节的写法更新域意图映射。
 4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README。
 5. 更新架构图：「领域到 Skill」页在该领域容器里加一个叶子方框，容器标题的计数加一；「领域总览」页该领域卡片的子 Skill 数加一，注册表卡片的总数加一。容器放不下时调高度，并给下方的容器让位。按 README「架构图」一节的命令重新导出两张 PNG。
@@ -100,13 +100,15 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests
 ```
 
+输出被管道、重定向或代理捕获时固定为 UTF-8，直接输出到终端时不改动编码。Windows PowerShell 按控制台代码页解码外部程序的输出，要在其中捕获时先执行 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`。
+
 | 检查项 | 由什么保证 |
 |------|------|
-| 注册表可解析 | `--check` 先解析注册表，语法错误时直接报错退出 |
-| 条目与磁盘一致 | `--with-tests` 里的 `tests.test_skill_repository_layout` 与 `tests.test_additional_skill_domains`：路径、名称、域映射互相吻合，发布目录里没有未登记的 `SKILL.md` |
-| README 与架构图计数 | `--check` 重新生成后比对 README 的两个生成区，并核对架构图里的领域数、Skill 总数和各领域子 Skill 数 |
+| 注册表可解析 | `--check` 先解析注册表并检查结构，语法或结构有误时直接报错退出 |
+| 条目与磁盘一致 | `--with-tests` 里的 `tests.test_skill_repository_layout` 与 `tests.test_additional_skill_domains`：登记路径指向的文件存在且带 `name`，`skill_name` 等于 frontmatter 的 `name`，域映射的叶子集合与注册表一致，发布目录里没有未登记的 `SKILL.md` |
+| README 与架构图计数 | `--check` 重新生成后比对 README 的两个生成区，并核对架构图里的领域数、Skill 总数、各领域的子 Skill 数，以及「领域到 Skill」页每个容器里实际画出的叶子方框数 |
 | 文件末尾换行 | `--check` 检查注册表与各域映射文件 |
-| 契约测试 | `--with-tests` 逐条运行 `scripts/registry_view.py` 里 `TEST_COMMANDS` 列出的套件，任一失败或超过 10 分钟未结束都以非零状态退出 |
+| 测试套件 | `--with-tests` 逐条运行 `scripts/registry_view.py` 里 `TEST_COMMANDS` 列出的全部套件，任一失败、无法启动或超过 10 分钟未结束都以非零状态退出 |
 
 两项不由这条命令保证，别当成已经检查过：
 
@@ -119,15 +121,18 @@ python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests
 
 - 在并行工作树里，两个消费者检查会被跳过，测试输出里标为 skipped。客户端的领域 Junction 指向主检出，工作树里的注册表与客户端那份必然不同，这不是故障；这两项到主检出里运行才有结论。
 - `--check` 通过只说明派生物与注册表一致。新 Skill 的内容能否胜任，由 `skill-creator` 的评估回答。
-- 新增仓库级测试套件后，把它加进 `TEST_COMMANDS`，否则提交前检查跑不到它。
+- 新增测试目录或 `*.test.mjs` 文件后，把它加进 `TEST_COMMANDS`。守卫测试 `test_pre_commit_gate_runs_every_tracked_test_file` 会列出受跟踪却没被任何一条命令覆盖的测试，漏了会直接失败。它只认 `test_*.py` 与 `*.test.mjs` 两种命名，清单取自 `git ls-files`，不在 git 检出里或本机没有 git 时跳过。
 
 ## 错误处理
 
 | 现象 | 原因 | 处理 |
 |------|------|------|
 | `无法完成校验：无法解析根注册表` | 注册表的 JSON 语法有误 | 修好语法再校验；不要带着错误继续后续步骤 |
+| `无法完成校验：根注册表结构不完整…`，或 `…领域条目缺少字段…` | 注册表是合法 JSON，但缺 `domains`、某领域缺 `skills`、领域条目缺字段，或 `entry_path` 这类字段不是字符串 | 按提示补齐结构再校验 |
+| `无法完成校验：架构图不是合法的 XML` | `skill-domain-architecture.drawio` 被改坏 | 从版本库恢复，或用 draw.io 重新保存 |
 | `无法写入 README：README 缺少生成区 … 的起止标记` | 生成区的标记行被手工删改 | 从版本库恢复 `README.md` 的标记行，再运行 `--write` |
-| `drawio 的…计数与根注册表不一致` | 架构图里的数字或叶子方框没跟上 | 按提示里两侧的数字定位并修改，重新导出 PNG |
-| 测试报「发布目录泄露评估快照或未登记入口」 | 领域目录下有不属于已登记 Skill 的 `SKILL.md` | 登记它，或把它移出发布目录；评估产物放仓库根的 `.skill-evals/` |
+| `drawio 的…不一致`（计数、叶子方框数，或重复出现的卡片） | 架构图里的数字、方框没跟上，或同一领域画了两张数字不同的卡片 | 按提示里两侧的数字定位并修改，重新导出 PNG |
+| 测试报「发布目录泄露评估快照或未注册入口」 | 领域目录下有不属于已登记 Skill 的 `SKILL.md` | 登记它，或把它移出发布目录；评估产物放仓库根的 `.skill-evals/` |
 | `test_domain_parents_own_their_children_and_mapping` 失败 | 新领域的映射文件没在 `MAPPING_FILES` 登记，或映射的 `routes` 与注册表的叶子不吻合 | 对照注册表补齐映射与登记项 |
-| `无法运行测试套件` | 本机缺少 `node` 等解释器 | 装上后重跑；装不上就如实记下哪些套件没跑，不把没跑当作通过 |
+| `test_pre_commit_gate_runs_every_tracked_test_file` 失败 | 有受跟踪的测试目录或测试文件不在 `TEST_COMMANDS` 里 | 按失败信息补进 `TEST_COMMANDS` |
+| `无法运行测试套件：无法启动 …` | 本机缺少 `node` 等解释器 | 装上后重跑；装不上就如实记下哪些套件没跑，不把没跑当作通过 |

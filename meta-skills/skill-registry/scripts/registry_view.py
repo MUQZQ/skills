@@ -2,18 +2,20 @@
 """从根注册表派生 README 生成区与架构图计数，并校验这些派生物是否新鲜。
 
 默认输出域表与计数句。--write 把生成区写回 README；--check 重新生成后与仓库内的
-README 生成区、drawio 计数比对，发现过期即以非零状态退出；再加 --with-tests
-会追加运行仓库契约测试。派生规则只有这一份实现，校验不做第二套规则。
+README 生成区、drawio 计数比对，发现过期即以非零状态退出；--with-tests 追加运行
+仓库里的全部测试套件。派生规则只有这一份实现，校验不做第二套规则。
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
-from html import unescape
+import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,6 +24,7 @@ DIAGRAM_NAME = "skill-domain-architecture.drawio"
 REGISTRY_NAME = "skill-domain-mapping.yaml"
 METHOD_SKILL = Path("method-router") / "SKILL.md"
 COUNTED_DOMAIN = "method-router"
+DOMAIN_TEXT_FIELDS = ("display_name", "responsibility", "entry_path", "routing_source")
 
 BEGIN_TEMPLATE = (
     "<!-- BEGIN GENERATED {name}：由 meta-skills/skill-registry/scripts/registry_view.py"
@@ -40,56 +43,55 @@ BLOCK_TABLE = re.compile(r"(?ms)^## 方法论块总览[^\n]*\n(.*?)(?=^## |\Z)")
 BLOCK_ROW = re.compile(r"(?m)^\| \*\*.+\*\* [a-z_]+ \|")
 TAG = re.compile(r"<[^>]+>")
 
+
+def _discover(directory: str, pattern: str = "test_*.py") -> tuple[str, ...]:
+    """用 unittest 发现并运行一个目录下的 Python 测试。"""
+    return (
+        sys.executable,
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        directory,
+        "-p",
+        pattern,
+    )
+
+
 TEST_COMMANDS = (
-    (
-        sys.executable,
-        "-m",
-        "unittest",
-        "tests.test_skill_repository_layout",
-        "tests.test_additional_skill_domains",
-    ),
-    (sys.executable, "-m", "unittest", "tests.test_method_router_contract"),
-    (
-        sys.executable,
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "design/tests",
-        "-p",
-        "test_*.py",
-    ),
-    (
-        sys.executable,
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "orchestration/auto-code-generator/tests",
-        "-p",
-        "test_auto_code_generator.py",
-    ),
+    _discover("tests"),
+    _discover("code-review/tests"),
+    _discover("design/tests"),
+    _discover("design/ui-ux-pro-max/scripts/tests"),
+    _discover("orchestration/auto-code-generator/tests", "test_auto_code_generator.py"),
+    _discover("orchestration/tests"),
+    _discover("management/dida-task-manager/tests"),
+    ("node", "--test", "management/dida-task-manager/tests/gitea-brief.test.mjs"),
+    _discover("management/workspace-organizer/tests"),
     ("node", "--test", "independent-tools/branch-manager/tools/pr-watch.test.mjs"),
-    (
-        sys.executable,
-        "-m",
-        "unittest",
-        "discover",
-        "-s",
-        "independent-tools/screenrecord-short-voiceover/tests",
-        "-p",
-        "test_*.py",
-    ),
+    _discover("independent-tools/screenrecord-short-voiceover/tests"),
 )
 TEST_TIMEOUT_SECONDS = 600
 
 
 def load_registry(path: Path) -> dict:
-    """读取根注册表；它是 JSON 内容，解析失败时给出明确错误。"""
+    """读取根注册表并检查它的结构；它是 JSON 内容，有问题时给出明确错误。"""
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        registry = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise ValueError(f"无法解析根注册表 {path}：{error}") from error
+    domains = registry.get("domains") if isinstance(registry, dict) else None
+    if not isinstance(domains, dict) or not domains:
+        raise ValueError("根注册表结构不完整：domains 应是非空对象")
+    for name, config in domains.items():
+        if not isinstance(config, dict) or not isinstance(config.get("skills"), dict):
+            raise ValueError(f"根注册表结构不完整：领域 {name} 缺少 skills 对象")
+        for field in DOMAIN_TEXT_FIELDS:
+            if field in config and not isinstance(config[field], str):
+                raise ValueError(
+                    f"根注册表结构不完整：领域 {name} 的 {field} 应是字符串"
+                )
+    return registry
 
 
 def domain_counts(registry: dict) -> dict[str, int]:
@@ -182,41 +184,75 @@ def readme_drift(readme_text: str, registry: dict, blocks: int) -> list[str]:
     return drift
 
 
-def _diagram_labels(diagram_text: str) -> list[str]:
-    """drawio 里所有未压缩的 value 属性，按 HTML 实体还原。"""
-    return [unescape(value) for value in re.findall(r'value="([^"]*)"', diagram_text)]
+def _diagram_cells(diagram_text: str) -> list[tuple[str, str, str, bool]]:
+    """drawio 里的全部节点：标签、父节点编号、自身编号、是否为顶点。"""
+    try:
+        root = ET.fromstring(diagram_text)
+    except ET.ParseError as error:
+        raise ValueError(f"架构图不是合法的 XML：{error}") from error
+    return [
+        (
+            cell.get("value") or "",
+            cell.get("parent") or "",
+            cell.get("id") or "",
+            cell.get("vertex") == "1",
+        )
+        for cell in root.iter("mxCell")
+    ]
 
 
 def diagram_drift(diagram_text: str, counts: dict[str, int]) -> list[str]:
-    """架构图计数与根注册表不一致之处；空列表表示一致。
+    """架构图与根注册表不一致之处；空列表表示一致。
 
-    核对三处：领域卡片的「N 个子 Skill」、「领域到 Skill」页各领域标题的计数，
-    以及两处总数。没有子 Skill 的领域不出卡片，其余领域图中与注册表必须互相闭合。
+    核对四处：领域卡片的「N 个子 Skill」、「领域到 Skill」页各领域容器的标题计数、
+    这些容器里实际画出的叶子方框数，以及两处总数。没有子 Skill 的领域不出卡片，
+    其余领域图中与注册表必须互相闭合；同一领域的卡片或容器重复出现且数字不同也会报出。
     """
     expected = {name: number for name, number in counts.items() if number > 0}
     wanted_card_total = (len(counts), sum(counts.values()))
-    cards: dict[str, int] = {}
-    sections: dict[str, int] = {}
+    cells = _diagram_cells(diagram_text)
+    boxes = Counter(parent for _, parent, _, vertex in cells if vertex)
+    card_values: dict[str, list[int]] = {}
+    section_values: dict[str, list[int]] = {}
+    drawn: dict[str, int] = {}
     card_totals: list[tuple[int, int]] = []
     title_totals: list[int] = []
 
-    for label in _diagram_labels(diagram_text):
-        key, count = CARD_KEY.search(label), CARD_COUNT.search(label)
-        if key and count:
-            cards[key.group(1)] = int(count.group(1))
+    for label, _, identifier, _ in cells:
+        key, number = CARD_KEY.search(label), CARD_COUNT.search(label)
+        if key and number:
+            card_values.setdefault(key.group(1), []).append(int(number.group(1)))
         plain = TAG.sub(" ", label).strip()
         title = SECTION_TITLE.search(plain)
         if title:
-            sections[title.group(1)] = int(title.group(2))
+            section_values.setdefault(title.group(1), []).append(int(title.group(2)))
+            drawn[title.group(1)] = boxes[identifier]
         card_totals += [(int(a), int(b)) for a, b in TOTAL_CARD.findall(plain)]
         title_totals += [int(n) for n in TOTAL_TITLE.findall(plain)]
 
     drift = []
-    for kind, actual in (("领域卡片", cards), ("Skill 页标题", sections)):
+    cards = {name: found[-1] for name, found in card_values.items()}
+    sections = {name: found[-1] for name, found in section_values.items()}
+    for kind, values in (("领域卡片", card_values), ("Skill 页标题", section_values)):
+        conflicting = {
+            name: found for name, found in values.items() if len(set(found)) > 1
+        }
+        if conflicting:
+            drift.append(f"drawio 里重复出现的{kind}数字不一致：{conflicting}")
+        actual = cards if kind == "领域卡片" else sections
         if actual != expected:
             drift.append(
                 f"drawio 的{kind}计数与根注册表不一致：图中 {actual}，注册表 {expected}"
             )
+    mismatched = "；".join(
+        f"{name} 标题写 {number} 个、画出 {drawn[name]} 个方框"
+        for name, number in sorted(sections.items())
+        if drawn[name] != number
+    )
+    if mismatched:
+        drift.append(
+            f"drawio 的「领域到 Skill」页里标题计数与叶子方框数不一致：{mismatched}"
+        )
     if not card_totals or any(item != wanted_card_total for item in card_totals):
         drift.append(
             f"drawio 的领域卡片总数与根注册表不一致："
@@ -272,14 +308,64 @@ def write_readme(root: Path = ROOT) -> None:
         handle.write(text.replace("\n", newline))
 
 
+def covered_test_targets(commands: tuple = TEST_COMMANDS) -> set[str]:
+    """这些命令各自覆盖的测试目录或测试文件，用仓库相对路径表示。"""
+    targets: set[str] = set()
+    for command in commands:
+        if "-s" in command:
+            targets.add(command[command.index("-s") + 1])
+        targets.update(arg for arg in command if arg.endswith(".test.mjs"))
+    return targets
+
+
+def tracked_test_targets(root: Path = ROOT) -> set[str] | None:
+    """受跟踪的测试文件所在的目录（Python）或文件本身（Node）。
+
+    只认 test_*.py 与 *.test.mjs 两种命名，只看受跟踪的文件：新测试一入库，守卫测试
+    就要求它被 TEST_COMMANDS 覆盖。取不到清单时返回 None，即不在 git 检出里，
+    或本机没有 git。
+    """
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=False
+        )
+    except OSError:
+        return None
+    if completed.returncode != 0:
+        return None
+    targets: set[str] = set()
+    for name in completed.stdout.decode("utf-8").split("\0"):
+        path = Path(name)
+        if path.name.startswith("test_") and path.suffix == ".py":
+            targets.add(path.parent.as_posix())
+        elif path.name.endswith(".test.mjs"):
+            targets.add(path.as_posix())
+    return targets
+
+
+def _child_env() -> dict[str, str] | None:
+    """输出被管道或代理捕获时，让子进程也用 UTF-8，整份输出才只有一种编码。
+
+    无法编码的字符写成反斜杠转义，与父进程及 Python 的 stderr 一致，输出始终是合法的
+    UTF-8。只改标准流，不动子进程读写文件的默认编码：套件的成败不随输出被谁捕获而变。
+    """
+    if sys.stdout.isatty() and sys.stderr.isatty():
+        return None
+    return {**os.environ, "PYTHONIOENCODING": "utf-8:backslashreplace"}
+
+
 def run_test_suites(root: Path) -> int:
-    """逐条运行仓库契约测试，返回失败的套件数。"""
+    """逐条运行仓库里的测试套件，返回失败的套件数。"""
     failed = 0
     for index, command in enumerate(TEST_COMMANDS, start=1):
         name = " ".join(command[1:])
         try:
             completed = subprocess.run(
-                command, cwd=root, check=False, timeout=TEST_TIMEOUT_SECONDS
+                command,
+                cwd=root,
+                check=False,
+                timeout=TEST_TIMEOUT_SECONDS,
+                env=_child_env(),
             )
         except subprocess.TimeoutExpired:
             print(
@@ -289,10 +375,19 @@ def run_test_suites(root: Path) -> int:
             )
             failed += 1
             continue
+        except OSError as error:
+            raise OSError(f"无法启动 {name}：{error}") from error
         failed += completed.returncode != 0
         status = "通过" if completed.returncode == 0 else "失败"
         print(f"[{index}/{len(TEST_COMMANDS)}] {status}：{name}", file=sys.stderr)
     return failed
+
+
+def _describe(error: BaseException) -> str:
+    """把缺字段这类异常转成能读懂的说明。"""
+    if isinstance(error, KeyError):
+        return f"根注册表的领域条目缺少字段 {error}"
+    return str(error)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -303,30 +398,34 @@ def main(argv: list[str] | None = None) -> int:
         "--check", action="store_true", help="校验 README 生成区与 drawio 计数"
     )
     parser.add_argument(
-        "--with-tests", action="store_true", help="同时运行仓库契约测试"
+        "--with-tests", action="store_true", help="同时运行仓库里的测试套件"
     )
     parser.add_argument("--root", type=Path, default=ROOT, help="仓库根目录")
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    # Windows 管道默认按本地代码页编码；注册表里出现代码页以外的字符时，不因输出而中断校验。
+    # 输出被管道、重定向或代理捕获时固定用 UTF-8：Windows 默认按本地代码页编码，中文提示
+    # 会变成乱码。控制台保持本地代码页；代码页以外的字符也不让输出中断。
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
-            stream.reconfigure(errors="backslashreplace")
+            stream.reconfigure(
+                encoding=None if stream.isatty() else "utf-8", errors="backslashreplace"
+            )
 
     if args.write:
         try:
             write_readme(root)
-        except (OSError, ValueError) as error:
-            print(f"无法写入 README：{error}", file=sys.stderr)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"无法写入 README：{_describe(error)}", file=sys.stderr)
             return 1
-        print("已更新 README 的生成区")
-        return 0
+        if not args.with_tests:
+            print("已更新 README 的生成区")
+            return 0
 
     if args.check or args.with_tests:
         try:
             drift = collect_drift(root)
-        except (OSError, ValueError) as error:
-            print(f"无法完成校验：{error}", file=sys.stderr)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"无法完成校验：{_describe(error)}", file=sys.stderr)
             return 1
         for item in drift:
             print(item, file=sys.stderr)
@@ -346,6 +445,8 @@ def main(argv: list[str] | None = None) -> int:
             if failed:
                 print(f"{failed} 个测试套件失败", file=sys.stderr)
                 return 1
+        if args.write:
+            print("已更新 README 的生成区")
         return 0
 
     registry = load_registry(root / REGISTRY_NAME)

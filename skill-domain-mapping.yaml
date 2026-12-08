@@ -285,7 +285,7 @@
         "创建或优化 Skill",
         "登记、移动或下线 Skill",
         "新增或调整领域",
-        "提交前检查与体系一致性校验",
+        "本仓提交前检查与体系一致性校验",
         "同步 AGENTS 与 Junction"
       ],
       "entry_path": "meta-skills/SKILL.md",

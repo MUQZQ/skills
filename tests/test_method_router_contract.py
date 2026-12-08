@@ -12,9 +12,7 @@ METHOD_PATH = ROOT / "method-router" / "SKILL.md"
 README_PATH = ROOT / "README.md"
 DIAGRAM_PATH = ROOT / "skill-domain-architecture.drawio"
 SOURCE_BASIS_PATH = ROOT / "method-router" / "references" / "munger-source-basis.md"
-REGISTRY = json.loads(
-    (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-)
+REGISTRY = json.loads((ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"))
 SKILL_COUNT = sum(len(config["skills"]) for config in REGISTRY["domains"].values())
 METHOD_SKILL_COUNT = len(REGISTRY["domains"]["method-router"]["skills"])
 LEAF_SKILLS = (
@@ -156,7 +154,9 @@ class MethodRouterContractTest(unittest.TestCase):
                 )
                 self.assertEqual(["acceptance-upfront"], route["chain"])
 
-    def test_acceptance_upfront_reserves_consultation_and_specialist_routes(self) -> None:
+    def test_acceptance_upfront_reserves_consultation_and_specialist_routes(
+        self,
+    ) -> None:
         with self.assertRaises(LookupError):
             _resolve(
                 self.routes,
@@ -308,7 +308,9 @@ class MethodRouterContractTest(unittest.TestCase):
         )
         self.assertEqual(["fishbone", "5whys", "scqa"], fishbone_route["chain"])
 
-    def test_technical_fault_routes_to_deep_analysis_with_running_evidence(self) -> None:
+    def test_technical_fault_routes_to_deep_analysis_with_running_evidence(
+        self,
+    ) -> None:
         technical_fault = {
             "type": "diagnose",
             "urgency": "normal",
