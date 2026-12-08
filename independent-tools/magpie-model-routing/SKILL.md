@@ -41,4 +41,6 @@ Magpie 在网关处理整轮选模与回退，客户端原生 Agent 负责拆任
 
 保存后回读两组和相关规则，检查付费模型只出现在授权路径、嵌套无环、目标客户端会话选对入口。留意长上下文或能力不匹配也可能跳过首选。用户要求实测时用最小请求，从 Routing 或 Usage 记录核对请求组、实际模型、状态、耗时、费用类别；未触发真实回退时标明回退仅经配置核对，不故意耗尽额度。若再次发生漂移，先核对本机和使用中的同步配置来源，再处理反复覆盖。
 
+**Codex Desktop 显示「此模型不可用」但路由日志全 200**：这是客户端模型列表缓存陈旧，不是路由或 provider 配置失败。先读 `~/.codex/models_cache.json` 的 `fetched_at` 是否早于本次注入/切换时间、`models` 是否缺少新 slug；再对照 Codex 日志（`~/.codex/logs_2.sqlite`）中 `model/list` 的最近调用是否仍是切换前。确认后备份并删除 `models_cache.json`，重启 Codex Desktop，重开窗口使其重新调用 `model/list` 并重建缓存，最后回读新缓存确认新 slug 已在列、UI 不再报不可用。不要把路由 200 误判为「UI 问题与己无关」而不回读客户端绑定；也不要在缓存陈旧未排除前反复改 provider 配置。
+
 参考：[Magpie 路由组](https://usemagpie.ai/docs/zh/start) · [意图路由](https://usemagpie.ai/docs/intent)。

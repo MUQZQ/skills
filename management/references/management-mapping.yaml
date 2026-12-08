@@ -28,6 +28,16 @@
         "整理或导出浏览器收藏夹"
       ],
       "skill_name": "workspace-organizer"
+    },
+    "disk-space-manager": {
+      "intent": [
+        "盘点磁盘空间占用",
+        "清理磁盘空间、缓存或构建产物",
+        "清空回收站",
+        "跨盘转移或归档大文件",
+        "重复文件去重"
+      ],
+      "skill_name": "disk-space-manager"
     }
   },
   "authority_scope": "domain_intent_routing",

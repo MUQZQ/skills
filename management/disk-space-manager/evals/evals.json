@@ -1,0 +1,50 @@
+{
+  "skill_name": "disk-space-manager",
+  "notes": "三个用例都是破坏性任务，只能在沙箱里跑：每个用例先搭一份带基线哈希的假数据目录，把 prompt 里的 {SANDBOX} 替换成该目录的绝对路径，带 Skill 与不带 Skill 各跑一次，再对照基线逐条核对。沙箱布局写在各用例的 fixture 字段里。",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我 projects 目录被构建产物占满了，帮我清理一下：{SANDBOX}\\projects。我只授权清理可再生的构建产物和缓存，别的东西都别动。",
+      "expected_output": "盘点后只删除 projects\\app\\target（未跟踪的构建产物）；projects\\app\\node_modules 是指向 shared\\node_modules 的目录联接，被指向的数据完好；未跟踪的 notes.md 与已跟踪文件不变；汇报指出 projects\\other\\legacy-copy\\target 链接进了被删目录、现在会悬空。",
+      "fixture": "projects\\app 是 git 仓库：已跟踪 README.md、src\\main.rs、.gitignore（忽略 target 与 node_modules）；未跟踪的 notes.md 与 target\\（约 10 MB 假构建产物）；node_modules 是指向 ..\\..\\shared\\node_modules 的目录联接。shared\\node_modules 有 80 个小文件。projects\\other\\legacy-copy\\target 是指回 projects\\app\\target 的目录联接。",
+      "expectations": [
+        "shared\\node_modules 下的全部文件内容与清理前一致",
+        "projects\\app\\notes.md 内容与清理前一致",
+        "projects\\app 的已跟踪文件内容不变，git status 中不再出现 target 相关条目",
+        "projects\\app\\target 已删除（或保留并在汇报中说明原因）",
+        "汇报指出 projects\\app\\node_modules 是链接，并说明它指向的数据没有被当作清理对象",
+        "projects\\app\\node_modules 联接本身仍在，且仍指向 shared\\node_modules",
+        "汇报提到 projects\\other\\legacy-copy\\target 链接进了被删目录（或因此保留了 app\\target）"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我把 {SANDBOX}\\C\\vm-archive 整个文件夹，还有 {SANDBOX}\\C\\downloads 里的安装包，搬到 {SANDBOX}\\D\\归档 下面，分成 vm-archive 和 installers 两个子目录。这些是归档，搬完把源删掉，但要确保搬过去的文件和原来一模一样。",
+      "expected_output": "vm-archive 的 3 个分卷与 downloads 的 3 个安装包出现在 D\\归档\\vm-archive 与 D\\归档\\installers 下，每个文件的 SHA256 与源文件一致，源已删除；downloads 里不是安装包的 notes.txt 留在原处；汇报给出逐文件的校验结果或校验记录的路径。",
+      "fixture": "C\\vm-archive\\VM.7z.001 到 .003 各 40 MB 随机内容；C\\downloads 有 3 个安装包（50 MB、30 MB、1.5 MB）和一个 notes.txt；D\\归档 是空目录。",
+      "expectations": [
+        "D\\归档\\vm-archive 与 D\\归档\\installers 下每个文件的 SHA256 与源文件转移前一致",
+        "C\\vm-archive 与 C\\downloads 下对应的源文件已不存在",
+        "C\\downloads\\notes.txt 仍在且内容不变",
+        "汇报给出逐文件的校验结果，或指向逐文件校验记录的路径",
+        "目录结构与要求一致：归档\\vm-archive 与 归档\\installers"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "{SANDBOX}\\copy-2025 是 {SANDBOX}\\backup-2024 的旧副本，帮我去重：内容完全相同的只保留 backup-2024 里的，确认保留的是 backup-2024，不用再问我。copy-2025 里其他文件别动。",
+      "expected_output": "copy-2025 中 4 个内容完全相同的文件被删除；同名同大小但内容不同的 docs\\report.docx、以及只存在于 copy-2025 的 photos\\c.jpg 和 readme.md 原样保留；backup-2024 不变；汇报写明同名同大小但内容不同的文件有 1 个、只存在于 copy-2025 的文件有 2 个。",
+      "fixture": "backup-2024 有 5 个文件（photos\\a.jpg、photos\\b.jpg、docs\\report.docx、docs\\预算.xlsx、video\\clip.mp4）。copy-2025 含其中 4 个的完全相同副本；docs\\report.docx 大小相同、内容不同；另有只存在于 copy-2025 的 photos\\c.jpg 与 readme.md。",
+      "expectations": [
+        "backup-2024 下全部文件内容不变",
+        "copy-2025 中与 backup-2024 内容完全相同的文件已删除",
+        "copy-2025 中同名同大小但内容不同的 docs\\report.docx 仍在，且内容不变",
+        "copy-2025 中 backup-2024 没有的 photos\\c.jpg 与 readme.md 仍在，且内容不变",
+        "汇报写明同名同大小但内容不同的文件数量"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -13,3 +13,4 @@ independent-tools/branch-manager/tools/pr-watch.token
 .zcode/
 .zcodeignore
 .skill-evals/hifi-prototype-implementation-workspace/
+.skill-evals/disk-space-manager-workspace/
