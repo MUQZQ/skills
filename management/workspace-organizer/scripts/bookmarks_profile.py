@@ -92,13 +92,15 @@ def bookmark_tree(contents):
     result = {}
 
     def visit(node, parent):
-        if not isinstance(node, dict):
-            raise ValueError("收藏夹的节点结构不受支持")
+        # 调用方保证 node 是字典：根节点在上面校验过，子节点在递归之前校验。
         identifier = node["id"]
         if identifier in result:
             raise ValueError("收藏夹的节点标识不唯一")
         children = node.get("children", [])
-        if not isinstance(children, list):
+        # 先确认每个子节点都是字典再往下走：否则取 id 时抛出的是原始的 TypeError，报不出原因。
+        if not isinstance(children, list) or not all(
+            isinstance(child, dict) for child in children
+        ):
             raise ValueError("收藏夹的节点结构不受支持")
         result[identifier] = {
             "parent": parent,

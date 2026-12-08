@@ -5,6 +5,7 @@
 # 直接删除：孤儿数据（体积达到 -MinOrphanBytes 的）和悬空的登记记录。孤儿清掉之后再请系统接口
 # 收尾一次；仍有残留就计入失败，退出码非 0。
 # desktop.ini 永不触碰，范围限定在指定盘的回收站目录内当前用户的目录下；别的用户的目录只列出、不处理。
+# 回收站目录或当前用户的目录本身是链接时，这个盘整个不处理：列目录、算体积、删除都会落到链接另一头。
 #
 # 清空前先用 inventory.ps1 -BinDrive 看清原路径：被删的目录里可能藏着未推送的分支。
 #
@@ -35,8 +36,8 @@ function Get-BinSize([string]$BinRoot) {
 }
 
 function Test-BinDirectoryPresent([string]$SidDirectory) {
-    # 目录还在不在。用 Get-Item 而不是 Test-Path：悬空的联接在 Test-Path 下也算「不存在」，
-    # 而它列不出条目，应当算读不到，不能算没有。系统接口清空后把用户目录一并删掉的情况倒是真没有。
+    # 目录条目还在就算存在，哪怕它是悬空的联接：那种情况列不出条目，应当算读不到，不能算没有。
+    # 系统接口清空后把用户目录一并删掉的情况才是真没有。
     return $null -ne (Get-Item -LiteralPath $SidDirectory -Force -ErrorAction SilentlyContinue)
 }
 
@@ -136,6 +137,13 @@ foreach ($rawLetter in (Split-CommaList $Drive)) {
     # 脚本会去清真实回收站。
     $binDirectory = $letter + ':\$Recycle.Bin'
     if ($BinRoot) { $binDirectory = Resolve-FullDiskPath $BinRoot }
+    # 回收站目录本身（或 -BinRoot 指定的目录及其上级）是链接时，里面的东西都在别处：
+    # 统计、列目录、删除、系统接口一概不碰，这个盘记为没处理。
+    if ((Test-BinDirectoryPresent $binDirectory) -and -not (Test-PlainDiskPath $binDirectory)) {
+        "  回收站目录本身或其上级是链接，未跟进、未处理：$binDirectory"
+        $totalFailed++
+        continue
+    }
     $before = Get-BinSize $binDirectory
     '盘 {0}：回收站当前 {1} GB / {2} 个文件{3}' -f $letter, (Format-Gb $before.Bytes), $before.Files, $(if ($before.Errors -gt 0) { "（读不到 $($before.Errors) 项）" } else { '' })
     if (-not $Purge) { continue }
@@ -146,13 +154,23 @@ foreach ($rawLetter in (Split-CommaList $Drive)) {
     $ownDirectories = New-Object System.Collections.Generic.List[string]
     $entryCount = 0L
     $unreadable = 0L
+    $ownIsLink = $false
     foreach ($sidDirectory in $sidDirectories) {
         if ($sidDirectory.Name -ne $currentSid) { "  跳过（不是当前用户的回收站目录，未处理）：$($sidDirectory.Name)"; continue }
+        # 只给条目查链接不够：当前用户的目录本身是联接时，列目录和删除都会跟进到它指向的地方
+        # （实测删掉了别处的文件）。系统接口同样会经联接去删，所以这个盘整个不处理。
+        if (($sidDirectory.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            "  跳过（当前用户的回收站目录是链接，未处理）：$($sidDirectory.Name)"
+            $totalFailed++
+            $ownIsLink = $true
+            continue
+        }
         $ownDirectories.Add($sidDirectory.FullName)
         $entries = Get-BinEntries $sidDirectory.FullName
         $entryCount += $entries.Count
         $unreadable += $entries.Errors
     }
+    if ($ownIsLink) { continue }
     # 空不空看条目数，不看体积。有读不到的条目时不能当成空的：照常往下走，
     # 下面的直接删除会再把读不到的项计成失败。
     if ($entryCount -eq 0 -and $unreadable -eq 0) { '  是空的，无需处理'; continue }

@@ -5,6 +5,7 @@
 
 import csv
 import ctypes
+import hashlib
 import os
 import re
 import shutil
@@ -26,6 +27,14 @@ UTF8_BOM = b"\xef\xbb\xbf"
 needs_powershell = unittest.skipUnless(
     sys.platform == "win32" and shutil.which(POWERSHELL), "需要 Windows PowerShell"
 )
+
+
+def remove_read_only_then_retry(function, path, exception):
+    # 清理沙箱时遇到只读文件：去掉只读位再删一次。其余错误原样抛出，不吞掉。
+    if not isinstance(exception, PermissionError):
+        raise exception
+    os.chmod(path, stat.S_IWRITE)
+    function(path)
 
 
 class EncodingContractTest(unittest.TestCase):
@@ -60,9 +69,19 @@ class DiskSpaceManagerTest(unittest.TestCase):
 
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="disk-space-manager-test-"))
-        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+        self.addCleanup(self.remove_sandbox, self.root)
 
-    def run_tool(self, script, *args, code=0):
+    @staticmethod
+    def remove_sandbox(root):
+        # git 建出来的松散对象是只读文件：不处理只读位，rmtree 删不掉，整个沙箱就留在临时目录里
+        # （实测每跑一次漏下三十来个目录）。别的清理已经把它删掉时（超长路径的用例带前缀删过一遍）
+        # 不必再删。
+        if not os.path.lexists(root):
+            return
+        shutil.rmtree(root, onexc=remove_read_only_then_retry)
+
+    def run_powershell(self, *args, code=0):
+        # 用 powershell -File 运行一个脚本文件并转交其余参数；返回码与预期不符时把输出附在断言上。
         result = subprocess.run(
             [
                 POWERSHELL,
@@ -70,7 +89,6 @@ class DiskSpaceManagerTest(unittest.TestCase):
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                str(SCRIPTS / script),
                 *map(str, args),
             ],
             capture_output=True,
@@ -82,6 +100,16 @@ class DiskSpaceManagerTest(unittest.TestCase):
         output = result.stdout + result.stderr
         self.assertEqual(code, result.returncode, output)
         return output
+
+    def run_tool(self, script, *args, code=0):
+        return self.run_powershell(SCRIPTS / script, *args, code=code)
+
+    @staticmethod
+    def write_powershell(path, lines):
+        # 临时脚本一律写成纯 ASCII：不带 BOM 的 .ps1 会被 Windows PowerShell 5.1 按系统代码页读取。
+        return DiskSpaceManagerTest.write(
+            path, ("\n".join(lines) + "\n").encode("ascii")
+        )
 
     @staticmethod
     def write(path, data):
@@ -202,6 +230,63 @@ class DiskSpaceManagerTest(unittest.TestCase):
         self.assertNotEqual(ctypes.c_void_p(-1).value, handle)
         self.addCleanup(kernel32.CloseHandle, ctypes.c_void_p(handle))
 
+    @staticmethod
+    def make_sparse_file(path, size):
+        # 建一个指定大小的 NTFS 稀疏文件，返回是否成功。只有先打上稀疏标记（FSCTL_SET_SPARSE），
+        # 跳跃写入的中间才是空洞；不打标记，seek 到 3 GB 处写一个字节就是实打实占 3 GB（实测），
+        # 系统盘剩余空间不足时测试会失败，异常中止还会把占用留在临时目录里。
+        # 建完核对实际占用：磁盘上占用的字节数远小于文件大小才算成功。
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateFileW.restype = ctypes.c_void_p
+        kernel32.CreateFileW.argtypes = [
+            ctypes.c_wchar_p,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.c_uint32,
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+        ]
+        kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+        kernel32.CloseHandle.restype = ctypes.c_int
+        kernel32.DeviceIoControl.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_uint32),
+            ctypes.c_void_p,
+        ]
+        kernel32.DeviceIoControl.restype = ctypes.c_int
+        kernel32.GetCompressedFileSizeW.argtypes = [
+            ctypes.c_wchar_p,
+            ctypes.POINTER(ctypes.c_uint32),
+        ]
+        kernel32.GetCompressedFileSizeW.restype = ctypes.c_uint32
+        generic_write, open_existing, fsctl_set_sparse = 0x40000000, 3, 0x000900C4
+        path.write_bytes(b"")
+        handle = kernel32.CreateFileW(
+            str(path), generic_write, 0, None, open_existing, 0, None
+        )
+        if handle == ctypes.c_void_p(-1).value:
+            return False
+        try:
+            returned = ctypes.c_uint32(0)
+            if not kernel32.DeviceIoControl(
+                handle, fsctl_set_sparse, None, 0, None, 0, ctypes.byref(returned), None
+            ):
+                return False
+        finally:
+            kernel32.CloseHandle(handle)
+        with path.open("r+b") as stream:
+            stream.seek(size - 1)
+            stream.write(b"\0")
+        high = ctypes.c_uint32(0)
+        low = kernel32.GetCompressedFileSizeW(str(path), ctypes.byref(high))
+        return ((high.value << 32) + low) < size // 1024
+
     def purge_bin(self, bin_root, code=0):
         return self.run_tool(
             "recycle-bin.ps1",
@@ -257,6 +342,8 @@ class DiskSpaceManagerTest(unittest.TestCase):
             "Test-PathWithin 'D:\\x' 'D:\\x'",
             "Get-RelativePathBelow 'Z:\\alpha.txt' 'Z:\\'",
             "Get-RelativePathBelow 'Z:\\x\\beta.txt' 'Z:\\x'",
+            "Split-PathList 'C:\\,D:' | ForEach-Object { 'item<' + $_ + '>' }",
+            "Split-PathList 'C:\\a\\b,old' | ForEach-Object { 'item<' + $_ + '>' }",
         ]
         probe = self.write(
             self.root / "probe.ps1", ("\n".join(lines) + "\n").encode("ascii")
@@ -291,10 +378,42 @@ class DiskSpaceManagerTest(unittest.TestCase):
                 "True",
                 "alpha.txt",
                 "beta.txt",
+                "item<C:\\>",
+                "item<D:>",
+                "item<C:\\a\\b,old>",
             ],
             [line.strip() for line in result.stdout.splitlines() if line.strip()],
             result.stdout + result.stderr,
         )
+
+    def test_目录的实际位置对超过一千字符的路径也取得到(self):
+        # 最终路径超过 1024 个字符时缓冲区一次放不下，要按需要的长度再取一次，否则很深的目录
+        # 会被直接拒绝（实测 1101 个字符的目录被拒绝）。
+        deep = self.root
+        # 没开长路径支持的机器上，不带前缀删不掉这么深的目录：带前缀删一遍，先于整个沙箱的清理执行。
+        self.addCleanup(self.remove_sandbox, "\\\\?\\" + str(self.root))
+        try:
+            while len(str(deep)) < 1100:
+                deep = deep / ("d" * 64)
+                os.mkdir("\\\\?\\" + str(deep))
+        except OSError as error:
+            self.skipTest(f"当前环境建不了这么深的目录：{error}")
+        common = str(SCRIPTS / "common.ps1").replace("'", "''")
+        # 临时目录本身可能写成 8.3 短名，而实际位置是长名：期望值取 realpath，不直接拿传入的路径比。
+        lines = [
+            "param([string]$Target, [string]$Expected)",
+            f". '{common}'",
+            "Enable-DotNetLongPath",
+            "try { $physical = Get-PhysicalPath $Target; 'ok same=' + ($physical -ieq $Expected) }",
+            "catch { 'refused: ' + $_.Exception.Message }",
+        ]
+        probe = self.write(
+            self.root / "probe.ps1", ("\n".join(lines) + "\n").encode("ascii")
+        )
+        output = self.run_powershell(
+            probe, "-Target", str(deep), "-Expected", os.path.realpath(deep)
+        )
+        self.assertIn("ok same=True", output)
 
     def test_盘点盘根时扫描整个盘而不是当前目录(self):
         letter = self.map_temp_drive()
@@ -313,10 +432,9 @@ class DiskSpaceManagerTest(unittest.TestCase):
         # -MinMb 2048 换算成字节后超出 32 位整数：阈值按 32 位承接会溢出，
         # 结果是整段盘点没有任何输出，退出码却是 0。
         big = self.root / "big.bin"
-        big.write_bytes(b"")
-        with big.open("r+b") as stream:
-            stream.seek(3 * 1024**3 - 1)
-            stream.write(b"\0")
+        # 阈值必须超过 2048 MB，文件只能有这么大：用稀疏文件，逻辑大小 3 GB，磁盘上几乎不占空间。
+        if not self.make_sparse_file(big, 3 * 1024**3):
+            self.skipTest("当前环境的临时目录建不了稀疏文件")
         self.write(self.root / "small.txt", b"s")
         output = self.run_tool("inventory.ps1", "-Paths", self.root, "-MinMb", 2048)
         self.assertIn("## " + str(self.root), output)
@@ -416,6 +534,17 @@ class DiskSpaceManagerTest(unittest.TestCase):
         output = self.run_tool("inventory.ps1", "-Repo", bare)
         self.assertIn("裸仓库：", output)
         self.assertIn("未提交/未跟踪条目：不适用", output)
+        # HEAD 损坏、git 已经认不出的裸仓库同样要按内容认出来：报成「普通目录，没有可回退的历史」，
+        # 会让人放心地把它删掉。
+        broken = projects / "bad_bare.git"
+        broken.mkdir()
+        for name in ("objects", "refs"):
+            (broken / name).mkdir()
+        (broken / "HEAD").write_bytes(b"garbage")
+        output = self.run_tool("inventory.ps1", "-Repo", projects, "-RepoTree", code=1)
+        self.assertIn("仓库：bad_bare.git", output)
+        self.assertNotIn("普通目录（不是仓库，没有可回退的历史）  bad_bare.git", output)
+        self.assertIn("git 检查失败", output)
 
     def test_盘点回收站目录里只有一个条目时也要列出(self):
         # 按「条目数不超过 1 就是空的」判断，会把只含一个孤儿、又没有 desktop.ini 的用户目录整个漏掉。
@@ -432,14 +561,51 @@ class DiskSpaceManagerTest(unittest.TestCase):
             record + path_bytes + b"\0" * (520 - len(path_bytes)),
         )
         self.write(bin_root / "S-1-5-21-test" / "$RAAA.txt", b"data!")
+        # 孤儿条目本身是链接时不跟进：体积不按它指向的别处算，行尾标出来。
+        # 外面放一个 16 MB 的文件：跟进去了这一行会显示 0.02 GB，没跟进才是 0.00 GB。
+        # 不要靠 seek 到 2 GB 处再写一个字节来造「稀疏文件」：不设稀疏标记，NTFS 会实打实占掉 2 GB。
+        external = self.root / "external-big"
+        big = external / "big.bin"
+        self.write(big, b"\0" * (16 * self.MEGABYTE))
+        self.make_junction(bin_root / "S-1-5-21-test" / "odd-link", external)
         output = self.run_tool("inventory.ps1", "-BinDrive", letter)
         self.assertIn("（所有者 S-1-5-21-solo）", output)
         self.assertIn("zero.bin", output)
         self.assertIn("孤儿文件（无登记记录）", output)
+        odd_line = next(
+            (line for line in output.splitlines() if "odd-link" in line), ""
+        )
+        self.assertIn("0.00 GB", odd_line)
+        self.assertNotIn("0.02 GB", odd_line)
+        self.assertTrue(odd_line.endswith("odd-link  [链接，未跟进]"), odd_line)
         self.assertIn("原路径: " + original, output)
         self.assertNotIn("\x00", output)
         self.assertNotIn("GARBAGE_RESIDUE", output)
         self.assertNotIn("记录解析失败", output)
+
+    def test_盘点回收站不跟进目录本身的链接(self):
+        # 只给条目查链接不够：回收站目录或用户目录本身是联接时，跟进去列目录、算体积、读文件头，
+        # 会把别处的东西当成回收站内容报出来，后面的清理决策就跟着错。
+        external = self.root / "external"
+        self.write(external / "secret.txt", b"SECRET_HEADER_1234")
+        self.write(external / "secret_dir" / "big.bin", b"x")
+        first = self.map_temp_drive()
+        self.make_junction(
+            Path(first + ":\\") / "$Recycle.Bin" / "S-1-5-21-link", external
+        )
+        output = self.run_tool("inventory.ps1", "-BinDrive", first)
+        self.assertIn("所有者 S-1-5-21-link 的目录是链接，未跟进", output)
+        for leaked in ("secret.txt", "secret_dir", "SECRET"):
+            self.assertNotIn(leaked, output)
+        # 回收站目录本身是联接时同理：这个盘的回收站整个不列。
+        mounted = self.root / "mounted"
+        mounted.mkdir()
+        second = self.map_temp_drive(mounted)
+        self.make_junction(Path(second + ":\\") / "$Recycle.Bin", external)
+        output = self.run_tool("inventory.ps1", "-BinDrive", second)
+        self.assertIn("回收站目录本身或其上级是链接，未跟进", output)
+        for leaked in ("secret.txt", "secret_dir", "SECRET"):
+            self.assertNotIn(leaked, output)
 
     def test_盘点指定前缀下的进程不报错(self):
         output = self.run_tool("inventory.ps1", "-ProcessPrefixes", self.root)
@@ -545,6 +711,30 @@ class DiskSpaceManagerTest(unittest.TestCase):
         self.assertTrue((bare / "HEAD").is_file())
         self.assertIn("删除 0 个目录", output)
 
+    def test_删除拒绝git目录是链接的仓库及其上级目录(self):
+        # 经联接把 .git 放在别处的仓库：直接删它时 git 会拦住，删它的上级目录时却只看树里有没有
+        # 仓库标记。链接型的 .git 不算标记的话，整个工作副本（含没提交的改动）就被删掉了。
+        allow = self.root / "allow"
+        linked = self.make_repo(allow / "container" / "linked_repo")
+        self.write(linked / "uncommitted.txt", b"wip")
+        metadata = self.root / "elsewhere" / "git"
+        metadata.parent.mkdir()
+        shutil.move(str(linked / ".git"), str(metadata))
+        self.make_junction(linked / ".git", metadata)
+        output = self.run_tool(
+            "prune.ps1",
+            "-AllowRoot",
+            allow,
+            "-Paths",
+            f"{allow / 'container'},{linked}",
+            "-Apply",
+        )
+        self.assertEqual(2, output.count("拒绝：目标自己是仓库（含裸仓库）"), output)
+        self.assertIn(str(linked / ".git"), output)
+        self.assertTrue((linked / "uncommitted.txt").is_file(), "没提交的改动被删了")
+        self.assertTrue((metadata / "HEAD").is_file())
+        self.assertIn("删除 0 个目录", output)
+
     def test_删除演练与执行给出同样的拒绝(self):
         # 演练就是给执行做预核对的：执行时会拒绝的，演练也要拒绝，不能打印成「未删除」了事。
         repo = self.make_repo()
@@ -613,25 +803,11 @@ class DiskSpaceManagerTest(unittest.TestCase):
             "try { Remove-TreeWithRd '" + letter + ":\\' | Out-Null; 'deleted' }",
             "catch { 'refused: ' + $_.Exception.Message }",
         ]
-        probe = self.write(self.root / "probe.ps1", ("\n".join(lines) + "\n").encode())
-        result = subprocess.run(
-            [
-                POWERSHELL,
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                str(probe),
-            ],
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=120,
-            check=False,
+        output = self.run_powershell(
+            self.write_powershell(self.root / "probe.ps1", lines)
         )
-        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        self.assertNotIn("deleted", result.stdout, result.stdout + result.stderr)
-        self.assertEqual(2, result.stdout.count("refused: "), result.stdout)
+        self.assertNotIn("deleted", output, output)
+        self.assertEqual(2, output.count("refused: "), output)
         self.assertEqual(b"keep", victim.read_bytes(), "盘根下的文件被清掉了")
         self.assertTrue((drive / "sub" / "nested.txt").is_file())
 
@@ -719,9 +895,11 @@ class DiskSpaceManagerTest(unittest.TestCase):
         self.write(self.root / "keep" / "placeholder.txt", b"p")
         outside = self.write(self.root / "elsewhere" / "a.txt", b"hello")
         plan = self.root / "plan.csv"
+        # newline="" 让内容里的 \r\n 原样写入：文本模式再换一次会变成 \r\r\n，表头最后一列就带上回车符。
         plan.write_text(
             f"TempPath,RefPath,Size,SHA256\r\n{self.root / 'dup' / 'a.txt'},{outside},5,abc\r\n",
             encoding="utf-8",
+            newline="",
         )
         log = self.root / "result.log"
         output = self.run_tool(
@@ -795,7 +973,7 @@ class DiskSpaceManagerTest(unittest.TestCase):
             code=1,
         )
 
-    def test_去重保留侧读不了的文件只记一次失败(self):
+    def test_去重保留侧读不了的候选只报一次错(self):
         # 保留侧的候选全都算不出哈希时，这个文件没法比对：只记失败，不能再算一份「内容不同」。
         keep, dup = self.root / "keep", self.root / "dup"
         for name, content in (
@@ -805,6 +983,7 @@ class DiskSpaceManagerTest(unittest.TestCase):
         ):
             self.write(keep / name, content)
         self.write(dup / "a.txt", b"hello")
+        self.write(dup / "again" / "a.txt", b"hello")
         self.write(dup / "b.txt", b"other")
         self.write(dup / "c.txt", b"same")
         # 独占打开保留侧的 a.txt：别的句柄连读都打不开，模拟它正被占用。
@@ -820,10 +999,59 @@ class DiskSpaceManagerTest(unittest.TestCase):
             "-PlanCsv",
             self.root / "plan.csv",
         )
-        self.assertIn("哈希失败（保留侧", output)
+        # 独占中的文件在读身份时就被挡住，报错里带上路径。候选的身份按路径缓存：同一个读不出来的候选
+        # 被两个待删文件遇到，只报一次；每个待删文件各记一次失败，分类不受影响。
+        self.assertIn("读取文件身份失败（保留侧", output)
+        self.assertEqual(1, output.count("不影响保留"), output)
         self.assertIn("重复（可删除）      = 1 个文件", output)
         self.assertIn("同名同大小但内容不同（保留）= 1 个文件", output)
-        self.assertIn("哈希/读取失败（保留）= 1", output)
+        self.assertIn("哈希/读取失败（保留）= 2", output)
+
+    def test_去重执行按实际位置拒绝落在两棵目录里的结果日志(self):
+        # 重复目录或保留目录经盘符映射传入、日志写在它们的真实路径下时，字符串比对认不出日志落在目录里面
+        # （实测日志被写进了重复目录）。按实际位置比对；日志确实在外面时照常执行，不能变成一律拒绝。
+        keep, dup = self.root / "keep", self.root / "dup"
+        self.write(keep / "a.txt", b"hello")
+        self.write(dup / "a.txt", b"hello")
+        mapped = self.map_temp_drive(self.root) + ":\\"
+        plan = self.root / "plan.csv"
+        refused = "结果日志必须放在去重目录和保留目录之外"
+        for dup_root, ref_roots, log in (
+            (str(Path(mapped) / "dup"), keep, dup / "result.log"),
+            (dup, str(Path(mapped) / "keep"), keep / "result.log"),
+        ):
+            self.dedup("plan", dup_root, ref_roots, "-PlanCsv", plan)
+            with self.subTest(log=log):
+                output = self.dedup(
+                    "apply",
+                    dup_root,
+                    ref_roots,
+                    "-PlanCsv",
+                    plan,
+                    "-ResultLog",
+                    log,
+                    code=1,
+                )
+                self.assertIn(refused, output)
+                self.assertFalse(log.exists(), "被拒绝时不该留下日志文件")
+            self.assertEqual(
+                b"hello", (dup / "a.txt").read_bytes(), "被拒绝时不得删文件"
+            )
+        # 日志在两棵目录之外时照常执行（计划是上面最后一次生成的，沿用同样的盘符写法）。
+        log = self.root / "result.log"
+        output = self.dedup(
+            "apply",
+            dup,
+            str(Path(mapped) / "keep"),
+            "-PlanCsv",
+            plan,
+            "-ResultLog",
+            log,
+        )
+        self.assertIn("删除 1 条", output)
+        self.assertFalse((dup / "a.txt").exists())
+        self.assertEqual(b"hello", (keep / "a.txt").read_bytes())
+        self.assertTrue(log.is_file())
 
     def test_去重在盘根下按同相对路径挑选保留侧(self):
         # 盘根已经带分隔符，再按「长度 + 1」截相对路径会多吃一个字符，同相对路径的候选就排不到前面。
@@ -858,6 +1086,97 @@ class DiskSpaceManagerTest(unittest.TestCase):
             },
             kept,
         )
+
+    def dedup(self, action, dup_root, ref_roots, *args, code=0):
+        return self.run_tool(
+            "dedup.ps1",
+            "-Action",
+            action,
+            "-DupRoot",
+            dup_root,
+            "-RefRoots",
+            ref_roots,
+            *args,
+            code=code,
+        )
+
+    def test_去重拒绝重复目录与保留目录是同一个地方的不同写法(self):
+        # 重复目录和保留目录是同一个地方、只是写法不同（盘符映射）：路径字符串比对认不出来，
+        # 而同一个文件的哈希当然相同。保留侧另有同名同内容的副本时更隐蔽：只认第一个哈希相同的候选，
+        # 会把它当成「保留侧」，删掉的却是保留目录里的文件（实测）。所以这种情况在入口就整个拒绝，
+        # 计划都不生成；被映射的是重复目录还是保留目录、映射的是整个目录还是它的子目录，都一样。
+        keep = self.root / "keep"
+        relatives = ("a.txt", "one/b.txt", "two/b.txt")
+        for relative in relatives:
+            self.write(keep / relative, b"hello")
+        whole = self.map_temp_drive(keep) + ":\\"
+        inside = self.map_temp_drive(keep / "one") + ":\\"
+        parent = self.map_temp_drive(self.root) + ":\\"
+        elsewhere = self.write(self.root / "other" / "c.txt", b"hello").parent
+        refused = "拒绝：保留目录与重复目录按实际位置重叠"
+        digest = hashlib.sha256(b"hello").hexdigest()
+        for action in ("plan", "apply"):
+            plan = self.root / f"plan-{action}.csv"
+            log = self.root / f"result-{action}.log"
+            extra = ()
+            if action == "apply":
+                # 手写一份内容合法的计划：拦住执行的只能是入口的拒绝，而不是「计划文件不存在」。
+                original = keep / "a.txt"
+                plan.write_text(
+                    f"TempPath,RefPath,Size,SHA256\r\n{original},{original},5,{digest}\r\n",
+                    encoding="utf-8",
+                    newline="",
+                )
+                extra = ("-ResultLog", log)
+            for case, dup_root, ref_roots in (
+                ("整个保留目录被映射", whole, keep),
+                ("两个保留目录之一被映射", whole, f"{elsewhere},{keep}"),
+                ("保留目录的子目录被映射", inside, keep),
+                ("保留目录一侧写成映射盘符", keep, whole),
+                ("重复目录是保留目录上级的映射", parent, keep),
+                ("两个映射盘互相包含", parent, whole),
+            ):
+                with self.subTest(action=action, case=case):
+                    output = self.dedup(
+                        action, dup_root, ref_roots, "-PlanCsv", plan, *extra, code=1
+                    )
+                    self.assertIn(refused, output)
+                    if action == "apply":
+                        self.assertFalse(log.exists(), "被拒绝时不该留下结果日志")
+            if action == "plan":
+                self.assertFalse(plan.exists(), "被拒绝时不该留下计划文件")
+            for relative in relatives:
+                self.assertEqual(b"hello", (keep / relative).read_bytes(), relative)
+
+    def test_去重把硬链接当成同一个文件不删(self):
+        # 两侧互为硬链接：是同一个文件的两个名字。删掉一个不丢数据，却腾不出空间，不算重复。
+        keep, dup = self.root / "keep", self.root / "dup"
+        dup.mkdir()
+        original = self.write(keep / "zzz" / "a.txt", b"hello")
+        os.link(original, dup / "a.txt")
+        plan = self.root / "plan.csv"
+        output = self.dedup("plan", dup, keep, "-PlanCsv", plan)
+        self.assertIn("重复（可删除）      = 0 个文件", output)
+        self.assertIn("两侧是同一个文件（保留）= 1 个文件", output)
+        # 保留侧另有一份内容相同的独立副本、而且排在硬链接前面时，硬链接仍是同一个文件，不能被
+        # 当成「另有保留侧」的重复文件。
+        self.write(keep / "aaa" / "a.txt", b"hello")
+        output = self.dedup("plan", dup, keep, "-PlanCsv", plan)
+        self.assertIn("重复（可删除）      = 0 个文件", output)
+        self.assertIn("两侧是同一个文件（保留）= 1 个文件", output)
+        # 两个目录并不重叠、但计划里的一对其实是同一个文件：执行阶段对计划行再核一次身份。
+        digest = hashlib.sha256(b"hello").hexdigest()
+        plan.write_text(
+            f"TempPath,RefPath,Size,SHA256\r\n{dup / 'a.txt'},{original},5,{digest}\r\n",
+            encoding="utf-8",
+            newline="",
+        )
+        log = self.root / "result.log"
+        output = self.dedup("apply", dup, keep, "-PlanCsv", plan, "-ResultLog", log)
+        self.assertIn("跳过 1 条", output)
+        self.assertIn("同一个文件", log.read_text(encoding="utf-8-sig"))
+        self.assertTrue((dup / "a.txt").is_file(), "硬链接这个名字被删了")
+        self.assertEqual(b"hello", original.read_bytes())
 
     # ---------- 转移与目录联接 ----------
 
@@ -994,7 +1313,7 @@ class DiskSpaceManagerTest(unittest.TestCase):
             encoding="utf-8",
         )
         output = self.move(listing, self.root / "report.csv", "-Apply")
-        self.assertIn("拒绝（源是盘根）", output)
+        self.assertIn("拒绝（源是盘根或共享根）", output)
         self.assertIn("拒绝（路径带 % 或双引号", output)
         self.assertIn("拒绝=2", output)
         self.assertEqual(b"a", (drive / "percent100%" / "a.txt").read_bytes())
@@ -1013,11 +1332,44 @@ class DiskSpaceManagerTest(unittest.TestCase):
             encoding="utf-8",
         )
         output = self.move(listing, self.root / "report.csv", "-Apply")
-        self.assertEqual(2, output.count("拒绝（源是盘根）"), output)
+        self.assertEqual(2, output.count("拒绝（源是盘根或共享根）"), output)
         self.assertIn("拒绝=2", output)
         self.assertEqual(b"keep", victim.read_bytes(), "盘根下的文件被搬走或删掉了")
         self.assertTrue((drive / "sub" / "nested.txt").is_file())
         self.assertFalse(destination.exists())
+
+    def test_转移拒绝共享根作为源(self):
+        # UNC 共享根和盘根一样不能当源。预检只认盘根时，演练报「可转移」，执行会先把整个共享
+        # 复制一遍，到删源那一步才被拒绝。共享根下的路径不在此列。
+        # 共享不用真实存在：这项判断在触碰文件系统之前就完成，所以也不会碰任何真实的共享。
+        share = r"\\127.0.0.1\no-such-share"
+        destination = self.root / "destination"
+        listing = self.root / "list.tsv"
+        listing.write_text(
+            f"{share}\t{destination}\n{share}\\sub\t{destination / 'sub'}\n",
+            encoding="utf-8",
+        )
+        output = self.move(listing, self.root / "report.csv")
+        self.assertIn("演练：拒绝（源是盘根或共享根）：" + share, output)
+        self.assertIn("演练：跳过（源不存在）：" + share + "\\sub", output)
+        self.assertIn("拒绝=1", output)
+        output = self.move(listing, self.root / "report.csv", "-Apply")
+        self.assertIn("拒绝（源是盘根或共享根）：" + share, output)
+        self.assertFalse(destination.exists(), "被拒绝的项不该留下半份副本")
+
+    def test_转移目标已有的上级是文件时演练就拒绝(self):
+        # 目标写在一个普通文件下面：预检以前放行，演练报「可转移」，到执行阶段建目录才报错。
+        source = self.write(self.root / "source.txt", b"alpha")
+        blocker = self.write(self.root / "blocker.txt", b"not a directory")
+        listing = self.root / "list.tsv"
+        listing.write_text(f"{source}\t{blocker / 'sub' / 'a.txt'}\n", encoding="utf-8")
+        output = self.move(listing, self.root / "report.csv")
+        self.assertIn("演练：拒绝（目标已有的上级是文件，不是目录）", output)
+        output = self.move(listing, self.root / "report.csv", "-Apply")
+        self.assertIn("拒绝=1", output)
+        self.assertNotIn("错误", output)
+        self.assertEqual(b"alpha", source.read_bytes())
+        self.assertEqual(b"not a directory", blocker.read_bytes())
 
     def test_转移目标与报告直接放在盘根下时可用(self):
         # PowerShell 5.1 的 New-Item -Force 遇到已是盘根的上级目录会报「路径的形式不合法」。
@@ -1127,6 +1479,37 @@ class DiskSpaceManagerTest(unittest.TestCase):
         self.assertTrue(
             (destination / "f0000.bin").is_file(), "已复制的部分应留在目标里"
         )
+
+    def test_转移某一项执行出错时不覆写前一项的结果(self):
+        # 第二项的源文件被别的程序独占，预检发现不了，到执行阶段才出错。错误只记在它自己那一行，
+        # 前一项已经完成的结果不能被改写，退出码也要如实。
+        first = self.write(self.root / "first.txt", b"alpha")
+        locked = self.write(self.root / "locked.txt", b"locked")
+        destination = self.root / "destination"
+        listing = self.root / "list.tsv"
+        listing.write_text(
+            f"{first}\t{destination / 'first.txt'}\n"
+            f"{locked}\t{destination / 'locked.txt'}\n",
+            encoding="utf-8",
+        )
+        self.lock_exclusively(locked)
+        report = self.root / "report.csv"
+        output = self.move(listing, report, "-Apply", code=1)
+        self.assertIn("已转移=1", output)
+        self.assertIn("错误=1", output)
+        # 出错的那一项只打印一行，不另起一行重复报错。
+        self.assertEqual(
+            1,
+            len([line for line in output.splitlines() if line.startswith("错误：")]),
+            output,
+        )
+        rows = list(csv.DictReader(report.read_text(encoding="utf-8-sig").splitlines()))
+        self.assertEqual(["已转移", "错误"], [row["Status"] for row in rows], output)
+        self.assertEqual(b"alpha", (destination / "first.txt").read_bytes())
+        self.assertFalse(first.exists())
+        # 独占中的文件打不开，只能看它还在、大小没变。
+        self.assertTrue(locked.is_file())
+        self.assertEqual(len(b"locked"), locked.stat().st_size)
 
     def test_转移只读文件后副本保持只读且源删除(self):
         single = self.write(self.root / "source" / "a.txt", b"alpha")
@@ -1309,6 +1692,21 @@ class DiskSpaceManagerTest(unittest.TestCase):
             )
             self.assertIn("目录名只能是单独一段", output)
             self.assertFalse(os.path.lexists(self.root / "escape"))
+        # 全是逗号或空白、一个名字都没给出：不能悄悄报「共创建 0 个联接」后正常退出。
+        for action in ("junction", "unjunction"):
+            output = self.run_tool(
+                "transfer.ps1",
+                "-Action",
+                action,
+                "-Repo",
+                repo,
+                "-DataRoot",
+                self.root / "real-data",
+                "-Names",
+                " , , ",
+                code=1,
+            )
+            self.assertIn("没有给出任何目录名", output)
         self.assertTrue(os.path.isjunction(repo), "仓库目录自己的联接必须还在")
         self.assertEqual(b"keep", (real / "keep.txt").read_bytes())
 
@@ -1359,27 +1757,10 @@ class DiskSpaceManagerTest(unittest.TestCase):
             "}",
             "exit $LASTEXITCODE",
         ]
-        wrapper = self.write(
-            self.root / "wrapper.ps1", ("\n".join(lines) + "\n").encode("ascii")
-        )
-        result = subprocess.run(
-            [
-                POWERSHELL,
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                str(wrapper),
-            ],
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=180,
-            check=False,
-        )
-        output = result.stdout + result.stderr
         # 系统接口两次都没完成：孤儿照常直接删掉，剩下的成对条目计为失败，退出码非 0。
-        self.assertEqual(1, result.returncode, output)
+        output = self.run_powershell(
+            self.write_powershell(self.root / "wrapper.ps1", lines), code=1
+        )
         self.assertIn("系统接口未完成：simulated", output)
         self.assertIn("系统接口仍未完成：simulated", output)
         self.assertIn("已删除（悬空登记记录）：$IAAA.txt", output)
@@ -1412,14 +1793,81 @@ class DiskSpaceManagerTest(unittest.TestCase):
             self.assertTrue((sid / name).exists(), f"{name} 不该被动")
             self.assertIn(f"保留：{name}", output)
 
-    def test_回收站用户目录读不到时不算空的(self):
+    def test_回收站当前用户目录是链接时不跟进(self):
+        # 只给条目查链接不够：当前用户的目录本身被换成指向别处的联接时，列目录和删除都会
+        # 跟进过去（实测删掉了别处的文件）。
+        external = self.root / "external"
+        self.write(external / "$RDATA.bin", b"x" * (2 * self.MEGABYTE))
+        self.write(external / "normal_big.bin", b"y" * (2 * self.MEGABYTE))
+        bin_root = self.root / "bin"
+        self.make_junction(bin_root / self.current_sid(), external)
+        output = self.purge_bin(bin_root, code=1)
+        self.assertIn("跳过（当前用户的回收站目录是链接，未处理）", output)
+        self.assertNotIn("已删除", output)
+        self.assertNotIn("是空的", output)
+        self.assertIn("失败 1 项", output)
+        self.assertTrue((external / "$RDATA.bin").is_file(), "经联接删掉了别处的文件")
+        self.assertTrue((external / "normal_big.bin").is_file())
+
+    def test_回收站当前用户目录是链接时不调用系统接口(self):
+        # 系统接口同样会经联接去删。用替身函数顶替 Clear-RecycleBin 并留下标记，确认它没被调用。
+        # 回收站目录放在映射盘上，脚本按真实规则拼出路径，落点仍是沙箱。
+        letter = self.map_temp_drive()
+        external = self.root / "external"
+        self.write(external / "normal_big.bin", b"y" * (2 * self.MEGABYTE))
+        self.make_junction(
+            Path(letter + ":\\") / "$Recycle.Bin" / self.current_sid(), external
+        )
+        marker = self.root / "system-api-called.txt"
+        script = str(SCRIPTS / "recycle-bin.ps1").replace("'", "''")
+        lines = [
+            "function Clear-RecycleBin {",
+            "    [CmdletBinding()] param([string]$DriveLetter, [switch]$Force)",
+            "    Set-Content -LiteralPath '"
+            + str(marker).replace("'", "''")
+            + "' -Value 'called'",
+            "}",
+            "& {",
+            f". '{script}' -Drive {letter} -Purge -MinOrphanBytes {self.MEGABYTE}",
+            "}",
+            "exit $LASTEXITCODE",
+        ]
+        output = self.run_powershell(
+            self.write_powershell(self.root / "wrapper.ps1", lines), code=1
+        )
+        self.assertIn("跳过（当前用户的回收站目录是链接，未处理）", output)
+        self.assertFalse(marker.exists(), "当前用户的目录是链接时调用了系统接口")
+        self.assertTrue((external / "normal_big.bin").is_file())
+
+    def test_回收站目录本身是链接时不处理(self):
+        real_bin = self.root / "real-bin"
+        self.write(
+            real_bin / self.current_sid() / "$RDATA.bin", b"x" * (2 * self.MEGABYTE)
+        )
+        self.make_junction(self.root / "bin-link", real_bin)
+        output = self.purge_bin(self.root / "bin-link", code=1)
+        self.assertIn("回收站目录本身或其上级是链接，未跟进、未处理", output)
+        self.assertNotIn("已删除", output)
+        self.assertTrue((real_bin / self.current_sid() / "$RDATA.bin").is_file())
+        # 只列出时同样不跟进。
+        output = self.run_tool(
+            "recycle-bin.ps1",
+            "-Drive",
+            "C",
+            "-BinRoot",
+            self.root / "bin-link",
+            code=1,
+        )
+        self.assertIn("回收站目录本身或其上级是链接", output)
+
+    def test_回收站当前用户目录是悬空联接时不算空的(self):
         bin_root = self.root / "bin"
         bin_root.mkdir()
-        # 当前用户的目录是个悬空的联接：列不出条目等于没检查，不能报成「是空的」。
+        # 悬空的联接也是链接：不跟进，更不能因为列不出条目就报成「是空的」。
         self.make_junction(bin_root / self.current_sid(), self.root / "nowhere")
         output = self.purge_bin(bin_root, code=1)
         self.assertNotIn("是空的", output)
-        self.assertIn("读不到", output)
+        self.assertIn("跳过（当前用户的回收站目录是链接，未处理）", output)
         self.assertIn("失败 1 项", output)
 
     def test_回收站里本身是链接的孤儿目录不按目标的体积删除(self):

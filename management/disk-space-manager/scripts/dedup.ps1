@@ -2,10 +2,13 @@
 #
 # 判定标准：文件名相同、大小相同、SHA256 相同，三者同时满足才算重复。按内容而不是按路径匹配，
 # 所以换了子目录存放的副本也能找到；同名同大小但内容不同的文件一律保留——移动硬盘上的旧资料
-# 可能有静默损坏，宁可多留，不可错删。
+# 可能有静默损坏，宁可多留，不可错删。两侧是同一个文件的（路径写法不同，或互为硬链接）也不算重复：
+# 那不是副本，删掉就没有了，或者腾不出空间。
+# 重复目录与保留目录按实际位置比对，是同一个地方或互相包含时整个拒绝：盘符映射、短文件名下，
+# 两条路径的写法可以不同。
 #
 #   plan   只读：计算哈希并写出计划文件（每一行都记着保留侧的路径，可以逐条复核）
-#   apply  按计划复核实际路径、大小和两侧 SHA256，再逐条删除并写结果日志。
+#   apply  按计划复核路径边界、重解析点、大小、两侧 SHA256 和文件身份，再逐条删除并写结果日志。
 # 两步分开是为了让计划先被复核；机械盘上全量哈希很慢，plan 可以放心放后台跑。
 #
 # 用法：
@@ -78,7 +81,10 @@ function Invoke-Plan([string]$DupDirectory, [string[]]$KeepRoots, [string]$PlanF
 
     $plan = New-Object System.Collections.Generic.List[object]
     $hashCache = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    # 保留侧候选的文件身份：路径 -> 身份；读不出来的记空串，后面的哈希比对据此把它算作「保留侧算不出」。
+    $idCache = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([System.StringComparer]::OrdinalIgnoreCase)
     $duplicateCount = 0; $duplicateBytes = 0L
+    $sameCount = 0; $sameBytes = 0L
     $differCount = 0; $differBytes = 0L
     $noCandidateCount = 0; $noCandidateBytes = 0L
     $errorCount = 0
@@ -98,25 +104,54 @@ function Invoke-Plan([string]$DupDirectory, [string[]]$KeepRoots, [string]$PlanF
         }
         $relative = Get-RelativePathBelow $path $DupDirectory
         $ordered = Get-OrderedCandidates $byName[$leaf] $relative
-        $hash = ''
-        try { $hash = Get-Sha256 $path } catch { $errorCount++; "哈希失败（保留）：$path  $($_.Exception.Message)"; continue }
-        $keptPath = $null
-        # 保留侧算不出哈希的候选数。有候选没法比对时，这个文件既不能算重复，也不能算「内容不同」。
-        $unhashed = 0
+        # 先按文件身份把候选过一遍（只打开句柄，不读内容）：待删文件与其中任何一个是同一个文件
+        # ——路径写法不同，或互为硬链接——它就已经在保留侧了，绝不能删。必须在比对内容之前做，
+        # 而且要查到底：保留侧另有一份内容相同的独立副本时，只认第一个哈希相同的候选会把它当成「保留侧」，
+        # 待删文件于是被判成重复，连保留目录里的那一份一起删掉（实测）。
+        # 待删文件自己的身份读不出来时，这个文件没法比对：记失败、不进计划。
+        $pathId = ''
+        try { $pathId = Get-FileId $path } catch { "读取文件身份失败（保留）：$path  $($_.Exception.Message)"; $errorCount++; continue }
+        # 保留侧候选的身份按路径缓存（$idCache）：每个候选整个计划只打开一次句柄，读不出来的结果也记住。
+        # 不缓存的话，同名同大小的文件一多就是二次方的打开次数，被独占的候选还会每个待删文件报一遍错（实测）。
+        $unidentified = New-Object System.Collections.Generic.HashSet[string] ([System.StringComparer]::OrdinalIgnoreCase)
+        $sameFile = $false
         foreach ($candidate in $ordered) {
-            $candidateHash = $null
-            if (-not $hashCache.TryGetValue($candidate, [ref]$candidateHash)) {
-                try { $candidateHash = Get-Sha256 $candidate } catch { "哈希失败（保留侧，不影响保留）：$candidate  $($_.Exception.Message)" }
-                if ($null -ne $candidateHash) { $hashCache.Add($candidate, $candidateHash) } else { $unhashed++ }
+            $candidateId = $null
+            if (-not $idCache.TryGetValue($candidate, [ref]$candidateId)) {
+                try { $candidateId = Get-FileId $candidate } catch { "读取文件身份失败（保留侧，不影响保留）：$candidate  $($_.Exception.Message)"; $candidateId = '' }
+                $idCache.Add($candidate, $candidateId)
             }
-            if ($candidateHash -eq $hash) { $keptPath = $candidate; break }
+            if ($candidateId -eq '') { [void]$unidentified.Add($candidate) }
+            if ($candidateId -eq $pathId) { $sameFile = $true; break }
         }
-        if ($null -ne $keptPath) {
+        $keptPath = $null
+        $hash = ''
+        if (-not $sameFile) {
+            try { $hash = Get-Sha256 $path } catch { $errorCount++; "哈希失败（保留）：$path  $($_.Exception.Message)"; continue }
+            # 保留侧算不出哈希的候选数。有候选没法比对时，这个文件既不能算重复，也不能算「内容不同」。
+            $unhashed = 0
+            foreach ($candidate in $ordered) {
+                # 身份读不出来的候选没法比对：按「保留侧算不出」处理，不往哈希那边送。
+                if ($unidentified.Contains($candidate)) { $unhashed++; continue }
+                $candidateHash = $null
+                if (-not $hashCache.TryGetValue($candidate, [ref]$candidateHash)) {
+                    try { $candidateHash = Get-Sha256 $candidate } catch { "哈希失败（保留侧，不影响保留）：$candidate  $($_.Exception.Message)" }
+                    if ($null -ne $candidateHash) { $hashCache.Add($candidate, $candidateHash) } else { $unhashed++ }
+                }
+                if ($candidateHash -ne $hash) { continue }
+                $keptPath = $candidate
+                break
+            }
+        }
+        if ($sameFile) {
+            $sameCount++
+            $sameBytes += $length
+        } elseif ($null -ne $keptPath) {
             $duplicateCount++
             $duplicateBytes += $length
             $plan.Add([pscustomobject]@{ TempPath = $path; RefPath = $keptPath; Size = $length; SHA256 = $hash })
         } elseif ($unhashed -gt 0) {
-            # 每个文件只记一次失败，并且不与「内容不同」重复计入：四类相加才等于重复目录的文件总数。
+            # 每个文件只记一次失败，并且不与其他类别重复计入：五类相加才等于重复目录的文件总数。
             $errorCount++
         } else {
             $differCount++
@@ -138,6 +173,7 @@ function Invoke-Plan([string]$DupDirectory, [string[]]$KeepRoots, [string]$PlanF
         ('保留目录            = ' + ($KeepRoots -join ' | ')),
         ('重复目录合计        = {0} 个文件，{1} GB' -f $candidates.Count, (Format-Gb $totalBytes)),
         ('重复（可删除）      = {0} 个文件，{1} GB' -f $duplicateCount, (Format-Gb $duplicateBytes)),
+        ('两侧是同一个文件（保留）= {0} 个文件，{1} GB' -f $sameCount, (Format-Gb $sameBytes)),
         ('同名同大小但内容不同（保留）= {0} 个文件，{1} GB' -f $differCount, (Format-Gb $differBytes)),
         ('保留目录里没有对应项（保留）= {0} 个文件，{1} GB' -f $noCandidateCount, (Format-Gb $noCandidateBytes)),
         ('哈希/读取失败（保留）= {0}' -f $errorCount),
@@ -175,6 +211,8 @@ function Get-ApplySkipReason($Row, [string]$TempPath, [string]$RefPath, [long]$S
     if ((Get-Item -LiteralPath $TempPath -Force -ErrorAction Stop).Length -ne $Size -or
         (Get-Item -LiteralPath $RefPath -Force -ErrorAction Stop).Length -ne $Size) { return '待删侧或保留侧大小已变' }
     if ((Get-Sha256 $TempPath) -ne $Row.SHA256 -or (Get-Sha256 $RefPath) -ne $Row.SHA256) { return '待删侧或保留侧的 SHA256 已变' }
+    # 计划阶段已经排除同一个文件；这里再核一次，计划被手改或两个根目录换了写法时才拦得住。
+    if ((Get-FileId $TempPath) -eq (Get-FileId $RefPath)) { return '待删侧与保留侧是同一个文件（路径写法不同或互为硬链接）' }
     return ''
 }
 
@@ -185,9 +223,15 @@ function Invoke-Apply([string]$DupDirectory, [string[]]$KeepRoots, [string]$Plan
     $logPath = Resolve-FullDiskPath $LogFile
     $logDirectory = [System.IO.Path]::GetDirectoryName($logPath)
     if (-not (Test-PlainDiskPath $logDirectory)) { throw "结果日志的目录经过重解析点：$logDirectory" }
-    if (@((@($DupDirectory) + $KeepRoots) | Where-Object { Test-PathWithin $logPath $_ }).Count -gt 0) {
-        '结果日志必须放在去重目录和保留目录之外'
-        exit 1
+    # 日志文件此刻还不存在：取它所在目录的实际位置，再拼上文件名。
+    $logPhysical = Join-Path (Get-PhysicalPath $logDirectory) ([System.IO.Path]::GetFileName($logPath))
+    # 按实际位置比对。只比字符串的话，重复目录经盘符映射传入、日志写在它的真实路径下，
+    # 就认不出日志落在重复目录里（实测）。
+    foreach ($root in (@($DupDirectory) + $KeepRoots)) {
+        if (Test-PathWithin $logPhysical (Get-PhysicalPath $root)) {
+            '结果日志必须放在去重目录和保留目录之外'
+            exit 1
+        }
     }
     $logStream = [System.IO.File]::Open($logPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::Read)
     $log = [System.IO.StreamWriter]::new($logStream, [System.Text.UTF8Encoding]::new($true))
@@ -247,9 +291,16 @@ try {
     $keepRootList = @(Split-PathList $RefRoots | ForEach-Object { Resolve-FullDiskPath $_ })
     if ($keepRootList.Count -eq 0) { throw '至少需要一个保留目录' }
     if (-not (Test-Path -LiteralPath $dupDirectory -PathType Container) -or -not (Test-PlainDiskPath $dupDirectory)) { throw "重复目录不存在或经过重解析点：$dupDirectory" }
+    # 路径写法不同却指向同一个目录（盘符映射、短文件名）时，字符串比对认不出重叠：按实际位置再比一次。
+    # 实际位置读不出来也在这里拒绝——确认不了两个目录是不是同一个地方，就不能往下做。
+    $dupPhysical = Get-PhysicalPath $dupDirectory
     foreach ($keepRoot in $keepRootList) {
         if (-not (Test-Path -LiteralPath $keepRoot -PathType Container) -or -not (Test-PlainDiskPath $keepRoot)) { throw "保留目录不存在或经过重解析点：$keepRoot" }
         if ((Test-PathWithin $dupDirectory $keepRoot) -or (Test-PathWithin $keepRoot $dupDirectory)) { throw "保留目录与重复目录重叠：$keepRoot" }
+        $keepPhysical = Get-PhysicalPath $keepRoot
+        if ((Test-PathWithin $dupPhysical $keepPhysical) -or (Test-PathWithin $keepPhysical $dupPhysical)) {
+            throw "保留目录与重复目录按实际位置重叠：$keepRoot  ->  $keepPhysical"
+        }
     }
 } catch {
     "拒绝：$($_.Exception.Message)"

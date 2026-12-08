@@ -179,11 +179,14 @@ class ProfileBatchTest(BatchCase):
 
     def test_收藏夹文件结构异常时报出原因(self):
         bad_children = {"id": "1", "name": "根", "children": "不是列表"}
+        # 子节点不是字典时，报的也必须是「结构不受支持」，不能是取 id 时的原始 TypeError
+        bad_child = {"id": "1", "name": "根", "children": ["不是字典"]}
         for broken in (
             [],
             {"roots": ["x"]},
             {"roots": {"bookmark_bar": "x"}},
             {"roots": {"bookmark_bar": bad_children}},
+            {"roots": {"bookmark_bar": bad_child}},
         ):
             with self.subTest(broken=broken):
                 with self.assertRaisesRegex(ValueError, "不受支持"):

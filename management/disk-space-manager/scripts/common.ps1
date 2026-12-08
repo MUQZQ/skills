@@ -61,10 +61,12 @@ function Split-PathList([string]$List) {
     # 前半截指向另一个真实目录，删的是它（实测）。清单里的每一项都必须是完整路径
     # （盘符或共享开头），所以只在「逗号后面是另一条完整路径的开头」处拆开，其余逗号留在路径里；
     # 只传一条带逗号的路径时，后面那截不是路径的开头，自然接回原处。
+    # 「完整路径的开头」也包括单独成段的裸盘符（'C:\,D:' 里的 D:）：冒号不能出现在目录名里，
+    # 所以它只可能是另一条路径。不拆的话它会被并进前一条，清单看起来是「不存在」，后一个盘就被漏扫。
     if ([string]::IsNullOrEmpty($List)) { return @() }
     $items = New-Object System.Collections.Generic.List[string]
     foreach ($fragment in ($List -split ',')) {
-        $startsPath = $fragment -match '^\s*(?:[A-Za-z]:[\\/]|\\\\)'
+        $startsPath = $fragment -match '^\s*(?:[A-Za-z]:[\\/]|\\\\|[A-Za-z]:\s*$)'
         if ($items.Count -gt 0 -and -not $startsPath) { $items[$items.Count - 1] = $items[$items.Count - 1] + ',' + $fragment }
         else { $items.Add($fragment.Trim()) }
     }
@@ -85,6 +87,13 @@ function Test-PathWithin([string]$Path, [string]$Prefix) {
     $prefixPath = ConvertTo-NormalPath $Prefix
     $pathValue = ConvertTo-NormalPath $Path
     return $pathValue -ieq $prefixPath -or (Test-PathStartsWith $pathValue $prefixPath)
+}
+
+function Test-RootPath([string]$FullPath) {
+    # 盘根或共享根。输入必须是折算过的完整路径（Resolve-FullDiskPath 的结果）：
+    # 末尾的反斜杠已经去掉，Z:\sub\.. 这类写法也已经折成盘根。
+    # 删除与转移共用这一处判断，两边对「什么算根」才不会各说各话。
+    return ($FullPath -match '^[A-Za-z]:\\$') -or ($FullPath -match '^\\\\[^\\]+\\[^\\]+$')
 }
 
 function Resolve-FullDiskPath([string]$Path) {
@@ -152,8 +161,10 @@ if (-not ('DiskSpaceManager.Native' -as [type])) {
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.Win32.SafeHandles;
 
 namespace DiskSpaceManager {
     public class TreeStats {
@@ -200,6 +211,26 @@ namespace DiskSpaceManager {
             return entries;
         }
 
+        // 同时有 HEAD、objects、refs 的目录就是仓库的元数据目录：.git 是这样，裸仓库也是这样，
+        // 而裸仓库的名字可以任意（未必以 .git 结尾），只能按内容认；HEAD 损坏、git 已经认不出的
+        // 仓库还是这样。条目本身是不是链接不影响判断。
+        static bool HasGitEntries(List<string> entries) {
+            bool hasHead = false, hasObjects = false, hasRefs = false;
+            foreach (string e in entries) {
+                string leaf = Path.GetFileName(e);
+                if (string.Equals(leaf, "HEAD", StringComparison.OrdinalIgnoreCase)) hasHead = true;
+                if (string.Equals(leaf, "objects", StringComparison.OrdinalIgnoreCase)) hasObjects = true;
+                if (string.Equals(leaf, "refs", StringComparison.OrdinalIgnoreCase)) hasRefs = true;
+            }
+            return hasHead && hasObjects && hasRefs;
+        }
+
+        // 目标自己是不是仓库元数据目录。读不出来（null）按「不是」处理，由调用方另行报告。
+        public static bool IsGitDirectory(string dir) {
+            List<string> entries = ListEntries(dir);
+            return entries != null && HasGitEntries(entries);
+        }
+
         // 深度优先遍历。遇到重解析点（目录联接、符号链接）只上报、不进入：
         // 既防止成环，也避免把链接目标的体积重复计入，更是删除时不误伤别处数据的前提。
         // visit 的参数：路径、长度（链接与目录为 0）、是否为链接、是否为目录。
@@ -211,12 +242,7 @@ namespace DiskSpaceManager {
                 string d = stack.Pop();
                 List<string> entries = ListEntries(d);
                 if (entries == null) { acc.Errors++; continue; }
-                bool hasHead = false, hasObjects = false, hasRefs = false;
                 foreach (string e in entries) {
-                    string leaf = Path.GetFileName(e);
-                    if (string.Equals(leaf, "HEAD", StringComparison.OrdinalIgnoreCase)) hasHead = true;
-                    if (string.Equals(leaf, "objects", StringComparison.OrdinalIgnoreCase)) hasObjects = true;
-                    if (string.Equals(leaf, "refs", StringComparison.OrdinalIgnoreCase)) hasRefs = true;
                     try {
                         FileAttributes a = File.GetAttributes(e);
                         if ((a & FileAttributes.ReparsePoint) != 0) {
@@ -240,9 +266,7 @@ namespace DiskSpaceManager {
                         acc.Errors++;
                     }
                 }
-                // 同时有 HEAD、objects、refs 的目录就是仓库的元数据目录：.git 是这样，
-                // 裸仓库也是这样，而裸仓库的名字可以任意（未必以 .git 结尾），只能按内容认。
-                if (hasHead && hasObjects && hasRefs) acc.GitDirectories.Add(d);
+                if (HasGitEntries(entries)) acc.GitDirectories.Add(d);
             }
         }
 
@@ -289,13 +313,14 @@ namespace DiskSpaceManager {
 
         public static List<string> DotGitEntries(string root, out long errors) {
             // 树里的仓库标记，每一处都意味着这里有一个仓库、子仓库或工作树：
-            //   1. 名为 .git 的条目（目录，或工作树、子模块里那个指向元数据的文件）；
+            //   1. 名为 .git 的条目——目录，工作树、子模块里那个指向元数据的文件，以及链接。
+            //      链接也算：经联接把 .git 放在别处的仓库，删掉的是它的工作副本（含没提交的改动）；
             //   2. 本身就是仓库元数据目录的目录（HEAD、objects、refs 齐全），目标自己也可以是其中之一。
-            // 不进入链接，所以名字叫 .git 的联接本身不算。
+            // 遍历不进入链接，但「不进入」不等于「不算」。
             TreeStats acc = new TreeStats();
             List<string> found = new List<string>();
             Walk(root, acc, delegate(string p, long len, bool isLink, bool isDir) {
-                if (!isLink && string.Equals(Path.GetFileName(p), ".git", StringComparison.OrdinalIgnoreCase)) found.Add(p);
+                if (string.Equals(Path.GetFileName(p), ".git", StringComparison.OrdinalIgnoreCase)) found.Add(p);
             });
             foreach (string gitDirectory in acc.GitDirectories) {
                 // 名字叫 .git 的目录已经按名字记过一次，不再重复计。
@@ -313,6 +338,64 @@ namespace DiskSpaceManager {
                 StringBuilder sb = new StringBuilder(64);
                 foreach (byte b in hash) sb.Append(b.ToString("x2"));
                 return sb.ToString();
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct FileInformation {
+            public uint Attributes;
+            public System.Runtime.InteropServices.ComTypes.FILETIME CreationTime;
+            public System.Runtime.InteropServices.ComTypes.FILETIME LastAccessTime;
+            public System.Runtime.InteropServices.ComTypes.FILETIME LastWriteTime;
+            public uint VolumeSerialNumber;
+            public uint FileSizeHigh;
+            public uint FileSizeLow;
+            public uint NumberOfLinks;
+            public uint FileIndexHigh;
+            public uint FileIndexLow;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInformation information);
+
+        // 文件的身份：卷序列号加文件索引。同一个文件经不同写法访问（盘符映射、短文件名）时
+        // 路径字符串不同，身份相同；按路径比对认不出来。映射的网络驱动器上是否一致没有验证过。
+        // 只对普通文件调用。
+        public static string FileId(string path) {
+            using (FileStream fs = new FileStream(LongPath(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) {
+                FileInformation information;
+                if (!GetFileInformationByHandle(fs.SafeFileHandle, out information)) {
+                    throw new IOException("GetFileInformationByHandle 失败，Win32 错误码 " + Marshal.GetLastWin32Error());
+                }
+                return information.VolumeSerialNumber.ToString("x8") + ":" + information.FileIndexHigh.ToString("x8") + ":" + information.FileIndexLow.ToString("x8");
+            }
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr securityAttributes, uint creationDisposition, uint flags, IntPtr templateFile);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern uint GetFinalPathNameByHandleW(SafeFileHandle handle, StringBuilder path, uint length, uint flags);
+
+        // 目录的实际位置：盘符映射、目录联接、短文件名都还原之后的真实完整路径。两条写法不同的
+        // 路径指向同一个目录时，这个结果相同（本机实测）。打开目录句柄必须带 FILE_FLAG_BACKUP_SEMANTICS
+        // （0x02000000）；不申请任何访问权限（0），只取最终路径。共享方式 7 = 读 | 写 | 删除，3 = OPEN_EXISTING。
+        public static string DirectoryFinalPath(string dir) {
+            using (SafeFileHandle handle = CreateFileW(LongPath(dir), 0, 7, IntPtr.Zero, 3, 0x02000000, IntPtr.Zero)) {
+                if (handle.IsInvalid) throw new IOException("打开目录句柄失败，Win32 错误码 " + Marshal.GetLastWin32Error());
+                // 成功时的返回值是字符串长度，不含结尾的空字符；缓冲区放不下时返回需要的长度（含空字符），
+                // 照着它重新分配一次再取。目录很深时最终路径会超过 1024 个字符。
+                StringBuilder buffer = new StringBuilder(1024);
+                uint needed = GetFinalPathNameByHandleW(handle, buffer, 1024, 0);
+                if (needed >= 1024) {
+                    buffer = new StringBuilder((int)needed);
+                    needed = GetFinalPathNameByHandleW(handle, buffer, needed, 0);
+                }
+                if (needed == 0 || needed >= buffer.Capacity) throw new IOException("取目录的实际位置失败，Win32 错误码 " + Marshal.GetLastWin32Error() + "，需要 " + needed + " 个字符");
+                // 返回的是 \\?\C:\... 或 \\?\UNC\服务器\共享\...，去掉前缀再交给调用方。
+                string final = buffer.ToString();
+                if (final.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase)) return @"\\" + final.Substring(8);
+                return final.Substring(4);
             }
         }
     }
@@ -384,7 +467,7 @@ function Remove-TreeWithRd([string]$Path) {
     # 引号之内 cmd 仍会展开 %变量%，所以带 % 的路径直接拒绝，不删。
     # 路径先规范化再判断：Z:\sub\.. 这样的路径写法上不是盘根，实际就是整个盘（实测会清空整盘）。
     $full = Resolve-FullDiskPath $Path
-    if ($full -match '^[A-Za-z]:\\$' -or $full -match '^\\\\[^\\]+\\[^\\]+$') { throw "拒绝删除盘根或共享根目录：$full" }
+    if (Test-RootPath $full) { throw "拒绝删除盘根或共享根目录：$full" }
     if (-not (Test-Path -LiteralPath $full -PathType Container)) { throw "不是存在的目录：$full" }
     if ($full -match '[%"\r\n]') { throw "路径带 % 或双引号，不能安全地交给 rd：$full" }
     $startInfo = New-Object System.Diagnostics.ProcessStartInfo
@@ -398,11 +481,26 @@ function Remove-TreeWithRd([string]$Path) {
 }
 
 function Get-TreeGitMarks([string]$Path, [ref]$Errors) {
-    # 树里的 .git 条目（目录或文件），每一处都是一个仓库、子仓库或工作树。
+    # 树里的仓库标记：名为 .git 的条目（目录、文件或链接），以及 HEAD、objects、refs 齐全的目录。
     $count = 0L
     $marks = [DiskSpaceManager.Native]::DotGitEntries((ConvertTo-NormalPath $Path), [ref]$count)
     $Errors.Value = $count
     return ,$marks
+}
+
+function Test-GitDirectory([string]$Path) {
+    # 目录自己是不是仓库元数据目录（HEAD、objects、refs 齐全）。读不出来按「不是」处理。
+    return [DiskSpaceManager.Native]::IsGitDirectory((ConvertTo-NormalPath $Path))
+}
+
+function Get-FileId([string]$Path) {
+    # 普通文件的身份（卷序列号加文件索引）。同一个文件的不同路径写法，身份相同。
+    return [DiskSpaceManager.Native]::FileId((ConvertTo-NormalPath $Path))
+}
+
+function Get-PhysicalPath([string]$Path) {
+    # 目录的实际位置：盘符映射、目录联接、短文件名都还原之后的真实完整路径。目录读不到时抛异常。
+    return [DiskSpaceManager.Native]::DirectoryFinalPath((ConvertTo-NormalPath $Path))
 }
 
 function Get-TreeFileStamps([string]$Path, [ref]$Errors) {

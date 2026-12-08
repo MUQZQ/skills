@@ -4,7 +4,8 @@
 #
 #   move       复制 -> 逐文件校验大小与 SHA256 -> 复核源树在复制期间没有变化 -> 全部通过才删除源。
 #              目标已存在一律跳过（从不覆盖）。下面几种情况一律拒绝：源本身或其上级是链接，
-#              目标已有的上级是链接，源与目标互相包含，源是盘根，路径带 %，源树里含链接。
+#              目标已有的上级是链接或普通文件，源与目标互相包含，源是盘根或共享根，路径带 %，
+#              源树里含链接。
 #              输入是 UTF-8 清单文件，每行「源<TAB>目标」，两条都必须是完整的盘符路径或共享路径，
 #              # 开头为注释行。
 #   junction   在 -Repo 下为指定目录名创建目录联接，指向 -DataRoot 下的真实目录：仓库里的路径
@@ -55,6 +56,9 @@ function Set-MoveDecision($Decision) {
     # 只读核对一项转移：能不能做、为什么不做。演练与执行共用这一段判断，两边才不会各说各话。
     $source = $Decision.Source
     $destination = $Decision.Destination
+    # 盘根或共享根不能当源。折算后的路径直接判断，不触碰文件系统：演练与执行在这里就得到同样的结论。
+    # 不在这里拒绝的话，执行时会先把整个盘或共享复制一遍，到删源那一步才被拒绝。
+    if (Test-RootPath $source) { $Decision.Status = '拒绝'; $Decision.Detail = '源是盘根或共享根'; return }
     if (-not (Test-Path -LiteralPath $source)) { $Decision.Status = '跳过'; $Decision.Detail = '源不存在'; return }
     $sourceItem = Get-Item -LiteralPath $source -Force
     if (($sourceItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
@@ -64,16 +68,19 @@ function Set-MoveDecision($Decision) {
     if (-not (Test-PlainDiskPath $source)) {
         $Decision.Status = '拒绝'; $Decision.Detail = '源或其上级是链接'; return
     }
-    if ($source -match '^[A-Za-z]:\\$') { $Decision.Status = '拒绝'; $Decision.Detail = '源是盘根'; return }
     # 删源要经过 cmd 的 rd，带 % 的路径在它手里会被当成变量展开。在复制之前就拒绝，免得白复制一遍。
     if ($source -match '[%"]') { $Decision.Status = '拒绝'; $Decision.Detail = '路径带 % 或双引号'; return }
     if (Test-Path -LiteralPath $destination) {
         $Decision.Status = '跳过'; $Decision.Detail = '目标已存在，不覆盖'; return
     }
-    # 目标已有的上级是链接时，数据实际落到的位置不是清单写的路径，可能就在源目录里面。
+    # 目标已有的上级是链接时，数据实际落到的位置不是清单写的路径，可能就在源目录里面；
+    # 已有的上级是普通文件时建不出目录，放到执行阶段才报错，演练就看不出来。
     $ancestor = Get-ExistingAncestor $destination
     if (-not $ancestor -or -not (Test-PlainDiskPath $ancestor)) {
         $Decision.Status = '拒绝'; $Decision.Detail = '目标或其上级是链接'; return
+    }
+    if (-not (Get-Item -LiteralPath $ancestor -Force).PSIsContainer) {
+        $Decision.Status = '拒绝'; $Decision.Detail = '目标已有的上级不是目录'; return
     }
     # 目标落在源目录里面时，复制出来的东西会随源一起被删，一份数据都剩不下。
     if ((Test-PathWithin $destination $source) -or (Test-PathWithin $source $destination)) {
@@ -108,10 +115,11 @@ function Write-MoveLine($Decision, [bool]$DryRun) {
         '源不存在' { "${prefix}跳过（源不存在）：$($Decision.Source)"; break }
         '源本身是链接' { "${prefix}拒绝（源本身是链接）：$($Decision.Source)"; break }
         '源或其上级是链接' { "${prefix}拒绝（源或其上级是链接）：$($Decision.Source)"; break }
-        '源是盘根' { "${prefix}拒绝（源是盘根）：$($Decision.Source)"; break }
+        '源是盘根或共享根' { "${prefix}拒绝（源是盘根或共享根）：$($Decision.Source)"; break }
         '路径带 % 或双引号' { "${prefix}拒绝（路径带 % 或双引号，无法安全删除源）：$($Decision.Source)"; break }
         '目标已存在，不覆盖' { "${prefix}跳过（目标已存在，从不覆盖）：$($Decision.Destination)"; break }
         '目标或其上级是链接' { "${prefix}拒绝（目标所在的盘不存在，或目标及其上级是链接）：$($Decision.Source)  ->  $($Decision.Destination)"; break }
+        '目标已有的上级不是目录' { "${prefix}拒绝（目标已有的上级是文件，不是目录）：$($Decision.Source)  ->  $($Decision.Destination)"; break }
         '源与目标互相包含' { "${prefix}拒绝（源与目标互相包含）：$($Decision.Source)  ->  $($Decision.Destination)"; break }
         default {
             if ($Decision.Status -eq '拒绝') {
@@ -241,9 +249,9 @@ function Invoke-Move([string]$List, [string]$Report, [bool]$Execute) {
             Set-MoveDecision $decision
             if ($Execute -and $decision.Status -eq '可转移') { Invoke-MoveItem $decision }
         } catch {
+            # 原因记在这一行上，由 Write-MoveLine 打印一次；这里不再另打一行，免得同一项报两遍。
             $decision.Status = '错误'
             $decision.Detail = $_.Exception.Message
-            "错误：$($pair.Source)  $($_.Exception.Message)"
         }
         Write-MoveLine $decision (-not $Execute)
     }
@@ -337,6 +345,8 @@ function Invoke-Unjunction([string]$RepoDirectory, [string]$RealRoot, [string[]]
 function Assert-PlainNames([string[]]$NameList) {
     # 目录名只能是像样的一段：带分隔符或非法字符、首尾带空格、以点结尾的名字会让联接落到别的位置。
     # 「..」与「.」分别指向上一级和目录本身——仓库目录自己就是联接时，「.」会把仓库联接整个摘掉。
+    # 全是逗号或空白、一个名字都没给出时，不能悄悄做成「创建 0 个联接」后正常退出。
+    if ($NameList.Count -eq 0) { "拒绝：没有给出任何目录名"; exit 1 }
     foreach ($name in $NameList) {
         # 目录名已经在拆分时去过首尾空白，这里只需拦住以点结尾和含非法字符的名字。
         $invalid = [string]::IsNullOrWhiteSpace($name) -or $name -in '.', '..' -or $name.EndsWith('.')

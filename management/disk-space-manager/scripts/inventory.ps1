@@ -280,7 +280,14 @@ function Show-RecycleBin([string]$DriveLetter) {
     # 回收站界面里看不到它，系统接口也清不掉，只能直接删除。
     $root = ConvertTo-NormalPath ('{0}:\$Recycle.Bin' -f $DriveLetter)
     if (-not (Test-Path -LiteralPath $root)) { "盘 $DriveLetter 上没有回收站目录"; return }
+    # 回收站目录或用户目录本身是链接时不跟进：跟进去列目录、算体积、读文件头，
+    # 会把别处的东西当成回收站内容报出来，后面的清理决策就跟着错。
+    if (-not (Test-PlainDiskPath $root)) { "盘 $DriveLetter 的回收站目录本身或其上级是链接，未跟进"; return }
     foreach ($sidDir in (Get-ChildItem -LiteralPath $root -Force -Directory -ErrorAction SilentlyContinue)) {
+        if (($sidDir.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            "盘 $DriveLetter 的回收站里，所有者 $($sidDir.Name) 的目录是链接，未跟进"
+            continue
+        }
         # 只有 desktop.ini 的目录是空的。按「条目数不超过 1」判断，会把只含一个孤儿的目录漏掉。
         $items = @(Get-ChildItem -LiteralPath $sidDir.FullName -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'desktop.ini' })
         if ($items.Count -eq 0) { continue }
@@ -319,10 +326,14 @@ function Show-RecycleBin([string]$DriveLetter) {
             } elseif ($item.Name.StartsWith('$R')) {
                 if (-not $recordNames.ContainsKey('$I' + $item.Name.Substring(2))) { "数据文件没有登记记录：$($item.Name)" }
             } else {
-                # 孤儿条目：读开头几十个字节帮助辨认它原来是什么。
+                # 孤儿条目：读开头几十个字节帮助辨认它原来是什么。条目本身是链接时不读也不算体积：
+                # 跟进去算，会把别处的体积记到回收站头上。
                 $header = ''
                 $bytes = 0L
-                if ($item.PSIsContainer) {
+                $isLink = ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0
+                if ($isLink) {
+                    $header = '  [链接，未跟进]'
+                } elseif ($item.PSIsContainer) {
                     $bytes = (Get-TreeStats $item.FullName).Bytes
                 } else {
                     $bytes = $item.Length
@@ -443,8 +454,11 @@ function Write-RepoReport([string]$Name, $Report) {
 }
 
 function Test-RepoPath([string]$Path) {
-    # 是不是仓库：有 .git 的是普通仓库或工作树；没有 .git 而本身是裸仓库的，只能问 git。
+    # 是不是仓库：有 .git 的是普通仓库或工作树；没有 .git 时按内容认——HEAD、objects、refs 齐全的是
+    # 裸仓库，也可能是 HEAD 已损坏、git 认不出的仓库，后者同样不能报成「没有可回退历史的普通目录」。
+    # 内容认不出的再问 git。
     if (Test-Path -LiteralPath (Join-Path $Path '.git')) { return $true }
+    if (Test-GitDirectory $Path) { return $true }
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return $false }
     $bare = & git -C $Path rev-parse --is-bare-repository 2>$null
     return ($LASTEXITCODE -eq 0 -and "$bare".Trim() -eq 'true')
