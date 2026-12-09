@@ -20,10 +20,9 @@ CONTRACT_REFERENCES = (
     "references/pre-pr-local-verification.md",
     "references/project-workflows.md",
 )
-# 派发线上不该再出现的具名实现：模型名、宿主专有词、成本档位和已删除的适配层。
+# 派发线上不该再出现的具名实现：角色与模型名、宿主专有词、成本档位和已删除的适配层。
 RETIRED_DELEGATION_TOKENS = (
     "luna",
-    "sol-luna",
     "spawn_agent",
     "fork_turns",
     "reasoning_effort",
@@ -31,13 +30,46 @@ RETIRED_DELEGATION_TOKENS = (
     "低成本执行档位",
     "_providers",
     "execution-providers",
+    "deepseek",
+    "gpt-5.3-codex-spark",
+    "gpt-5.4-mini",
+    "gpt-5.6-terra",
+    "codex_exec",
+    "claude_code",
+    "modeloverrides",
 )
+# 退役的角色名与适配层写进任何 Skill 入口都是陈旧引用。模型名不在此列：它们在别处有正当用途。
+RETIRED_ROLE_TOKENS = ("luna", "_providers", "execution-providers")
+# 只有 Magpie 路由把 Luna、Sol 当真实模型名。
+ROLE_NAMES_ARE_REAL_MODEL_NAMES = frozenset({"magpie-model-routing"})
+# 定义或投影委派规则的三个 Skill；根注册表里只查它们的条目。
+DELEGATION_LINE_SKILLS = (
+    "management-collaboration",
+    "dependency-scheduling",
+    "auto-code-generator",
+)
+# 评测里按规则评分的断言，执行层正文必须给得出依据：评测名 → 支撑它的原文。
+EVAL_RULE_BASIS = {
+    "default_delegation_full_group_without_tdd_split": ("无法在任务卡内保真表达时不委派",),
+    "started_native_failure_does_not_fallback": ("收到执行者标识即代表场景组已经启动",),
+    "native_permission_mismatch": ("宿主能力只以当前宿主的子 Agent 工具说明为准",),
+}
 
 
 def read_contract_text() -> str:
     # 仅测试展开参考，运行时仍按当前阶段加载。
     paths = (AUTO_ROOT / "SKILL.md", *(AUTO_ROOT / path for path in CONTRACT_REFERENCES))
     return "\n".join(path.read_text(encoding="utf-8") for path in paths)
+
+
+def load_registry_skills() -> dict:
+    # 规范 skill_name → 根注册表条目。
+    registry = json.loads((SKILLS_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"))
+    return {
+        name: entry
+        for domain in registry["domains"].values()
+        for name, entry in domain["skills"].items()
+    }
 
 
 class AutoCodeGeneratorContractTests(unittest.TestCase):
@@ -174,12 +206,23 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         ):
             self.assertGreaterEqual(len(by_name[name]["expectations"]), 3)
 
+    def assert_no_retired_tokens(self, content: str, label: str, tokens: tuple) -> None:
+        for retired in tokens:
+            self.assertFalse(retired in content.lower(), f"{retired!r} 仍在 {label} 中")
+        # “Sol”曾是协调者的代称；按整词匹配，避免误伤 solution 之类的词。
+        self.assertIsNone(
+            re.search(r"(?<![A-Za-z])Sol(?![A-Za-z])", content), f"Sol 仍在 {label} 中"
+        )
+
     def test_delegation_line_is_model_and_host_agnostic(self) -> None:
         active_files = (
             SKILLS_ROOT / "AGENTS.md",
+            SKILLS_ROOT / "README.md",
+            SKILLS_ROOT / "skill-domain-architecture.drawio",
             METHOD_ROOT / "SKILL.md",
             METHOD_ROOT / "references" / "method-mapping.yaml",
             MANAGEMENT_ROOT / "SKILL.md",
+            MANAGEMENT_ROOT / "references" / "return-contract.json",
             SCHEDULING_ROOT / "SKILL.md",
             SCHEDULING_ROOT / "references" / "dag-scheduling.md",
             AUTO_ROOT / "SKILL.md",
@@ -188,20 +231,38 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         )
 
         for path in active_files:
-            content = path.read_text(encoding="utf-8")
             with self.subTest(path=path):
-                for retired in RETIRED_DELEGATION_TOKENS:
-                    self.assertFalse(
-                        retired in content.lower(), f"{retired!r} 仍在 {path.name} 中"
-                    )
-                # “Sol”曾是协调者的代称；按整词匹配，避免误伤 solution 之类的词。
-                self.assertIsNone(re.search(r"(?<![A-Za-z])Sol(?![A-Za-z])", content))
+                self.assert_no_retired_tokens(
+                    path.read_text(encoding="utf-8"),
+                    path.name,
+                    RETIRED_DELEGATION_TOKENS,
+                )
 
         for removed in (
             SKILLS_ROOT / "_providers",
             AUTO_ROOT / "references" / "execution-providers",
         ):
             self.assertFalse(removed.exists(), removed)
+
+    def test_delegation_line_registry_entries_are_model_and_host_agnostic(self) -> None:
+        # 根注册表整份查不了：Magpie 路由的条目可以把 Luna 写成真实模型名。只查派发线的条目。
+        skills = load_registry_skills()
+        for name in DELEGATION_LINE_SKILLS:
+            with self.subTest(skill=name):
+                self.assert_no_retired_tokens(
+                    skills[name]["description"], name, RETIRED_DELEGATION_TOKENS
+                )
+
+    def test_retired_roles_stay_out_of_skill_entries(self) -> None:
+        for name, entry in load_registry_skills().items():
+            if name in ROLE_NAMES_ARE_REAL_MODEL_NAMES:
+                continue
+            with self.subTest(skill=name):
+                self.assert_no_retired_tokens(
+                    (SKILLS_ROOT / entry["path"]).read_text(encoding="utf-8"),
+                    name,
+                    RETIRED_ROLE_TOKENS,
+                )
 
     def test_delegation_rules_are_owned_by_the_collaboration_method(self) -> None:
         # 通用委派规则只在方法论里定义一次；执行层写明自己的落点并引用它。
@@ -216,6 +277,11 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             "不指定执行者使用的模型或推理强度",
             "不自动重跑",
             "用户在当前任务明确要求不委派",
+            "只以当前宿主的子 Agent 工具说明为准",
+            "历史会话推断",
+            "不委派时走同一条降级路径",
+            "宿主返回执行者标识即代表已启动",
+            "保留项目的完整任务书",
         ):
             self.assertIn(phrase, management)
         self.assertIn(
@@ -243,6 +309,47 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             "不调用外部通道",
         ):
             self.assertIn(phrase, skill)
+
+    def test_rule_based_evals_have_a_written_basis(self) -> None:
+        # 删适配器时这三条规则曾一起消失，评测却还在按它们打分。
+        evals = json.loads(
+            (AUTO_ROOT / "evals" / "evals.json").read_text(encoding="utf-8")
+        )["evals"]
+        names = {item["name"] for item in evals}
+        skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for name, phrases in EVAL_RULE_BASIS.items():
+            self.assertIn(name, names)
+            for phrase in phrases:
+                self.assertIn(phrase, skill, name)
+
+    def test_methodology_leaf_descriptions_equal_their_registry_entries(self) -> None:
+        # 两处 description 约定写成同一文本。叶子用单行写法：折行会在中文词之间留下空格。
+        skills = load_registry_skills()
+        for root in (MANAGEMENT_ROOT, SCHEDULING_ROOT):
+            description = re.search(
+                r"(?m)^description: (.+)$", (root / "SKILL.md").read_text(encoding="utf-8")
+            )
+            self.assertIsNotNone(description, root.name)
+            self.assertEqual(description.group(1), skills[root.name]["description"])
+
+    def test_assignment_projects_every_field_of_the_task_card(self) -> None:
+        # assignment 是方法论六字段任务卡在自动编码领域的展开：模板、铁律 R1 和 3.4 的
+        # 归并说明必须是同一组字段，任务卡才是两个 Skill 的共同接口。
+        management = (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        card = re.search(r"```text\n(目标：.*?)\n```", management, re.S)
+        rule = re.search(r"(?m)^\| R1 \| 委派前写清(.+?) \|", management)
+        self.assertIsNotNone(card)
+        self.assertIsNotNone(rule)
+        fields = re.findall(r"(?m)^([^：\n]+)：", card.group(1))
+        self.assertEqual(len(fields), 6)
+        self.assertEqual(re.findall(r"[^、]+", rule.group(1).replace("和", "、")), fields)
+
+        self.assertIn("### 3.4 Worker assignment", skill)
+        mapping = skill.split("### 3.4 Worker assignment", 1)[1].split("```yaml", 1)[0]
+        self.assertIn("六字段任务卡", mapping)
+        for field in fields:
+            self.assertIn(field, mapping)
 
     def test_maintained_view_initialization_and_drift_contract_is_explicit(self) -> None:
         skill = read_contract_text()

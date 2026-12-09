@@ -213,7 +213,6 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         self.assertTrue(
             all("auto-code-generator-workspace" not in str(path) for path in paths)
         )
-        self.assertTrue(all("_providers" not in str(path) for path in paths))
 
     def test_published_trees_contain_only_registered_skill_entries(self) -> None:
         expected = {ROOT / domain / "SKILL.md" for domain in ROOT_SKILLS}
