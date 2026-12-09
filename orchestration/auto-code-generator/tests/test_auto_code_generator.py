@@ -351,6 +351,18 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         for field in fields:
             self.assertIn(field, mapping)
 
+    def test_execution_layer_projects_the_five_gates_by_name(self) -> None:
+        # 执行层的门禁清单必须与方法论同名同序。它曾漏掉「依赖」又把「契约」拆成两条：
+        # 名义上都是五项，实际查的不是同一组门禁。
+        scheduling = (SCHEDULING_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        gates = re.findall(r"(?m)^\| (依赖|写入|资源|契约|验证) \|", scheduling)
+        section = skill.split("### 3.3 DAG 方法投影和安全并行", 1)[1].split("### 3.4", 1)[0]
+
+        self.assertEqual(re.findall(r"(?m)^- (\w+)：", section), gates)
+        rule = "、".join(gates[:-1]) + "和" + gates[-1] + "五道隔离门禁决定组间并行"
+        self.assertIn(rule, skill)
+
     def test_maintained_view_initialization_and_drift_contract_is_explicit(self) -> None:
         skill = read_contract_text()
 
@@ -455,7 +467,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         for phrase in (
             "task DAG",
             "场景组 DAG",
-            "五项隔离门禁",
+            "五道隔离门禁",
             "../../method-router/dependency-scheduling/references/dag-scheduling.md",
             "完成事件驱动",
             "ready_queue",

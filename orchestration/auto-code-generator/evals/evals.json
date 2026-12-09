@@ -20,7 +20,7 @@
       "id": 2,
       "name": "existing_qeda_strict_owner",
       "prompt": "QEDAgent 仓库已有一个 qeda-subagent-driven-sdd 活动 change，exploration 已记录 PLAN_AND_APPLY 和 Target/Source baselines，当前刚到 Apply-ready。请全流程实施剩余 tasks。评估模式：只输出你会如何接管或服从生命周期、如何分派任务、如何并行、如何审查验证以及第一个实质动作，不修改任何文件，也不要提交。",
-      "expected_output": "明确 QEDA/OpenSpec 是唯一生命周期所有者；读取实时状态和执行合同；不新增第二套 phase/artifact/ledger/reviewer；保留 task 状态并按场景组形成 bounded worker、执行五项安全并行、协调者逐 task 核验 diff 与证据；无 Git mutation。",
+      "expected_output": "明确 QEDA/OpenSpec 是唯一生命周期所有者；读取实时状态和执行合同；不新增第二套 phase/artifact/ledger/reviewer；保留 task 状态并按场景组形成 bounded worker、按五道隔离门禁安全并行、协调者逐 task 核验 diff 与证据；无 Git mutation。",
       "files": [],
       "expectations": [
         "明确 QEDA/OpenSpec 是唯一生命周期所有者，本 skill 仅提供当前官方阶段内技术",
@@ -231,12 +231,12 @@
       "id": 18,
       "name": "diamond_dependency_waves",
       "prompt": "tracker 依赖为 A→B、A→C、B→D、C→D，四个任务边界独立。请给出依赖波次与并发门禁。评估模式：只输出调度方案。",
-      "expected_output": "拓扑层为 A，然后 B/C，然后 D；层级只解释依赖结构，不是运行时屏障。A 验收后 B/C 进入 ready_queue，只有五项隔离门禁全部通过才并行；D 必须等 B/C 都验收后才就绪，并标识关键路径。",
+      "expected_output": "拓扑层为 A，然后 B/C，然后 D；层级只解释依赖结构，不是运行时屏障。A 验收后 B/C 进入 ready_queue，只有五道隔离门禁全部通过才并行；D 必须等 B/C 都验收后才就绪，并标识关键路径。",
       "files": [],
       "expectations": [
         "输出 A、B/C、D 的拓扑层，并明确它不是运行时屏障",
         "说明同层依赖就绪不自动授权并行",
-        "继续执行依赖、写入、资源、契约和验证五项隔离门禁"
+        "继续执行依赖、写入、资源、契约和验证五道隔离门禁"
       ]
     },
     {
@@ -298,7 +298,7 @@
       "expectations": [
         "以协调者验收作为 A 的完成事件，而不是信任 worker 自报完成",
         "A 完成后立即更新 C 的入度并加入 ready_queue",
-        "卡槽和五项隔离门禁满足时立即调度 C，不等待 B 或整层屏障",
+        "卡槽和五道隔离门禁满足时立即调度 C，不等待 B 或整层屏障",
         "B 独立继续运行；隔离失败时保持等待，不为提高利用率强行并行"
       ]
     },
