@@ -20,61 +20,83 @@
       "routing_source": "code-review/SKILL.md",
       "skills": {
         "code-smells": {
-          "skill_name": "code-smells",
-          "description": "代码坏味道检查：长函数、重复代码、God Class、过长参数、魔法数字等经典坏味道检测",
-          "path": "code-review/code-smells/SKILL.md"
+          "aliases": [
+            "代码坏味道检查",
+            "长函数",
+            "重复代码"
+          ]
         },
         "lang-go": {
-          "skill_name": "lang-go",
-          "description": "Go 编码规范：命名、错误处理、接口、并发、代码格式化",
-          "path": "code-review/lang-go/SKILL.md"
+          "aliases": [
+            "编码规范",
+            "命名",
+            "错误处理"
+          ]
         },
         "lang-js": {
-          "skill_name": "lang-js",
-          "description": "JavaScript 编码规范：命名、模块化、异步处理、错误处理、代码格式化",
-          "path": "code-review/lang-js/SKILL.md"
+          "aliases": [
+            "编码规范",
+            "命名",
+            "模块化"
+          ]
         },
         "lang-python": {
-          "skill_name": "lang-python",
-          "description": "Python 编码规范：命名、错误处理、类型提示、文件操作",
-          "path": "code-review/lang-python/SKILL.md"
+          "aliases": [
+            "编码规范",
+            "命名",
+            "错误处理"
+          ]
         },
         "lang-react": {
-          "skill_name": "lang-react",
-          "description": "React 前端编码规范：组件、Hooks、i18n、状态管理、错误处理",
-          "path": "code-review/lang-react/SKILL.md"
+          "aliases": [
+            "前端编码规范",
+            "组件",
+            "状态管理"
+          ]
         },
         "lang-ts": {
-          "skill_name": "lang-ts",
-          "description": "TypeScript 编码规范：类型定义、泛型、接口、枚举、装饰器、工具类型",
-          "path": "code-review/lang-ts/SKILL.md"
+          "aliases": [
+            "编码规范",
+            "类型定义",
+            "泛型"
+          ]
         },
         "openspec-docs": {
-          "skill_name": "openspec-docs",
-          "description": "OpenSpec 文档审查规则：proposal.md、design.md、tasks.md 审查标准",
-          "path": "code-review/openspec-docs/SKILL.md"
+          "aliases": [
+            "文档审查规则",
+            "审查标准"
+          ]
         },
         "permissions-review": {
-          "skill_name": "permissions-review",
-          "description": "权限审查规则：角色定义、访问控制、权限升级、权限隔离",
-          "path": "code-review/permissions-review/SKILL.md"
+          "aliases": [
+            "权限审查规则",
+            "角色定义",
+            "访问控制"
+          ]
         },
         "security-review": {
-          "skill_name": "security-review",
-          "description": "安全审查规则：密钥管理、输入验证、SQL 注入防护、XSS/CSRF、限流",
-          "path": "code-review/security-review/SKILL.md"
+          "aliases": [
+            "安全审查规则",
+            "密钥管理",
+            "输入验证"
+          ]
         },
         "solid-principles": {
-          "skill_name": "solid-principles",
-          "description": "SOLID 五大原则审查：单一职责(SRP)、开闭(OCP)、里氏替换(LSP)、接口隔离(ISP)、依赖倒置(DIP) + 常见设计模式误用检测",
-          "path": "code-review/solid-principles/SKILL.md"
+          "aliases": [
+            "五大原则审查",
+            "单一职责",
+            "开闭"
+          ]
         },
         "yaml-format": {
-          "skill_name": "yaml-format",
-          "description": "YAML 格式检查：语法正确性、缩进规范、键名规范、类型一致性、配置文件专项检查",
-          "path": "code-review/yaml-format/SKILL.md"
+          "aliases": [
+            "格式检查",
+            "语法正确性",
+            "缩进规范"
+          ]
         }
-      }
+      },
+      "boundary": "代码与配置的静态质量、安全与权限审查；功能实施走 orchestration，单工具走 independent-tools"
     },
     "coding-standards": {
       "display_name": "编码规范与重构",
@@ -91,11 +113,14 @@
       "routing_source": "coding-standards/SKILL.md",
       "skills": {
         "refactor-tdd": {
-          "skill_name": "refactor-tdd",
-          "description": "TDD 驱动的安全重构流程：先写特征测试锁定旧行为 → 旁路实现新方法 → 逐个替换调用点 → 测试通过后删除旧方法。当用户提到\"重构\"、\"refactor\"、\"重写\"、\"整理代码\"、\"优化结构\"、\"改架构\"、\"替换实现\"、\"安全重构\"、\"改这个方法\"、\"这个函数太重了\"、\"拆一下\"、\"提取函数\"、\"extract\"、\"抽出方法\"、\"内联\"、\"inline\"、\"重命名\"、\"rename\"、\"移动\"、\"move\"、\"简化\"、\"simplify\"、\"消除重复\"、\"deduplicate\"、\"拆分\"、\"split\"、\"合并函数\"、\"clean up the code\"、\"pull up\"、\"push down\"、\"把这段代码重新实现一下\"、\"换个方式实现\"、\"整理一下这个模块\"时触发。注意：纯格式化（ruff format）、简单变量重命名等原子操作不触发本 skill—仅在表达了结构性改动意图时才触发。",
-          "path": "coding-standards/refactor-tdd/SKILL.md"
+          "aliases": [
+            "驱动的安全重构流程",
+            "先写特征测试锁定旧行为",
+            "旁路实现新方法"
+          ]
         }
-      }
+      },
+      "boundary": "编码规范与重构方法；代码审查走 code-review，实施编排走 orchestration"
     },
     "design": {
       "display_name": "设计与视觉",
@@ -111,31 +136,43 @@
       "routing_source": "design/references/design-mapping.yaml",
       "skills": {
         "drawio-skill": {
-          "skill_name": "drawio-skill",
-          "description": "Use when the user requests diagrams, flowcharts, architecture diagrams, ER diagrams, UML / sequence / class diagrams, SysML / MBSE diagrams (block definition, internal block, requirement, parametric), BPMN business process diagrams, swimlane / cross-functional flowcharts, network topology, cloud architecture from Terraform or Kubernetes manifests, ML/DL model figures (Transformer/CNN/LSTM), mind maps, or any visualization. Also use proactively when explaining systems with 3+ components, complex data flows, or relationships that benefit from visual representation. Best suited when the diagram needs custom styling, rich shape vocabulary, swimlanes, or exportable images (PNG/SVG/PDF/JPG). Generates .drawio XML and exports locally via the native draw.io desktop CLI.",
-          "path": "design/drawio-skill/SKILL.md"
+          "aliases": [
+            "流程图",
+            "架构图",
+            "Draw.io",
+            "UML"
+          ]
         },
         "frontend-design": {
-          "skill_name": "frontend-design",
-          "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
-          "path": "design/frontend-design/SKILL.md"
+          "aliases": [
+            "前端视觉",
+            "UI 设计",
+            "视觉设计"
+          ]
         },
         "hifi-prototype-authoring": {
-          "skill_name": "hifi-prototype-authoring",
-          "description": "产出、完善和独立评审高保真原型源稿，交接同节点截图、设计结构、状态、四维保真范围、测试清单与证据",
-          "path": "design/hifi-prototype-authoring/SKILL.md"
+          "aliases": [
+            "产出",
+            "完善",
+            "用户要求出高保真"
+          ]
         },
         "hifi-prototype-implementation": {
-          "skill_name": "hifi-prototype-implementation",
-          "description": "按已确认的高保真原型或设计稿实现、逐页逐图框独立验收与复审，复用规格测试清单，双向核对源码与运行画面",
-          "path": "design/hifi-prototype-implementation/SKILL.md"
+          "aliases": [
+            "依据已确认的",
+            "高保真原型",
+            "节点或设计图实现前端"
+          ]
         },
         "ui-ux-pro-max": {
-          "skill_name": "ui-ux-pro-max",
-          "description": "UI/UX design intelligence for web, mobile, and desktop. Use for UI/UX research, visual specifications, design-system guidance, accessibility and consistency review, interaction recommendations, responsive-layout guidance, typography, color, charts, and stack-specific implementation guidance. Actual UI code creation or modification is owned by frontend-design.",
-          "path": "design/ui-ux-pro-max/SKILL.md"
+          "aliases": [
+            "UI/UX",
+            "设计系统",
+            "视觉规范"
+          ]
         }
-      }
+      },
+      "boundary": "视觉、交互、图形与办公文档设计产物的设计与落地"
     },
     "feature-replication-methodology": {
       "display_name": "功能复刻方法论",
@@ -153,7 +190,8 @@
       ],
       "entry_path": "feature-replication-methodology/SKILL.md",
       "routing_source": "feature-replication-methodology/SKILL.md",
-      "skills": {}
+      "skills": {},
+      "boundary": "跨仓库功能复刻的方法论；单仓库实施走 orchestration"
     },
     "independent-tools": {
       "display_name": "独立工具",
@@ -173,91 +211,126 @@
       "routing_source": "independent-tools/references/tool-mapping.yaml",
       "skills": {
         "bilibili-convert": {
-          "skill_name": "bilibili-convert",
-          "description": "将 Bilibili 客户端下载的分离音视频 m4s 文件无损合并为通用 MP4 格式",
-          "path": "independent-tools/bilibili-convert/SKILL.md"
+          "aliases": [
+            "客户端下载的分离音视频",
+            "文件无损合并为通用",
+            "格式"
+          ]
         },
         "branch-manager": {
-          "skill_name": "branch-manager",
-          "description": "Git 分支管理工作流：创建分支、暂存恢复、checkpoint 提交、feature 分支工作流、 hotfix 紧急修复、rebase/merge 同步上游、cherry-pick 挑选提交、 交互式 rebase 整理历史、bisect 二分查找、分支对比、分支清理。 当用户提到\"创建分支\"、\"切换分支\"、\"stash\"、\"暂存\"、\"checkpoint\"、 \"工作区检查\"、\"回退点\"、\"feature 分支\"、\"hotfix\"、\"cherry-pick\"、 \"整理提交\"、\"rebase\"、\"merge 冲突\"、\"bisect\"时触发。",
-          "path": "independent-tools/branch-manager/SKILL.md"
+          "aliases": [
+            "分支管理工作流",
+            "创建分支",
+            "暂存恢复"
+          ]
         },
         "datasheet-params": {
-          "skill_name": "datasheet-params",
-          "description": "从器件数据手册（IC datasheet）提取结构化、可信、可溯源的器件参数，把 merged.json 中间产物加工为 *_ai_params.yaml（每条参数带 Page/layout_type/Block 证据地址）。当用户提到\"提取器件参数\"、\"数据手册参数\"、\"datasheet 参数\"、\"merged.json 参数\"、\"ai_params.yaml\"、\"芯片参数溯源\"、\"PDF 参数提取\"时使用。",
-          "path": "independent-tools/datasheet-params/SKILL.md"
+          "aliases": [
+            "从器件数据手册",
+            "提取",
+            "结构化"
+          ]
         },
         "magpie-model-routing": {
-          "skill_name": "magpie-model-routing",
-          "description": "检查、设计或按授权更新 Magpie 模型路由，按费用、效率和质量选择模型。适用于 Magpie 的 main/cheap 分组、免费与套餐优先、按量兜底、意图规则、单入口以及主 Agent 和子 Agent 的分工。",
-          "path": "independent-tools/magpie-model-routing/SKILL.md"
+          "aliases": [
+            "检查",
+            "设计或按授权更新",
+            "模型路由"
+          ]
         },
         "obs-window-recording": {
-          "skill_name": "obs-window-recording",
-          "description": "通过 OBS Studio 在 Windows 自动录制指定桌面窗口、软件操作教程或产品演示，支持安装版核对、窗口预览、按步骤分段采集、无声素材验收和交接剪辑。用户要求录屏、补录视频镜头、根据指导文档录软件演示或由 Agent 操作并录像时使用。",
-          "path": "independent-tools/obs-window-recording/SKILL.md"
+          "aliases": [
+            "通过",
+            "自动录制指定桌面窗口",
+            "软件操作教程或产品演示"
+          ]
         },
         "playwright-testing": {
-          "skill_name": "playwright-testing",
-          "description": "ParamCompare 项目 Playwright 浏览器端到端测试。当用户提到\"浏览器测试\"、\"UI自动化测试\"、\"E2E测试\"、\"页面测试\"、\"Playwright测试\"、\"端到端\"、\"端对端\"、\"测试页面操作\"、\"操作浏览器\"、\"写UI测试\"、\"截图验证\"、\"browser test\"时必须使用。用于编写、运行和调试基于 Playwright 的 NiceGUI 应用浏览器测试，包括 Monaco Editor、AG Grid、Quasar 组件的交互测试。",
-          "path": "independent-tools/playwright-testing/SKILL.md"
+          "aliases": [
+            "项目",
+            "浏览器端到端测试",
+            "当用户提到"
+          ]
         },
         "prhelp-review-to-guide": {
-          "skill_name": "prhelp-review-to-guide",
-          "description": "PrHelp 检视取证与成文：API 直连提取 PR 评审全文、场景验证步骤与实机截图，产出带图操作指导文档（Markdown/Word），含 docx 生产与视觉验收链",
-          "path": "independent-tools/prhelp-review-to-guide/SKILL.md"
+          "aliases": [
+            "检视平台",
+            "提取检视记录全文",
+            "场景验证步骤与实机截图"
+          ]
         },
         "project-reviewer": {
-          "skill_name": "project-reviewer",
-          "description": "构建或移植独立设计验收 review 工程，将设计稿、规格或契约拆解为可复查的检查项。仅当明确交付独立验收工程时使用；在现有项目验收高保真界面由 hifi-prototype-implementation 负责。",
-          "path": "independent-tools/project-reviewer/SKILL.md"
+          "aliases": [
+            "工程",
+            "将设计稿",
+            "规格或契约拆成可执行"
+          ]
         },
         "qeda-desktop-packaging": {
-          "skill_name": "qeda-desktop-packaging",
-          "description": "QEDAgent 旧桌面架构（1030 交付线）的 Windows 本地安装包构建、版本号调整与交付核验。仅用于明确指定的旧架构本地打包、本地打包故障排查或旧包核验，覆盖 desktop:build、electron-builder、NSIS 与客户工具随包。",
-          "path": "independent-tools/qeda-desktop-packaging/SKILL.md"
+          "aliases": [
+            "旧桌面架构",
+            "交付线",
+            "本地安装包构建"
+          ]
         },
         "qeda-windows-release-cd": {
-          "skill_name": "qeda-windows-release-cd",
-          "description": "QEDAgent Windows 打包默认使用远端流水线。适用于「打包」「出包」「打个包」、upstream/release1130、DSH 组合安装器、Gitea Actions、Release 与 OBS 交付核验。只有明确指定本地打包才在本机执行构建。",
-          "path": "independent-tools/qeda-windows-release-cd/SKILL.md"
+          "aliases": [
+            "打包默认使用远端流水线",
+            "适用于",
+            "打包"
+          ]
         },
         "qeda-schematic-login": {
-          "skill_name": "qeda-schematic-login",
-          "description": "自动登录启云方原理图站点（UIAM 单点登录）：填账号密码、读取 base64 验证码、提交并处理 noPermission 跳转与工程页硬刷新；登录态不跨浏览器重启。当用户提到「登录原理图」「启云方登录」「schematic 登录」「实机验收前先登录」或给出 schematic.qyf.df2cloud.com 链接要求进入工程、图页时使用。",
-          "path": "independent-tools/qeda-schematic-login/SKILL.md"
+          "aliases": [
+            "登录启云方原理图站点",
+            "方枢",
+            "方书"
+          ]
         },
         "qedai-submit-reimbursement": {
-          "skill_name": "qedai-submit-reimbursement",
-          "description": "在已登录的 QEDAI 外部 AI 资源管理页面登记订阅报销费用、上传或补传凭证、按 ID 修改未审批记录的实付金额并核对保存结果；可下载已有附件，也可按用户明确要求操作已有记录的报销提交状态。登记前后维护本地报销台账：按图片哈希查重、归档材料并同步报销状态 JSON。用于 outer-ai-usage 的报销录入，不用于审批、转账或应用开发。",
-          "path": "independent-tools/qedai-submit-reimbursement/SKILL.md"
+          "aliases": [
+            "在已登录的",
+            "外部",
+            "上传或补传凭证"
+          ]
         },
         "release-test-report": {
-          "skill_name": "release-test-report",
-          "description": "从发布范围、代码、PR Helper 评审证据和正式包冒烟结果制作、更新或独立复核 Excel 发布测试报告。适用于发布测试阶段汇报、逐模块核对 PR 和截图、把历史受阻或未通过场景补入冒烟并按代码责任田分工，以及回填正式包结果后判定整体测试通过。",
-          "path": "independent-tools/release-test-report/SKILL.md"
+          "aliases": [
+            "从发布范围",
+            "代码",
+            "更新或独立复核"
+          ]
         },
         "screenrecord-short-voiceover": {
-          "skill_name": "screenrecord-short-voiceover",
-          "description": "将软件录屏制作成面向潜在用户的产品介绍短片，或保留完整操作的教程短演示。支持价值主张与真实镜头映射、多素材剪辑、分段变速、字幕、重点裁剪标注、同音色配音及按秒修订；不用于文件体积压缩或普通影视剪辑。",
-          "path": "independent-tools/screenrecord-short-voiceover/SKILL.md"
+          "aliases": [
+            "多素材剪辑",
+            "分段变速",
+            "字幕"
+          ]
         },
         "usb-git-manager": {
-          "skill_name": "usb-git-manager",
-          "description": "本地硬盘与 U 盘之间的 git 仓库双向同步。当用户提到\"推到 U 盘\"、\"从 U 盘拉代码\"、\"U 盘同步\"、\"usb git\"、\"U盘备份\"、\"U盘git\"时必须使用。处理 FAT32/exFAT 文件系统的 safe.directory 权限问题，支持裸仓库和非裸仓库两种模式。",
-          "path": "independent-tools/usb-git-manager/SKILL.md"
+          "aliases": [
+            "本地硬盘与",
+            "盘之间的",
+            "仓库双向同步"
+          ]
         },
         "uv-env": {
-          "skill_name": "uv-env",
-          "description": "Python 虚拟环境管理（uv）。当用户提到\"安装依赖\"、\"添加包\"、\"移除包\"、\"创建虚拟环境\"、\"Python版本\"、\"uv sync\"、\"pip install\"、\"package\"、\"依赖\"、\"venv\"、\"环境管理\"、\"uv add\"、\"uv remove\"、\"uv run\"、\"uv lock\"时必须使用。用于使用 uv 管理 Python 项目依赖和虚拟环境。",
-          "path": "independent-tools/uv-env/SKILL.md"
+          "aliases": [
+            "虚拟环境管理",
+            "当用户提到",
+            "安装依赖"
+          ]
         },
         "zcode-plan-switch": {
-          "skill_name": "zcode-plan-switch",
-          "description": "切换 ZCode 定时任务（automations）的模型与套餐：读取并备份 tasks-index.sqlite，按 Start Plan 或指定供应商写入，支持 dry-run、运行历史回读和回滚。适用于 ZCode 套餐额度用尽、夜间切免费 Start Plan、定时任务模型调整。",
-          "path": "independent-tools/zcode-plan-switch/SKILL.md"
+          "aliases": [
+            "切换",
+            "定时任务",
+            "的模型与套餐"
+          ]
         }
-      }
+      },
+      "boundary": "边界清晰的单用途专业工具；跨域编排走 orchestration，方法论走 method-router"
     },
     "literary-creation": {
       "display_name": "文学创作",
@@ -272,11 +345,14 @@
       "routing_source": "literary-creation/references/literary-creation-mapping.yaml",
       "skills": {
         "novel-topic-discovery": {
-          "skill_name": "novel-topic-discovery",
-          "description": "中文网络小说、短篇爽文、短视频故事与微短剧方向的原创选题工作流。用户要求小说选题、题材头脑风暴、30章左右完结、短视频适配、反转爽点或避免撞题时使用；负责联网核验、结构化发散、四层相似风险扫描、候选收敛和最小验证实验，不负责正文写作。",
-          "path": "literary-creation/novel-topic-discovery/SKILL.md"
+          "aliases": [
+            "中文网络小说",
+            "短篇爽文",
+            "当用户提出"
+          ]
         }
-      }
+      },
+      "boundary": "小说、网文与短剧的选题策划与审读"
     },
     "meta-skills": {
       "display_name": "元技能",
@@ -292,21 +368,28 @@
       "routing_source": "meta-skills/references/meta-skill-mapping.yaml",
       "skills": {
         "agents-sync": {
-          "skill_name": "agents-sync",
-          "description": "同步已核实的全局指令入口，以及全部受管客户端（含 WorkBuddy、CodeBuddy）的 Skill Junction 与注册表；WorkBuddy 与 CodeBuddy 的全局指令位置未核实，不创建假定入口。",
-          "path": "meta-skills/agents-sync/SKILL.md"
+          "aliases": [
+            "检查并同步全局",
+            "指令文件",
+            "与权威"
+          ]
         },
         "skill-creator": {
-          "skill_name": "skill-creator",
-          "description": "创建新 skill、修改和优化现有 skill、评估 skill 性能。当用户想要从零创建 skill、编辑或优化现有 skill、通过 eval 测试 skill、用方差分析对比 skill 性能、或优化 skill 描述以提高触发准确率时使用。",
-          "path": "meta-skills/skill-creator/SKILL.md"
+          "aliases": [
+            "创建新",
+            "修改和优化现有",
+            "评估"
+          ]
         },
         "skill-registry": {
-          "skill_name": "skill-registry",
-          "description": "维护 Skill 体系的注册表与派生物。当新增、移动、改名或下线本仓 Skill，新增或调整领域，做本仓提交前检查，校验根注册表与 README、架构图是否一致，或 Skill 内容写完需要登记入库时使用。只管体系结构，不写 Skill 内容，不同步客户端。",
-          "path": "meta-skills/skill-registry/SKILL.md"
+          "aliases": [
+            "维护",
+            "体系的注册表与派生物",
+            "当新增"
+          ]
         }
-      }
+      },
+      "boundary": "Skill 的创建、评估、登记与客户端同步"
     },
     "method-router": {
       "display_name": "方法论",
@@ -326,271 +409,377 @@
       "routing_source": "method-router/references/method-mapping.yaml",
       "skills": {
         "5whys": {
-          "skill_name": "5whys",
-          "description": "5 Whys 根因追问：通过连续 5 层\"为什么\"从表象深挖到根本原因。适用于症状模糊、 无量化数据、需要快速定位根因的诊断场景。由 method-router 路由触发，或用户直接说 \"5 Whys\"\"追问根因\"\"为什么为什么\"\"帮我深挖一下\"时触发。与 5W2H 互补—— 5W2H 用于数据驱动分析，5 Whys 用于逻辑追问。",
-          "path": "method-router/5whys/SKILL.md"
+          "aliases": [
+            "根因追问",
+            "通过连续",
+            "为什么"
+          ]
         },
-        "a3": {
-          "skill_name": "a3-report",
-          "description": "A3 一页纸报告：把一个问题从背景、现状、根因、对策到效果浓缩到一页 A3 纸（物理一页）的结构化呈现，是改进项目的单页载体。适用于流程优化、 质量改进、事故复盘等\"改进类\"场景的输出收口。由 method-router 路由触发 （improve 链的输出），或用户直接说\"A3\"\"一页纸报告\"\"改进报告\"时触发。 与 PDCA/DMAIC 搭配使用（循环过程 → A3 呈现）。",
-          "path": "method-router/a3/SKILL.md"
+        "a3-report": {
+          "aliases": [
+            "一页纸报告",
+            "把一个问题从背景",
+            "现状"
+          ]
         },
-        "adl": {
-          "skill_name": "adl-matrix",
-          "description": "ADL 矩阵（Arthur D. Little）：技术生命周期 × 竞争地位双维评估框架。 技术分引入/增长/成熟/衰退四阶段，结合团队/产品定位判断\"该采用、观望还是 弃用\"。适用于技术选型中的\"新技术评估\"场景。由 method-router 路由触发 （decide 类型 + 技术选型/新技术评估），或用户直接说\"ADL\"\"技术生命周期\" \"新技术要不要用\"时触发。与 Pugh 互补：ADL 先定生命周期阶段，Pugh 再 同阶段内量化对比。",
-          "path": "method-router/adl/SKILL.md"
+        "adl-matrix": {
+          "aliases": [
+            "矩阵",
+            "技术生命周期",
+            "竞争地位双维评估框架"
+          ]
         },
         "adr": {
-          "skill_name": "adr",
-          "description": "ADR 架构决策记录（Architecture Decision Record）：把重大决策的背景、选项、 结论、理由、后果固化为一页结构化记录，可检索、可追溯、可演进。适用于 架构选型、方案定案、规则变更等\"决定后需要沉淀\"的场景。由 method-router 路由触发（decide/design 链的输出收口），或用户直接说\"记录决策\"\"写 ADR\" \"决策归档\"时触发。与 Pugh/ADL/Design Thinking 搭配使用。",
-          "path": "method-router/adr/SKILL.md"
+          "aliases": [
+            "架构决策记录",
+            "把重大决策的背景",
+            "选项"
+          ]
         },
         "backward-planning": {
-          "skill_name": "backward-planning",
-          "description": "逆向规划：目标与现状差距过大时，从终态往前推里程碑到现状，生成路径步骤。当用户提到差距过大、从结果倒推、从终态反推、逆向规划或 backcasting 时使用。",
-          "path": "method-router/backward-planning/SKILL.md"
+          "aliases": [
+            "逆向规划",
+            "目标与现状差距过大时",
+            "从终态往前推里程碑到现状"
+          ]
         },
         "cynefin": {
-          "skill_name": "cynefin",
-          "description": "Cynefin 问题域分类框架。在执行任何方法论分析之前，先判断问题属于哪个域—— 简单(Clear)/繁杂(Complicated)/复杂(Complex)/混沌(Chaotic)/失序(Disorder)， 不同域适用完全不同的策略。作为 method-router 的元认知增强层，提升分类路由准确率。 触发关键词：复杂度判断、问题分类、cynefin、用哪个方法不确定、这类问题怎么解。",
-          "path": "method-router/cynefin/SKILL.md"
+          "aliases": [
+            "问题域分类框架",
+            "在执行任何方法论分析之前",
+            "先判断问题属于哪个域"
+          ]
         },
         "deep-analysis": {
-          "skill_name": "deep-analysis",
-          "description": "5W2H 深度根因分析：适用于有运行证据的技术故障及数据、指标异常，例如启动卡住、超时、间歇性故障或反复失败。核对证据对象与时序，区分事实和候选原因，设计可证伪实验，给出修复与验证方案。",
-          "path": "method-router/deep-analysis/SKILL.md"
+          "aliases": [
+            "深度根因分析",
+            "用于启动卡住",
+            "超时"
+          ]
         },
         "design-thinking": {
-          "skill_name": "design-thinking",
-          "description": "Design Thinking 设计思维：以用户为中心的 5 步设计流程（共情→定义→构思→ 原型→测试）。适用于新系统/新功能设计、产品方案设计、\"从零设计一个 X\"的 场景。由 method-router 路由触发（design 类型 + 新系统/新功能），或用户 直接说\"设计思维\"\"Design Thinking\"\"从用户角度设计\"时触发。 与 First Principles 互补：Design Thinking 用户驱动（外部验证）、 First Principles 原理驱动（内部推导）。",
-          "path": "method-router/design-thinking/SKILL.md"
+          "aliases": [
+            "设计思维",
+            "以用户为中心的",
+            "步设计流程"
+          ]
         },
         "discovery-sprint": {
-          "skill_name": "discovery-sprint",
-          "description": "Discovery Sprint 探索冲刺：把完全初始或几乎没有上下文、目标尚模糊的空白任务，经过问题框定、联网实践调研、结构化头脑风暴、证据化收敛，转成探索简报和首个可验证实验。当用户说‘从零开始’‘完全没思路’‘先调研’‘看看网上怎么做’‘参考行业实践’‘头脑风暴’，或只有粗糙想法且尚无明确问题、用户、约束或候选方案时使用。",
-          "path": "method-router/discovery-sprint/SKILL.md"
+          "aliases": [
+            "探索冲刺",
+            "目标尚模糊的空白任务",
+            "经过问题框定"
+          ]
         },
         "dmaic": {
-          "skill_name": "dmaic",
-          "description": "DMAIC 六西格玛改进循环：定义(Define)→测量(Measure)→分析(Analyze)→改进(Improve) →控制(Control)。适用于数据驱动的流程优化、质量改进、性能调优场景。比 PDCA 更量化 更工程化。触发关键词：DMAIC、六西格玛、数据驱动改进、流程优化、质量提升、 持续改进、基线测量。",
-          "path": "method-router/dmaic/SKILL.md"
+          "aliases": [
+            "六西格玛改进循环",
+            "定义",
+            "测量"
+          ]
         },
-        "eisenhower": {
-          "skill_name": "eisenhower-matrix",
-          "description": "Eisenhower 矩阵：按紧急度 × 重要度四象限分类任务——Do(紧急重要)/ Decide(重要不紧急)/Delegate(紧急不重要)/Delete(不紧急不重要)。 适用于任务优先级排序、Sprint 规划、bug 优先级决策、个人工作排期。 由 method-router 路由触发，或用户提到\"优先级\"\"先做哪个\"\"排个序\" \"Eisenhower\"\"四象限\"时触发。这是最轻量的方法论 Skill，< 30 秒出结果。",
-          "path": "method-router/eisenhower/SKILL.md"
+        "eisenhower-matrix": {
+          "aliases": [
+            "矩阵",
+            "按紧急度",
+            "重要度四象限分类任务"
+          ]
         },
         "first-principles": {
-          "skill_name": "first-principles",
-          "description": "第一性原理思维：将问题拆解到不可再分的基本真理/物理约束，抛弃类比和惯例， 从零重建解决方案。适用于架构重构、技术选型、性能极限优化、创新设计场景。 由 method-router 路由触发，或用户提到\"第一性原理\"\"从零思考\"\"first principles\" \"回归本质\"\"马斯克思维\"时触发。",
-          "path": "method-router/first-principles/SKILL.md"
+          "aliases": [
+            "第一性原理思维",
+            "物理约束",
+            "抛弃类比和惯例"
+          ]
         },
         "fmea": {
-          "skill_name": "fmea",
-          "description": "FMEA 失效模式与影响分析：对系统/流程的每个环节做系统性风险评估， 识别失效模式、失效影响、失效原因，用 S(严重度)×O(发生度)×D(检测度) 计算 RPN 并输出缓解行动。适用于上线前系统评估、架构审查、流程风险盘点。 由 method-router 路由触发（risk 类型 + 系统性评估），或用户直接说 \"FMEA\"、\"失效模式\"、\"系统性风险评估\"、\"全面盘风险\"时触发。 Pre-mortem 是方向性头脑风暴，FMEA 是逐环节结构化打分，二者互补不重复。",
-          "path": "method-router/fmea/SKILL.md"
+          "aliases": [
+            "失效模式与影响分析",
+            "对系统",
+            "识别失效模式"
+          ]
         },
-        "kpt": {
-          "skill_name": "kpt-review",
-          "description": "KPT 复盘（Keep/Problem/Try）：轻量高频复盘框架，三栏记录\"继续做什么/ 问题是什么/尝试做什么\"。适用于日T收盘复盘、内容运营复盘、每日/每周小结 等高频轻量场景。由 method-router 路由触发（report 类型 + 轻量复盘）， 或用户直接说\"复盘\"\"KPT\"\"今日小结\"\"这周怎么样\"时触发。 与 STAR（深度复盘）互补：KPT 高频轻量，STAR 低频深度。",
-          "path": "method-router/kpt/SKILL.md"
+        "kpt-review": {
+          "aliases": [
+            "复盘",
+            "轻量高频复盘框架",
+            "三栏记录"
+          ]
         },
         "management-collaboration": {
-          "skill_name": "management-collaboration",
-          "description": "管理与协作方法论。用于多 Agent 或多人任务中的角色分工、责任归属、任务委派、时间盒、阻塞升级、反馈闭环和复盘改进。当用户提到管理、协作、分工、委派、责任、协调、资源、排期、子 Agent、卡槽、DAG、有向无环图、依赖图、拓扑、关键路径或团队效率时使用；并行与依赖调度由 dependency-scheduling 承担；不替代项目自身的生命周期、授权和 Git 规则。",
-          "path": "method-router/management-collaboration/SKILL.md"
+          "aliases": [
+            "管理与协作方法论",
+            "用于多",
+            "或多人任务中的角色分工"
+          ]
         },
         "dependency-scheduling": {
-          "skill_name": "dependency-scheduling",
-          "description": "依赖与并行调度方法论。用有向无环图表达工作项的硬依赖，经五道隔离门禁决定哪些工作可以同时执行，并在完成、失败或边界变化时释放或冻结后继。当用户提到并行调度、子 Agent 卡槽、DAG、有向无环图、依赖图、依赖波次、拓扑、关键路径、WIP 或看板时使用；责任分工、任务卡和时间盒由 management-collaboration 负责，不替代项目自身的任务状态、授权和 Git 规则。",
-          "path": "method-router/dependency-scheduling/SKILL.md"
+          "aliases": [
+            "依赖与并行调度方法论",
+            "并在完成",
+            "当用户提到并行调度"
+          ]
         },
         "multidisciplinary-models": {
-          "skill_name": "multidisciplinary-models",
-          "description": "多元思维模型：为一个决定选择相关学科模型，标注解释范围、盲点、事实、推断与假设。",
-          "path": "method-router/multidisciplinary-models/SKILL.md"
+          "aliases": [
+            "多元思维模型",
+            "标出每个模型的解释范围",
+            "盲点"
+          ]
         },
         "mental-model-lattice": {
-          "skill_name": "mental-model-lattice",
-          "description": "思维模型格栅：将多个模型放在同一问题上交叉检查互补、冲突与共同盲点。",
-          "path": "method-router/mental-model-lattice/SKILL.md"
+          "aliases": [
+            "思维模型格栅",
+            "冲突与共同盲点"
+          ]
         },
         "inversion-thinking": {
-          "skill_name": "inversion-thinking",
-          "description": "逆向思考：从失败路径、最坏后果和预警信号反推决策约束。",
-          "path": "method-router/inversion-thinking/SKILL.md"
+          "aliases": [
+            "逆向思考",
+            "从失败路径",
+            "仅在用户明确要求逆向思考"
+          ]
         },
         "circle-of-competence": {
-          "skill_name": "circle-of-competence",
-          "description": "能力圈：区分已理解、部分理解与超出能力圈的事项，并设置外部验证。",
-          "path": "method-router/circle-of-competence/SKILL.md"
+          "aliases": [
+            "能力圈",
+            "区分已理解",
+            "并设置原始资料或专家验证"
+          ]
         },
         "margin-of-safety": {
-          "skill_name": "margin-of-safety",
-          "description": "安全边际：检查参数误差、下行损失、可逆性与缓冲，避免依赖单一预测。",
-          "path": "method-router/margin-of-safety/SKILL.md"
+          "aliases": [
+            "安全边际",
+            "检查参数误差",
+            "下行损失"
+          ]
         },
         "incentive-analysis": {
-          "skill_name": "incentive-analysis",
-          "description": "激励机制分析：检查参与者的报酬、权责、信息优势与代理问题。",
-          "path": "method-router/incentive-analysis/SKILL.md"
+          "aliases": [
+            "激励机制分析",
+            "检查参与者的报酬",
+            "权责"
+          ]
         },
         "psychological-misjudgment": {
-          "skill_name": "psychological-misjudgment",
-          "description": "心理误判检查：识别可能改变判断的认知偏差，并要求反方解释与反证。",
-          "path": "method-router/psychological-misjudgment/SKILL.md"
+          "aliases": [
+            "心理误判检查",
+            "并要求反方解释与反证",
+            "仅在用户明确要求心理误判"
+          ]
         },
         "checklist-patience": {
-          "skill_name": "checklist-patience",
-          "description": "检查清单与耐心等待：将证据门槛、复核日期与等待触发条件写成可执行清单。",
-          "path": "method-router/checklist-patience/SKILL.md"
+          "aliases": [
+            "检查清单与耐心等待",
+            "将证据门槛",
+            "复核日期"
+          ]
         },
         "mece": {
-          "skill_name": "mece",
-          "description": "MECE 结构化思维检查：验证分析维度是否相互独立(Mutually Exclusive)、完全穷尽 (Collectively Exhaustive)。作为分析质量闸门，在 5W2H/5Whys 等诊断 Skill 的 根因分类阶段介入，确保不遗漏、不重叠。触发关键词：维度完整吗、有没有遗漏、 MECE、分类检查、穷举验证。",
-          "path": "method-router/mece/SKILL.md"
+          "aliases": [
+            "结构化思维检查",
+            "验证分析维度是否相互独立",
+            "完全穷尽"
+          ]
         },
-        "ooda": {
-          "skill_name": "ooda-loop",
-          "description": "OODA Loop 快速闭环：观察(Observe)→判断(Orient)→决策(Decide)→行动(Act)。 适用于线上故障响应、紧急问题处理、需要快速迭代的不确定场景。单轮 < 1 分钟， 比 PDCA 更敏捷，比 5W2H 更轻量。触发关键词：线上故障、挂了、紧急、马上、 快看看、OODA、快速响应、应急。",
-          "path": "method-router/ooda/SKILL.md"
+        "ooda-loop": {
+          "aliases": [
+            "快速闭环",
+            "观察",
+            "判断"
+          ]
         },
         "pdca-tuning": {
-          "skill_name": "pdca-tuning",
-          "description": "PDCA 戴明环持续改进：根因不明时单点探索；方案明确时支持快步整体联调，整体实现后完整测试、记录卡点、修复复测并回归。",
-          "path": "method-router/pdca-tuning/SKILL.md"
+          "aliases": [
+            "戴明环持续改进方法论",
+            "当用户要求进行系统性调优",
+            "引导用户通过"
+          ]
         },
         "pre-mortem": {
-          "skill_name": "pre-mortem",
-          "description": "Pre-mortem 事前验尸：在变更执行前假想\"项目/功能已经失败\"，反向推导所有可能的失败原因， 按概率×影响排序，输出风险清单和缓解措施。适用于代码变更、架构调整、上线前的风险审查。 由 method-router 路由触发，或用户直接说\"能上线吗\"\"有什么风险\"\"pre-mortem\"\"事前验尸\" \"万一失败了\"\"帮我找风险点\"时触发。",
-          "path": "method-router/pre-mortem/SKILL.md"
+          "aliases": [
+            "事前验尸",
+            "在变更执行前假想",
+            "项目"
+          ]
         },
-        "pugh": {
-          "skill_name": "pugh-matrix",
-          "description": "Pugh 决策矩阵：多方案量化对比（加权评分）。以基准方案为参照，对每个方案按 多个加权标准逐项打分，输出可排序的量化结论。适用于技术选型、方案对比、 供应商评估等\"2 个以上方案选 1\"的场景。由 method-router 路由触发 （decide 类型 + 多方案对比），或用户直接说\"方案对比\"\"哪个方案好\" \"Pugh 矩阵\"\"决策矩阵\"时触发。与 ADR 搭配使用（Pugh 出结论 → ADR 落记录）。",
-          "path": "method-router/pugh/SKILL.md"
+        "pugh-matrix": {
+          "aliases": [
+            "决策矩阵",
+            "多方案量化对比",
+            "加权评分"
+          ]
         },
         "rice": {
-          "skill_name": "rice",
-          "description": "RICE 评分：需求/功能优先级量化排序。用 Reach(影响人数)×Impact(影响度)× Confidence(置信度)÷Effort(成本) 计算单一分数排序。适用于需求列表排序、 功能 backlog 优先级、待办排期等\"多个候选排先后\"的场景。由 method-router 路由触发（decide 类型 + 优先级排序，与 Eisenhower 互补：RICE 量化打分、 Eisenhower 定性分象限），或用户直接说\"排优先级\"\"RICE\"\"需求排序\"时触发。",
-          "path": "method-router/rice/SKILL.md"
+          "aliases": [
+            "评分",
+            "需求",
+            "功能优先级量化排序"
+          ]
         },
         "scqa": {
-          "skill_name": "scqa",
-          "description": "SCQA 叙事框架：将所有分析/审查/诊断输出统一格式化为情境(Situation)→冲突(Complication) →问题(Question)→答案(Answer)的金字塔结构。作为 method-router 的输出层 Skill， 自动衔接上游分析结果。也适用于用户直接要求\"写报告\"\"格式化输出\"\"用 SCQA 模板\"时触发。",
-          "path": "method-router/scqa/SKILL.md"
+          "aliases": [
+            "叙事框架",
+            "将所有分析",
+            "审查"
+          ]
         },
         "token-management": {
-          "skill_name": "token-management",
-          "description": "制定和调整大模型 Token 用量、套餐额度和费用预算，兼顾任务耗时与验收质量。适用于 Token 管理、额度分配、免费与套餐优先、按量兜底、模型成本与返工对比。",
-          "path": "method-router/token-management/SKILL.md"
+          "aliases": [
+            "制定和调整大模型",
+            "用量",
+            "套餐额度和费用预算"
+          ]
         },
         "star": {
-          "skill_name": "star",
-          "description": "STAR 结构化叙事：情境(Situation)→任务(Task)→行动(Action)→结果(Result)。 适用于复盘总结、面试回答、周报/月报、项目汇报、事故报告。 由 method-router 在 report 类场景下路由触发，或用户提到\"复盘\"\"总结\" \"STAR\"\"写周报\"\"面试准备\"时触发。最轻量的输出框架，< 2 分钟生成。",
-          "path": "method-router/star/SKILL.md"
+          "aliases": [
+            "结构化叙事",
+            "情境",
+            "任务"
+          ]
         },
         "fishbone": {
-          "skill_name": "fishbone",
-          "description": "鱼骨图（Ishikawa）：按 6M 维度穷举再收敛，多因素根因分析，与 5Whys 互补",
-          "path": "method-router/fishbone/SKILL.md"
+          "aliases": [
+            "鱼骨图",
+            "多因素根因分析",
+            "维度穷举再收敛主因"
+          ]
         },
         "second-order": {
-          "skill_name": "second-order",
-          "description": "二阶思考（Second-Order）：后果链推演 + 10/10/10 视角，与 Pre-mortem 互补",
-          "path": "method-router/second-order/SKILL.md"
+          "aliases": [
+            "二阶思考",
+            "决策后果链推演",
+            "一阶"
+          ]
         },
         "impact-effort": {
-          "skill_name": "impact-effort",
-          "description": "影响×努力矩阵（Impact/Effort）：四象限快筛，RICE 与 Eisenhower 之间的轻量漏斗",
-          "path": "method-router/impact-effort/SKILL.md"
+          "aliases": [
+            "影响",
+            "努力矩阵",
+            "四象限快速排序"
+          ]
         },
         "six-hats": {
-          "skill_name": "six-hats",
-          "description": "六顶思考帽（Six Hats）：六视角结构化讨论，防偏执争论",
-          "path": "method-router/six-hats/SKILL.md"
+          "aliases": [
+            "六顶思考帽",
+            "结构化讨论评审",
+            "用户说"
+          ]
         },
         "pareto": {
-          "skill_name": "pareto",
-          "description": "帕累托（80/20）：取累计 80% 头部因素聚焦，超轻量",
-          "path": "method-router/pareto/SKILL.md"
+          "aliases": [
+            "帕累托",
+            "按影响排序取累计",
+            "头部因素"
+          ]
         },
         "smart": {
-          "skill_name": "smart",
-          "description": "SMART：目标五要素校验，OKR 的校验层",
-          "path": "method-router/smart/SKILL.md"
+          "aliases": [
+            "目标五要素校验",
+            "具体",
+            "可测"
+          ]
         },
         "okr": {
-          "skill_name": "okr",
-          "description": "OKR：目标-关键结果框架，定期评分复盘",
-          "path": "method-router/okr/SKILL.md"
+          "aliases": [
+            "目标",
+            "关键结果",
+            "用户说"
+          ]
         },
         "sbi": {
-          "skill_name": "sbi",
-          "description": "SBI（情境-行为-影响）：结构化反馈，给他人提改进",
-          "path": "method-router/sbi/SKILL.md"
+          "aliases": [
+            "反馈",
+            "情境",
+            "行为"
+          ]
         },
         "jtbd": {
-          "skill_name": "jtbd",
-          "description": "JTBD：用户任务洞察，Design Thinking 的前置 lens",
-          "path": "method-router/jtbd/SKILL.md"
+          "aliases": [
+            "用户雇佣产品完成任务",
+            "反推需求",
+            "用户说"
+          ]
         },
         "scamper": {
-          "skill_name": "scamper",
-          "description": "SCAMPER：七问改造存量方案，创新点子生成",
-          "path": "method-router/scamper/SKILL.md"
+          "aliases": [
+            "改造法",
+            "替代",
+            "组合"
+          ]
         },
         "scenario-planning": {
-          "skill_name": "scenario-planning",
-          "description": "情景规划（Scenario）：多剧本预案，应对中长期不确定性",
-          "path": "method-router/scenario-planning/SKILL.md"
+          "aliases": [
+            "情景规划",
+            "关键变量组合设计",
+            "未来剧本"
+          ]
         },
         "kano": {
-          "skill_name": "kano",
-          "description": "Kano：需求特性分类，指导必须做/性价比做/后置做",
-          "path": "method-router/kano/SKILL.md"
+          "aliases": [
+            "模型",
+            "双问法把需求分基本型",
+            "期望型"
+          ]
         },
         "sipoc": {
-          "skill_name": "sipoc",
-          "description": "SIPOC：流程边界一页图，改进类任务第一步",
-          "path": "method-router/sipoc/SKILL.md"
+          "aliases": [
+            "画出供应商",
+            "输入",
+            "过程"
+          ]
         },
         "feynman": {
-          "skill_name": "feynman",
-          "description": "费曼技巧：讲给小白听验证理解，学习/面试自检",
-          "path": "method-router/feynman/SKILL.md"
+          "aliases": [
+            "费曼技巧",
+            "用大白话讲给外行听",
+            "卡壳处即知识漏洞"
+          ]
         },
         "benchmarking": {
-          "skill_name": "benchmarking",
-          "description": "对标分析（Benchmarking）：可比指标量化差距",
-          "path": "method-router/benchmarking/SKILL.md"
+          "aliases": [
+            "对标分析",
+            "选可比标杆量化差距",
+            "定追赶目标"
+          ]
         },
         "fta": {
-          "skill_name": "fta",
-          "description": "故障树（FTA）：自上而下失效逻辑，FMEA 深度补充",
-          "path": "method-router/fta/SKILL.md"
+          "aliases": [
+            "故障树",
+            "顶事件",
+            "逻辑门"
+          ]
         },
         "gtd": {
-          "skill_name": "gtd",
-          "description": "GTD：收集-理清-组织-回顾-执行，个人任务管理",
-          "path": "method-router/gtd/SKILL.md"
+          "aliases": [
+            "收集",
+            "理清",
+            "组织"
+          ]
         },
         "double-loop": {
-          "skill_name": "double-loop",
-          "description": "双环学习：改行为+改规则假设，防重复犯错",
-          "path": "method-router/double-loop/SKILL.md"
+          "aliases": [
+            "双环学习",
+            "单环改行为",
+            "双环追问规则"
+          ]
         },
         "acceptance-upfront": {
-          "skill_name": "acceptance-upfront",
-          "description": "跨领域交付的验收前置方法。用户要求实施或制作产物，并希望先定验收标准、交付前自己验一遍、减少反复返工，或指定 ATDD 时使用；适用于软件、文档、数据和设计。沿用现有验收流程，按同一组通过条件实际验证。",
-          "path": "method-router/acceptance-upfront/SKILL.md"
+          "aliases": [
+            "跨领域交付的验收前置方法",
+            "用户要求实施或制作产物",
+            "并希望先定验收标准"
+          ]
         },
         "evidence-driven-dev": {
-          "skill_name": "evidence-driven-dev",
-          "description": "证据驱动开发方法论:黑盒抓问题、白盒定根因、TDD 固修复、评审工程防回退、独立复核防自欺、证据链贯穿。适用于交易系统/长期演化项目及桌面、前端应用的实机验收、测试、审计与修复全流程。由 method-router 路由触发,或用户直接说\"证据驱动开发\"\"全面测试\"\"实机验收\"\"实机验证\"\"上机验收\"\"审计系统符合性\"\"独立复核\"\"先测后修\"时触发;仅说\"方法论\"不触发。与 project-reviewer 互补。",
-          "path": "method-router/evidence-driven-dev/SKILL.md"
+          "aliases": [
+            "证据驱动开发方法论",
+            "黑盒抓问题",
+            "白盒定根因"
+          ]
         }
-      }
+      },
+      "boundary": "任务推进方法的分析与决策；专业工具走 independent-tools，任务数据操作走 management"
     },
     "orchestration": {
       "display_name": "编排",
@@ -606,16 +795,21 @@
       "routing_source": "orchestration/references/orchestration-mapping.yaml",
       "skills": {
         "auto-code-generator": {
-          "skill_name": "auto-code-generator",
-          "description": "规格驱动的自动代码实施编排器。用户提到“自动生成代码”“全流程实施”“一键实施变更” “按 spec 实施”“自动化开发管线”或希望从需求持续推进到验证、归档时使用；用户明确要求 “推送分支”“开 PR”“盯着评审修到过”时，在独立交付授权下继续到 fork PR 交付与评审戴明环修复。 先识别项目已有的生命周期所有者和风险档位；有 OpenSpec、QEDA 或其他权威流程时服从其实时状态与指令， 只提供场景组内 TDD、按场景组粒度调度、安全并行、审查和验证等阶段内能力，不建立第二套流程、 状态账本或 Git 授权。",
-          "path": "orchestration/auto-code-generator/SKILL.md"
+          "aliases": [
+            "用户提到",
+            "自动生成代码",
+            "全流程实施"
+          ]
         },
         "code-review-before-commit": {
-          "skill_name": "code-review-before-commit",
-          "description": "提交代码前的审查选择闸门。用户请求 commit 且未明确审查模式时，只询问一次“1. 快速 / 2. 不做 / 3. 全量”；不得自动开启代码审查。快速模式执行单轮聚焦审查，不做模式跳过审查，全量模式执行最多 5 轮证据驱动的审查修复与增量复审闭环。",
-          "path": "orchestration/code-review-before-commit/SKILL.md"
+          "aliases": [
+            "提交代码前的审查选择闸门",
+            "用户请求",
+            "且未明确审查模式时"
+          ]
         }
-      }
+      },
+      "boundary": "规格驱动的实施编排与 Git 交付"
     },
     "management": {
       "display_name": "管理",
@@ -646,26 +840,35 @@
       "routing_source": "management/references/management-mapping.yaml",
       "skills": {
         "dida-task-manager": {
-          "skill_name": "dida-task-manager",
-          "description": "管理绑定到当前项目的滴答清单：读取、巡检、整理少量里程碑任务，并在明确授权时执行更新。用户提到滴答清单、TickTick、项目任务同步、定时巡检或清单整理时使用。",
-          "path": "management/dida-task-manager/SKILL.md"
+          "aliases": [
+            "读取",
+            "巡检",
+            "整理少量里程碑任务"
+          ]
         },
         "gantt-chart": {
-          "skill_name": "gantt-chart",
-          "description": "把任务、issue 或项目线渲染成终端甘特图并标注分组与完成状态。用 termaid 渲染 Mermaid gantt 源码，输出纯文本字符图；用于任务时间线、进度可视化、排期图、各组进度查看。只做呈现，不修改任务数据。",
-          "path": "management/gantt-chart/SKILL.md"
+          "aliases": [
+            "把任务",
+            "用户要求甘特图",
+            "任务时间线"
+          ]
         },
         "workspace-organizer": {
-          "skill_name": "workspace-organizer",
-          "description": "整理 Windows 桌面图标、桌面文件和指定文件夹，整理 Chrome 或 Edge 收藏夹，或从书签 HTML 生成可导入的整理版。支持按用途排布图标、带编号的分类目录、预览确认和按批次撤销。用户要求整理桌面、整理下载或项目目录、为分类文件夹统一编号、整理或导出浏览器收藏夹时使用。",
-          "path": "management/workspace-organizer/SKILL.md"
+          "aliases": [
+            "整理",
+            "桌面图标",
+            "桌面文件和指定文件夹"
+          ]
         },
         "disk-space-manager": {
-          "skill_name": "disk-space-manager",
-          "description": "盘点、清理、去重和跨盘转移本机存储空间，处理缓存与构建产物、回收站、重复文件、目录联接这些容易误删的对象。用户提到系统盘或 C 盘满了、空间不足、哪个目录最占地方、清理缓存或构建产物、清空回收站、机械盘与固态盘之间搬大文件、重复文件去重、把 target 或 node_modules 挪到别的盘、归档虚拟机和安装包时使用；用户只说「整理一下磁盘」「看看硬盘被什么占了」时也要使用。",
-          "path": "management/disk-space-manager/SKILL.md"
+          "aliases": [
+            "盘点",
+            "清理",
+            "处理缓存与构建产物"
+          ]
         }
-      }
+      },
+      "boundary": "任务、数字资料与磁盘空间的管理操作；方法论走 method-router"
     }
   },
   "authority_scope": "repository_registry_and_paths"

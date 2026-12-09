@@ -7,7 +7,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 ## 概述
 
-客户端沿「根注册表 → 领域 → 叶子」这条链发现 Skill。根注册表 `skill-domain-mapping.yaml` 记录领域、规范 `skill_name`、描述和仓库相对路径；各领域的意图映射决定域内请求交给哪个叶子；README 的领域表与计数句、架构图上的数字都从注册表派生。这条链上任何一环没跟上，后果都是静默的：文件在仓库里，客户端却路由不到它；或者发布目录里多出一个没人登记的 `SKILL.md`。本 Skill 让每次结构变更把整条链走完，并用一条命令证明它一致。
+客户端沿「根注册表 → 领域 → 叶子」这条链发现 Skill。根注册表 `skill-domain-mapping.yaml` 记录领域、`boundary`、`intents` 与叶子 `aliases`；叶子描述与路径由 frontmatter 与命名约定承载各领域的意图映射决定域内请求交给哪个叶子；README 的领域表与计数句、架构图上的数字都从注册表派生。这条链上任何一环没跟上，后果都是静默的：文件在仓库里，客户端却路由不到它；或者发布目录里多出一个没人登记的 `SKILL.md`。本 Skill 让每次结构变更把整条链走完，并用一条命令证明它一致。
 
 | 相邻 Skill | 分工 |
 |-----------|------|
@@ -45,7 +45,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 | 环节 | 位置 | 何时改 |
 |------|------|------|
-| 根注册表 | `skill-domain-mapping.yaml` 的 `domains.<领域>.skills` | 总是。条目含 `skill_name`、`description`、`path` 三项 |
+| 根注册表 | `skill-domain-mapping.yaml` 的 `domains.<领域>` | 总是。领域含 `boundary`、`intents`；叶子条目只含 `aliases` |
 | 域意图映射 | 注册表里该领域的 `routing_source` | 域内意图路由变化时；只引用 `skill_name`，不写路径 |
 | 领域入口 | `<领域>/SKILL.md` | 路由写在入口文档里的领域，或领域的职责描述变化时 |
 | README | `README.md` 的两个生成区 | 总是，由 `--write` 写入 |
@@ -63,7 +63,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 ### 新增 Skill
 
 1. 确认 Skill 已放在职责匹配的领域下，路径为 `<领域>/<skill>/SKILL.md`。
-2. 在根注册表该领域的 `skills` 下加一项，`path` 写 `<领域>/<skill>/SKILL.md`。本仓对新登记的 Skill 约定目录名、`skill_name`、frontmatter 的 `name` 三者相同，两处 `description` 写成同一文本。测试只强制 `skill_name` 等于 frontmatter 的 `name`，其余几项靠登记时遵守。
+2. 在根注册表该领域的 `skills` 下加一项，只写 `aliases`（从 frontmatter 描述提取的 2-3 个中文短词）。目录名与 frontmatter 的 `name` 必须一致，路径由 `<领域>/<skill>/SKILL.md` 约定推导，不在注册表重复。
 3. 域内需要按意图区分它时，按上一节的写法更新域意图映射。
 4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README。
 5. 更新架构图：「领域到 Skill」页在该领域容器里加一个叶子方框，容器标题的计数加一；「领域总览」页该领域卡片的子 Skill 数加一，注册表卡片的总数加一。容器放不下时调高度，并给下方的容器让位。按 README「架构图」一节的命令重新导出两张 PNG。
@@ -108,6 +108,7 @@ python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests
 | 条目与磁盘一致 | `--with-tests` 里的 `tests.test_skill_repository_layout` 与 `tests.test_additional_skill_domains`：登记路径指向的文件存在且带 `name`，`skill_name` 等于 frontmatter 的 `name`，域映射的叶子集合与注册表一致，发布目录里没有未登记的 `SKILL.md` |
 | README 与架构图计数 | `--check` 重新生成后比对 README 的两个生成区，并核对架构图里的领域数、Skill 总数、各领域的子 Skill 数，以及「领域到 Skill」页每个容器里实际画出的叶子方框数 |
 | 文件末尾换行 | `--check` 检查注册表与各域映射文件 |
+| 上下文体积预算 | `--check` 的 `budget_drift` 按 `BUDGET` 检查注册表、域路由层与叶子正文；超限走 `LEAF_BUDGET_EXEMPT` 棘轮豁免 |
 | 测试套件 | `--with-tests` 逐条运行 `scripts/registry_view.py` 里 `TEST_COMMANDS` 列出的全部套件，任一失败、无法启动或超过 10 分钟未结束都以非零状态退出 |
 
 两项不由这条命令保证，别当成已经检查过：

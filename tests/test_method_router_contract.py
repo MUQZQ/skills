@@ -353,10 +353,9 @@ class MethodRouterContractTest(unittest.TestCase):
         root_mapping = json.loads(
             (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
         )
-        registered = {
-            entry["skill_name"]
-            for entry in root_mapping["domains"]["method-router"]["skills"].values()
-        }
+        registered = set(
+            root_mapping["domains"]["method-router"]["skills"]
+        )
         registry_text = self.mapping.split("\nskill_registry:\n", 1)[1].split(
             "\ncomposition_rules:\n", 1
         )[0]
@@ -379,10 +378,7 @@ class MethodRouterContractTest(unittest.TestCase):
         )
         for name, _, _ in LEAF_SKILLS:
             with self.subTest(skill=name):
-                entry = skills[name]
-                self.assertEqual(name, entry["skill_name"])
-                self.assertEqual(f"method-router/{name}/SKILL.md", entry["path"])
-                skill_path = ROOT / entry["path"]
+                skill_path = ROOT / "method-router" / name / "SKILL.md"
                 self.assertTrue(skill_path.is_file())
                 self.assertIn(f"name: {name}", skill_path.read_text(encoding="utf-8"))
                 evals_path = skill_path.parent / "evals" / "evals.json"

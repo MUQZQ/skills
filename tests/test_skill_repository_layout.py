@@ -60,15 +60,17 @@ def load_registry_view():
 
 def copy_repository_inputs(view, root: Path) -> None:
     """把校验会读到的几个文件按原样复制到临时目录，注册表和 README 除外。"""
-    for relative in (
+    relatives = [
         view.METHOD_SKILL,
         view.DIAGRAM_NAME,
-        *(
-            config["routing_source"]
-            for config in ROOT_MAPPING_DATA["domains"].values()
-            if config["routing_source"].endswith("mapping.yaml")
-        ),
-    ):
+    ]
+    for config in ROOT_MAPPING_DATA["domains"].values():
+        relatives.append(config["entry_path"])
+        if config["routing_source"].endswith("mapping.yaml"):
+            relatives.append(config["routing_source"])
+        for leaf in config["skills"]:
+            relatives.append(f"{config['entry_path'].split('/', 1)[0]}/{leaf}/SKILL.md")
+    for relative in relatives:
         (root / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, root / relative)
 
@@ -160,10 +162,9 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         for domain, children in DOMAIN_CHILDREN.items():
             for child in children:
                 with self.subTest(domain=domain, child=child):
-                    self.assertEqual(
-                        f"{domain}/{child}/SKILL.md",
-                        registry["domains"][domain]["skills"][child]["path"],
-                    )
+                    # 叶子路径由 <领域>/<叶子>/SKILL.md 约定推导，注册表不再保存 path
+                    skill_path = ROOT / domain / child / "SKILL.md"
+                    self.assertTrue(skill_path.is_file())
 
         for relative_path in (
             "design/references/design-mapping.yaml",
@@ -217,9 +218,9 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
     def test_published_trees_contain_only_registered_skill_entries(self) -> None:
         expected = {ROOT / domain / "SKILL.md" for domain in ROOT_SKILLS}
         expected.update(
-            ROOT / entry["path"]
-            for domain in ROOT_MAPPING_DATA["domains"].values()
-            for entry in domain["skills"].values()
+            ROOT / domain_name / leaf / "SKILL.md"
+            for domain_name, config in ROOT_MAPPING_DATA["domains"].items()
+            for leaf in config["skills"]
         )
         actual = {
             path for domain in ROOT_SKILLS for path in (ROOT / domain).rglob("SKILL.md")
@@ -272,7 +273,7 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             for directory_name in children:
                 with self.subTest(domain=domain, skill=directory_name):
                     skill = mapping["domains"][domain]["skills"][directory_name]
-                    skill_path = ROOT / skill["path"]
+                    skill_path = ROOT / domain / directory_name / "SKILL.md"
                     self.assertTrue(skill_path.read_bytes().startswith(b"---"))
                     frontmatter_name = re.search(
                         r"(?m)^name:\s*([^\r\n]+)",
@@ -280,23 +281,16 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
                     )
                     self.assertIsNotNone(frontmatter_name)
                     self.assertEqual(
-                        skill["skill_name"], frontmatter_name.group(1).strip()
+                        directory_name, frontmatter_name.group(1).strip()
                     )
-                    self.assertTrue(skill["skill_name"].strip())
-                    self.assertTrue(skill["description"].strip())
-                    self.assertNotIn(skill["description"].strip(), {">", "|"})
-                    self.assertEqual(
-                        f"{domain}/{directory_name}/SKILL.md",
-                        skill["path"],
-                    )
-                    registered_names.append(skill["skill_name"])
+                    registered_names.append(directory_name)
         self.assertEqual(len(registered_names), len(set(registered_names)))
 
     def test_method_router_supports_blank_slate_discovery(self) -> None:
         method_skills = ROOT_MAPPING_DATA["domains"]["method-router"]["skills"]
         self.assertIn("discovery-sprint", method_skills)
 
-        skill_path = ROOT / method_skills["discovery-sprint"]["path"]
+        skill_path = ROOT / "method-router" / "discovery-sprint" / "SKILL.md"
         skill_text = skill_path.read_text(encoding="utf-8")
         for required_text in (
             "完全初始",
@@ -318,7 +312,7 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         literary_skills = ROOT_MAPPING_DATA["domains"]["literary-creation"]["skills"]
         self.assertIn("novel-topic-discovery", literary_skills)
 
-        skill_path = ROOT / literary_skills["novel-topic-discovery"]["path"]
+        skill_path = ROOT / "literary-creation" / "novel-topic-discovery" / "SKILL.md"
         skill_text = skill_path.read_text(encoding="utf-8")
         for required_text in (
             "10—15个",
@@ -749,6 +743,35 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             subprocess, "run", side_effect=FileNotFoundError(2, "找不到 git", "git")
         ):
             self.assertIsNone(view.tracked_test_targets(ROOT))
+
+    def test_root_registry_omits_leaf_metadata_owned_by_frontmatter(self) -> None:
+        """叶子描述与路径只属于 frontmatter 和命名约定，注册表不重复保存。"""
+        for domain, config in ROOT_MAPPING_DATA["domains"].items():
+            for leaf, body in (config.get("skills") or {}).items():
+                with self.subTest(domain=domain, skill=leaf):
+                    self.assertEqual(set(body), {"aliases"})
+        self.assertNotIn("skill_name", ROOT_MAPPING_DATA["domains"]["method-router"]["skills"]["scqa"])
+
+    def test_root_registry_declares_domain_boundary(self) -> None:
+        """每个领域都要有一句职责边界，消解 management 与 method-router 这类相邻域歧义。"""
+        for domain, config in ROOT_MAPPING_DATA["domains"].items():
+            with self.subTest(domain=domain):
+                boundary = config.get("boundary")
+                self.assertIsInstance(boundary, str)
+                self.assertTrue(boundary.strip())
+
+    def test_registry_and_skill_body_stay_within_context_budget(self) -> None:
+        """上下文体积预算防回弹：注册表、领域入口与叶子正文不得超过约定上限。"""
+        import importlib.util
+
+        view_path = (
+            ROOT / "meta-skills" / "skill-registry" / "scripts" / "registry_view.py"
+        )
+        spec = importlib.util.spec_from_file_location("registry_view", view_path)
+        view = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(view)
+        drift = view.budget_drift(ROOT, ROOT_MAPPING_DATA)
+        self.assertEqual(drift, [], "超出上下文体积预算：\n" + "\n".join(drift))
 
     def test_code_review_routes_design_documents_through_design_domain(self) -> None:
         review = (ROOT / "code-review" / "SKILL.md").read_text(encoding="utf-8")

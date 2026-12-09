@@ -433,13 +433,13 @@ route_log:
 
 | 块 | 框架 |
 |---|---|
-| **问题分析** diagnose | 5whys（五个为什么）· deep-analysis（5W2H 深度分析）· mece（MECE 穷尽检查）· fishbone（鱼骨图）· ooda（OODA 快速闭环） |
+| **问题分析** diagnose | 5whys（五个为什么）· deep-analysis（5W2H 深度分析）· mece（MECE 穷尽检查）· fishbone（鱼骨图）· ooda-loop（OODA 快速闭环） |
 | **目标管理** goal | okr（目标与关键结果）· smart（SMART 目标校验）· backward-planning（逆向规划） |
-| **决策评估** decide | eisenhower（艾森豪威尔矩阵）· rice（RICE 评分）· impact-effort（影响×努力矩阵）· pugh（普氏决策矩阵）· adl（ADL 生命周期矩阵）· second-order（二阶思考）· adr（架构决策记录）· multidisciplinary-models（多元思维模型）· mental-model-lattice（思维模型格栅）· inversion-thinking（逆向思考）· circle-of-competence（能力圈）· margin-of-safety（安全边际）· incentive-analysis（激励机制分析）· psychological-misjudgment（心理误判检查）· checklist-patience（检查清单与耐心等待） |
+| **决策评估** decide | eisenhower-matrix（艾森豪威尔矩阵）· rice（RICE 评分）· impact-effort（影响×努力矩阵）· pugh-matrix（普氏决策矩阵）· adl-matrix（ADL 生命周期矩阵）· second-order（二阶思考）· adr（架构决策记录）· multidisciplinary-models（多元思维模型）· mental-model-lattice（思维模型格栅）· inversion-thinking（逆向思考）· circle-of-competence（能力圈）· margin-of-safety（安全边际）· incentive-analysis（激励机制分析）· psychological-misjudgment（心理误判检查）· checklist-patience（检查清单与耐心等待） |
 | **设计创新** design | discovery-sprint（探索冲刺）· design-thinking（设计思维）· first-principles（第一性原理）· jtbd（用户任务洞察）· scamper（SCAMPER 改造法）· kano（KANO 需求分类） |
 | **流程改进** improve | 验收前置 · pdca（戴明环）· dmaic（六西格玛）· pareto（帕累托 80/20）· sipoc（SIPOC 流程边界）· benchmarking（对标分析） |
 | **风险管理** risk | pre-mortem（事前验尸）· fmea（失效模式分析）· fta（故障树分析）· scenario-planning（情景规划） |
-| **汇报与反馈** report | scqa（金字塔叙事）· star（STAR 叙事）· kpt（KPT 复盘）· a3（一页纸报告）· sbi（SBI 反馈）· double-loop（双环学习） |
+| **汇报与反馈** report | scqa（金字塔叙事）· star（STAR 叙事）· kpt-review（KPT 复盘）· a3-report（一页纸报告）· sbi（SBI 反馈）· double-loop（双环学习） |
 | **协作管理** manage | management-collaboration（管理与协作）· dependency-scheduling（依赖与并行调度）· six-hats（六顶思考帽）· gtd（GTD 任务管理）· token-management（Token 管理） |
 | **学习验证** learning | feynman（费曼技巧） |
 | **元认知** meta | cynefin（问题域分类） |
@@ -455,9 +455,9 @@ route_log:
 | `scqa/SKILL.md` | SCQA 叙事框架 |
 | `pre-mortem/SKILL.md` | Pre-mortem 事前验尸 |
 | `cynefin/SKILL.md` | Cynefin 问题域分类 |
-| `ooda/SKILL.md` | OODA 快速闭环 |
+| `ooda-loop/SKILL.md` | OODA 快速闭环 |
 | `first-principles/SKILL.md` | First Principles 第一性原理 |
-| `eisenhower/SKILL.md` | Eisenhower 优先级矩阵 |
+| `eisenhower-matrix/SKILL.md` | Eisenhower 优先级矩阵 |
 | `mece/SKILL.md` | MECE 结构化穷举检查 |
 | `dmaic/SKILL.md` | DMAIC 六西格玛改进 |
 | `fmea/SKILL.md` | FMEA 失效模式分析 |

@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -93,8 +94,9 @@ class ReviewChoiceGateTests(unittest.TestCase):
 
         self.assertIn("skill-domain-mapping.yaml", policy)
         self.assertNotIn("1. 快速 / 2. 不做 / 3. 全量", policy)
-        self.assertEqual(target["path"], "orchestration/code-review-before-commit/SKILL.md")
-        self.assertTrue((REPOSITORY_ROOT / target["path"]).is_file())
+        # 叶子路径由 <领域>/<叶子>/SKILL.md 约定推导，注册表不再保存 path
+        target_path = REPOSITORY_ROOT / "orchestration" / route["skill_name"] / "SKILL.md"
+        self.assertTrue(target_path.is_file())
 
     def test_completion_precedes_commit_eligibility(self) -> None:
         workflow = (ORCHESTRATION_ROOT / "code-review-before-commit" / "SKILL.md").read_text(
@@ -124,9 +126,11 @@ class ReviewChoiceGateTests(unittest.TestCase):
         registry = json.loads(
             (REPOSITORY_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
         )
-        description = registry["domains"]["orchestration"]["skills"]["code-review-before-commit"][
-            "description"
-        ]
+        # description 只存在于叶子 frontmatter，注册表不重复保存
+        skill_text = (REPOSITORY_ROOT / "orchestration" / "code-review-before-commit" / "SKILL.md").read_text(encoding="utf-8")
+        frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)
+        self.assertIsNotNone(frontmatter)
+        description = frontmatter.group(1)
 
         self.assertIn("只询问一次", description)
         self.assertIn("1. 快速 / 2. 不做 / 3. 全量", description)

@@ -34,6 +34,28 @@ END_TEMPLATE = "<!-- END GENERATED {name} -->"
 DOMAINS_REGION = "registry_view:domains"
 COUNTS_REGION = "registry_view:counts"
 
+BUDGET = {
+    "registry_bytes": 30000,
+    "domain_route_bytes": 60000,  # 防回弹基线=当前最大值(method-router)；拆分后再收紧
+    "leaf_skill_bytes": 12500,  # 棘轮基线=当前最大合规叶子；拆分大叶子后再收紧
+}
+# 历史超限叶子的棘轮豁免：只防新增，不阻塞存量；瘦身或拆分后从名单移除。
+LEAF_BUDGET_EXEMPT = {
+    "coding-standards/refactor-tdd",
+    "code-review/code-smells",
+    "code-review/solid-principles",
+    "design/drawio-skill",
+    "design/ui-ux-pro-max",
+    "independent-tools/branch-manager",
+    "independent-tools/obs-window-recording",
+    "independent-tools/playwright-testing",
+    "management/disk-space-manager",
+    "meta-skills/agents-sync",
+    "meta-skills/skill-creator",
+    "method-router/pdca-tuning",
+    "orchestration/auto-code-generator",
+}
+
 CARD_KEY = re.compile(r"<b>([a-z0-9-]+)</b>")
 CARD_COUNT = re.compile(r"(\d+) 个子 Skill")
 SECTION_TITLE = re.compile(r"([a-z][a-z0-9-]*)\s*·\s*(\d+)\s*$")
@@ -282,6 +304,41 @@ def newline_drift(root: Path, registry: dict) -> list[str]:
     ]
 
 
+def budget_drift(root: Path, registry: dict) -> list[str]:
+    """上下文体积预算：常驻层与路由层不得回弹膨胀。"""
+    drift: list[str] = []
+    registry_path = root / REGISTRY_NAME
+    size = registry_path.stat().st_size
+    if size > BUDGET["registry_bytes"]:
+        drift.append(
+            f"根注册表 {size} 字节，超过预算 {BUDGET['registry_bytes']} 字节"
+        )
+    for name, config in registry["domains"].items():
+        # 路由层 = 领域入口 + 路由源；入口即路由的域只算一次。
+        route_paths = [config["entry_path"]]
+        routing_source = config["routing_source"]
+        if routing_source != config["entry_path"]:
+            route_paths.append(routing_source)
+        route_size = sum((root / path).stat().st_size for path in route_paths)
+        if route_size > BUDGET["domain_route_bytes"]:
+            drift.append(
+                f"领域 {name} 路由层 {route_size} 字节，"
+                f"超过预算 {BUDGET['domain_route_bytes']} 字节"
+            )
+    for name, config in registry["domains"].items():
+        for leaf, body in (config.get("skills") or {}).items():
+            if f"{name}/{leaf}" in LEAF_BUDGET_EXEMPT:
+                continue
+            leaf_path = root / name / leaf / "SKILL.md"
+            leaf_size = leaf_path.stat().st_size
+            if leaf_size > BUDGET["leaf_skill_bytes"]:
+                drift.append(
+                    f"叶子 {name}/{leaf} {leaf_size} 字节，"
+                    f"超过预算 {BUDGET['leaf_skill_bytes']} 字节"
+                )
+    return drift
+
+
 def collect_drift(root: Path = ROOT) -> list[str]:
     """仓库内全部派生物相对根注册表的过期项；空列表表示一致。"""
     registry = load_registry(root / REGISTRY_NAME)
@@ -292,6 +349,7 @@ def collect_drift(root: Path = ROOT) -> list[str]:
         *readme_drift(readme, registry, blocks),
         *diagram_drift(diagram, domain_counts(registry)),
         *newline_drift(root, registry),
+        *budget_drift(root, registry),
     ]
 
 

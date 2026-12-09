@@ -63,12 +63,12 @@ def read_contract_text() -> str:
 
 
 def load_registry_skills() -> dict:
-    # 规范 skill_name → 根注册表条目。
+    # 规范 skill_name → (领域名, 注册表条目)。叶子路径由 <领域>/<叶子>/SKILL.md 约定推导。
     registry = json.loads((SKILLS_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"))
     return {
-        name: entry
-        for domain in registry["domains"].values()
-        for name, entry in domain["skills"].items()
+        name: (domain_name, entry)
+        for domain_name, config in registry["domains"].items()
+        for name, entry in config["skills"].items()
     }
 
 
@@ -249,17 +249,21 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         skills = load_registry_skills()
         for name in DELEGATION_LINE_SKILLS:
             with self.subTest(skill=name):
+                domain_name, _ = skills[name]
+                skill_text = (SKILLS_ROOT / domain_name / name / "SKILL.md").read_text(encoding="utf-8")
+                frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)
+                self.assertIsNotNone(frontmatter, name)
                 self.assert_no_retired_tokens(
-                    skills[name]["description"], name, RETIRED_DELEGATION_TOKENS
+                    frontmatter.group(1), name, RETIRED_DELEGATION_TOKENS
                 )
 
     def test_retired_roles_stay_out_of_skill_entries(self) -> None:
-        for name, entry in load_registry_skills().items():
+        for name, (domain_name, _) in load_registry_skills().items():
             if name in ROLE_NAMES_ARE_REAL_MODEL_NAMES:
                 continue
             with self.subTest(skill=name):
                 self.assert_no_retired_tokens(
-                    (SKILLS_ROOT / entry["path"]).read_text(encoding="utf-8"),
+                    (SKILLS_ROOT / domain_name / name / "SKILL.md").read_text(encoding="utf-8"),
                     name,
                     RETIRED_ROLE_TOKENS,
                 )
@@ -322,15 +326,15 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             for phrase in phrases:
                 self.assertIn(phrase, skill, name)
 
-    def test_methodology_leaf_descriptions_equal_their_registry_entries(self) -> None:
-        # 两处 description 约定写成同一文本。叶子用单行写法：折行会在中文词之间留下空格。
+    def test_methodology_leaf_descriptions_are_present_in_frontmatter(self) -> None:
+        # description 只存在于叶子 frontmatter；注册表不再保存重复副本。
         skills = load_registry_skills()
         for root in (MANAGEMENT_ROOT, SCHEDULING_ROOT):
-            description = re.search(
-                r"(?m)^description: (.+)$", (root / "SKILL.md").read_text(encoding="utf-8")
-            )
-            self.assertIsNotNone(description, root.name)
-            self.assertEqual(description.group(1), skills[root.name]["description"])
+            domain_name, _ = skills[root.name]
+            skill_text = (SKILLS_ROOT / domain_name / root.name / "SKILL.md").read_text(encoding="utf-8")
+            frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)
+            self.assertIsNotNone(frontmatter, root.name)
+            self.assertIn("description:", frontmatter.group(1), root.name)
 
     def test_assignment_projects_every_field_of_the_task_card(self) -> None:
         # assignment 是方法论六字段任务卡在自动编码领域的展开：模板、铁律 R1 和 3.4 的
