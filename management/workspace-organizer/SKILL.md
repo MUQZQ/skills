@@ -47,12 +47,18 @@ description: 整理 Windows 桌面图标、桌面文件和指定文件夹，整�
 
 ### 原地整理
 
-1. 确认浏览器和配置文件。优先复用已经可用且经过测试的书签接口。对于已获授权且可执行页面函数的受控浏览器，打开 Chrome 的「书签管理器」或 Edge 的「收藏夹管理」，使用 [原地整理脚本](scripts/bookmarks_native.js)；也可在能读回父文件夹和顺序的原生管理界面逐项执行。使用扩展时先确认目标配置及书签权限。未经该宿主验证的接入保持待验证。
+1. 确认浏览器和配置文件，优先复用已验证的书签接口。已授权且可执行页面函数的受控浏览器，打开 Chrome「书签管理器」或 Edge「收藏夹管理」，用 [原地整理脚本](scripts/bookmarks_native.js)；也可在原生管理界面逐项执行。扩展先确认目标配置与权限，未经宿主验证的接入保持待验证。
 2. 保存原始书签树或等效快照，记录每个待处理项目的原父文件夹与同级顺序。优先复用合适的现有目录。相同链接可出现在不同目录，先在预览中标记疑似重复。
-3. 分类目录需要编号时，用四位数字紧接用途名，例如 `0001AI平台与服务`。同一批整理 Chrome 和 Edge 时，先确定统一的「编号与用途」对应表。已有编号且对应一致的目录继续复用。已有无编号目录列入改名预览，新类别列入新建预览。遇到同号异名、同名重复或两边既有编号冲突时，先列出冲突，让用户选择。收藏夹栏、其他收藏夹、移动收藏夹等浏览器内置根目录沿用原名。
-4. 确认后只按预览改名、新建和移动。分别回读每个浏览器，核对编号、归类去向、书签总数和原有链接。保留每一批的撤销记录，逆序恢复书签原文件夹和同级顺序、移除本批新建且已为空的目录、恢复原分类名称。新宿主接入先用隔离配置验证。 [Chrome 书签 API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks) [Edge 扩展接口](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)
+3. 分类目录需要编号时，用四位数字紧接用途名，例如 `0001AI平台与服务`。同一批整理 Chrome 和 Edge 时先统一「编号与用途」对应表。编号一致的目录复用，无编号目录列改名预览，新类别列新建预览；同号异名、同名重复或两边编号冲突先列出并让用户选择。收藏夹栏等浏览器内置根目录沿用原名。
+4. 确认后只按预览改名、新建和移动，分别回读每个浏览器，核对编号、归类、书签总数和链接。保留每批撤销记录，逆序恢复原文件夹与同级顺序、移除本批新建且已空的目录、恢复原分类名。新宿主接入先用隔离配置验证。 [Chrome 书签 API](https://developer.chrome.com/docs/extensions/reference/api/bookmarks) [Edge 扩展接口](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)
 
-有受控原生管理页时，以 `{action: "inspect"}` 读取并保存快照。确认后把 `{action: "apply", snapshot, renames, folders, moves}` 交给原地整理脚本。`renames` 每项是 `{id, before, title}`，其中 `before` 是原分类名称。`folders` 每项是 `{key, parent, title}`。`moves` 每项是 `{id, parent}`，可以用 `key` 指向本批新建目录。保存脚本返回的快照和已执行操作，即使有部分失败。撤销用 `{action: "undo", snapshot, undo}` 传入上次返回的记录。
+有受控原生管理页时，用 `{action: "inspect"}` 保存快照；确认后把 `{action: "apply", snapshot, renames, folders, moves}` 交给原地整理脚本。`renames` 每项是 `{id, before, title}`，`folders` 是 `{key, parent, title}`，`moves` 是 `{id, parent}`，可用 `key` 指向新建目录。部分失败也保存返回的快照与操作；撤销用 `{action: "undo", snapshot, undo}` 传入上次记录。
+
+### 原生管理页执行与回读（实测）
+
+- 主窗口被 URL 白名单拦截而收藏夹管理页可用时，绑定该页并在 DevTools 控制台执行 `chrome.bookmarks`，不要改走离线写回带同步元数据的真实配置。
+- 自写脚本必须覆盖子目录条目，只处理顶层直接子项会静默跳过嵌套项。回读用页面 API 加只读解析真实 `Bookmarks`，核对总数、URL 多重集、目录顺序和逐项期望路径；期望路径按原目录改名映射加子目录后缀推导，隔离的重复副本单独核对。
+- 未确认删除的重复项只隔离不删除；窗口标题仅说明标签数量，不能替代逐项核对，入口被拦截时记录并停在该步。
 
 ### 用独立配置准备并写回
 
