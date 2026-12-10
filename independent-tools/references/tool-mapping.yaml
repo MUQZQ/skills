@@ -21,6 +21,14 @@
       ],
       "skill_name": "datasheet-params"
     },
+    "dev-10-ssh": {
+      "intent": [
+        "dev-10 SSH 私钥登录",
+        "139.9.44.106 开发机连接与权限排障",
+        "判断 dev-10 是否具备构建环境"
+      ],
+      "skill_name": "dev-10-ssh"
+    },
     "magpie-model-routing": {
       "intent": [
         "Magpie 模型路由与主组轻量组配置",

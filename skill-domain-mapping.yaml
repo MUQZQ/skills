@@ -231,6 +231,13 @@
             "结构化"
           ]
         },
+        "dev-10-ssh": {
+          "aliases": [
+            "dev-10 SSH 登录",
+            "私钥权限",
+            "开发机连接"
+          ]
+        },
         "magpie-model-routing": {
           "aliases": [
             "检查",
