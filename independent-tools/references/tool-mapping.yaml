@@ -141,6 +141,14 @@
         "ZCode 切 Start Plan"
       ],
       "skill_name": "zcode-plan-switch"
+    },
+    "qeda-devops-collaboration": {
+      "intent": [
+        "QEDADevOps 团队沙箱协作",
+        "DevOps 需求与 BUG 管理",
+        "团队沙箱需求或 PR 关联"
+      ],
+      "skill_name": "qeda-devops-collaboration"
     }
   },
   "authority_scope": "domain_intent_routing",

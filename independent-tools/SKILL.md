@@ -20,3 +20,15 @@ description: 独立工具域统一入口。用于识别并路由边界清晰的�
 2. 每次只选择一个主工具；混合请求由当前主 Agent 保留整体目标、授权和验收，按阶段交接产物。只有软件实施或 Git 交付阶段进入 `orchestration` 已注册入口，非编码任务不转为编码流程。
 3. 从映射取得规范 `skill_name`，再通过根注册表解析 `<skill>/SKILL.md`；专业约束以叶子 Skill 为准。
 4. 未匹配的工具需求返回缺口，不在本域临时扩展无权威定义的流程。
+
+## QEDA 工具速查
+
+QEDA 体系内工具按交付链路分组；具体边界与前置条件以各叶子 `SKILL.md` 为准。
+
+| 分组 | Skill | 何时选它 |
+|------|-------|---------|
+| 需求与 BUG | `qeda-devops-collaboration` | 已接入 QEDADevOps 团队沙箱的登记、编号关联、PR 关联、个人待办；独立 SDD 作业不用它 |
+| 测试用例与报告 | `qeda-feature-test-cases`、`release-test-report` | 出包前从功能清单产用例基线用前者；发布测试阶段回填实测出报告用后者 |
+| 浏览器与检视 | `playwright-testing`、`prhelp-review-to-guide` | ParamCompare 浏览器端到端测试用前者；从 PrHelp 提取检视记录与指导用后者 |
+| 打包与交付 | `qeda-windows-release-cd`、`qeda-desktop-packaging` | 默认远端流水线出包用前者；仅旧架构（1030 交付线）本地构建用后者 |
+| 平台账号与报销 | `qeda-schematic-login`、`qedai-submit-reimbursement` | 方枢/方书登录与测试账号用前者；订阅报销登记与台账用后者 |

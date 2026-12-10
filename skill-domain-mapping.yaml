@@ -343,6 +343,13 @@
             "定时任务",
             "的模型与套餐"
           ]
+        },
+        "qeda-devops-collaboration": {
+          "aliases": [
+            "QEDADevOps 团队沙箱协作",
+            "DevOps 需求与 BUG 管理",
+            "团队沙箱需求或 PR 关联"
+          ]
         }
       },
       "boundary": "边界清晰的单用途专业工具；跨域编排走 orchestration，方法论走 method-router"

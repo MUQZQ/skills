@@ -34,7 +34,7 @@
 规范 `skill_name`，不重复保存物理路径。父 Skill 读取领域映射后，再通过根注册表解析实际路径。
 
 <!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
-当前根注册表包含 10 个领域、99 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、100 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
 
 <!-- END GENERATED registry_view:counts -->
 

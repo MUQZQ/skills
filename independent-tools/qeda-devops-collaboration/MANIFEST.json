@@ -1,0 +1,326 @@
+{
+  "name": "qeda-devops-collaboration",
+  "version": "20261210.2",
+  "kind": "internal-workspace-build",
+  "packageRole": "optional-devops-adapter",
+  "nativeWorkflow": "qedasdd-native or existing project QEDASDD",
+  "nodeTested": "v24.22.3",
+  "files": {
+    "SKILL.md": {
+      "bytes": 20334,
+      "sha256": "51c77d4d39d81855f0dfeafb175d28d92a0044337fe2a9b3deaab1bb715568eb"
+    },
+    "references/bug-operations.md": {
+      "bytes": 5632,
+      "sha256": "73821893a67891bb52f9c1c1b2d12c47d193d9e29b01142fea9866f2b9834db3"
+    },
+    "references/execution-boundaries.md": {
+      "bytes": 4531,
+      "sha256": "ff2287edf36873cfda085aec99926d0d931feb91b9f274d8f46edee9e418b83e"
+    },
+    "references/monthly-planning.md": {
+      "bytes": 1770,
+      "sha256": "b4f510139a288936ed22096a73b506030c75f22f1c8ac79b81cdd8be1811f33a"
+    },
+    "references/pr-work-items.md": {
+      "bytes": 3029,
+      "sha256": "98457b53395a065c1a9ccef9efcd1704ae80bd084a2d40dbb695fa05dcaf49c4"
+    },
+    "references/spec-flow.md": {
+      "bytes": 3800,
+      "sha256": "f6f0bba97ee0d19c19e26d2797ec61a08f1503c68ddf2fb4e554bc3159cce55f"
+    },
+    "runtime/app/src/lib/bugEditing.ts": {
+      "bytes": 1335,
+      "sha256": "b87284394bbd456e1d597ce91019d58a415299bf0610bdb70fb47cfd0d7f9657"
+    },
+    "runtime/app/src/lib/requirementModel.ts": {
+      "bytes": 10955,
+      "sha256": "d354262ef65e6af7871edb5dfe537ce1a172220e0a7bc00aef47644dd92a5c7a"
+    },
+    "runtime/app/src/lib/requirementSource.ts": {
+      "bytes": 5782,
+      "sha256": "9a6866215df401ca51113d959309f2aa6e6e9907ef73fb40901b2b5c646fcd06"
+    },
+    "runtime/app/src/lib/sddSource.ts": {
+      "bytes": 5092,
+      "sha256": "821cfb1856c106ff63cadeb177cf9fdd33b1a13cd36260d4f4dcbefc0e506f85"
+    },
+    "runtime/app/src/lib/taskAdmission.ts": {
+      "bytes": 2381,
+      "sha256": "3a7d12004aceb5187fdecdc5426433665f674d205a9c24010ba971099bff3de8"
+    },
+    "runtime/app/src/lib/teamPermissions.ts": {
+      "bytes": 1844,
+      "sha256": "86903f978d81267b3ea958194e29399d80a9b82fce1f394f611f1d8cbcb80ae9"
+    },
+    "runtime/app/src/types/index.ts": {
+      "bytes": 78769,
+      "sha256": "3d58d6dfa68ac49d42a51a37b61f8b9ac3edeaaa793fb8cea956495fde123de0"
+    },
+    "runtime/docs/business-workflow.md": {
+      "bytes": 45085,
+      "sha256": "422234e4f7f71baf0d65d32e21108ef34527d3487686e384a592dd770568599c"
+    },
+    "runtime/docs/skill-quickstart.md": {
+      "bytes": 9693,
+      "sha256": "4fcdeea9857ea36c6ff1535a2dd0c4a0e8cdc7c3a10eed386eb0d3929b2e68f0"
+    },
+    "runtime/docs/zcode-gitea-sync-prompt.md": {
+      "bytes": 1546,
+      "sha256": "3b20d2d5450d57b13daaf96893920933bf4fbc76e80da9dc02f2a00b70eb610d"
+    },
+    "runtime/integrations/bug-versions.mjs": {
+      "bytes": 1433,
+      "sha256": "e5c7b3ea7b457ddc0edf5734778eb35be5f17ff9045c47d22dce286993661233"
+    },
+    "runtime/integrations/business-key.mjs": {
+      "bytes": 2665,
+      "sha256": "36818779429f488d4657b537c4bec64702d60b73da839aca1094006106d119ff"
+    },
+    "runtime/integrations/localapp/device-auth-client.mjs": {
+      "bytes": 12171,
+      "sha256": "a7edd19ae6fcfbaa369a11a82a9a0e44caa5c16da00bfe5ab29fc3dec2efd29e"
+    },
+    "runtime/integrations/monthly-planning.mjs": {
+      "bytes": 4859,
+      "sha256": "8f700b98893a3ad8c1710885a122a034958d13b4be4934e0f8eba2b32f82c1ba"
+    },
+    "runtime/integrations/platform-bug-versions.mjs": {
+      "bytes": 1314,
+      "sha256": "674c3d020c1826116793083f8f35214cbaa4f20ea2e788cf5a64f0e6b058e174"
+    },
+    "runtime/package.json": {
+      "bytes": 81,
+      "sha256": "59e52a0ba3af27cc1e89a30ebedc9eb4d3ef7c84113acba0ab1d46413047c932"
+    },
+    "runtime/scripts/business-worker.mjs": {
+      "bytes": 3183,
+      "sha256": "dc6aa77a3c99cfa7f2030aefabaad96ef9c5168c166d23c9db9a9e46120076a1"
+    },
+    "runtime/scripts/devops-collaborate.mjs": {
+      "bytes": 10858,
+      "sha256": "80c5351dafaf6407cf94d830c1ea12735e20de1ede447135eb92b9d8b8a6e6bb"
+    },
+    "runtime/scripts/gitea-lib.mjs": {
+      "bytes": 760922,
+      "sha256": "d04a117ef57284067ebbfd48f129cf494a299a88200dd74e88738877f5b10d77"
+    },
+    "runtime/scripts/lib/bug-command.mjs": {
+      "bytes": 16286,
+      "sha256": "57d9d771e289e5c288fecc10922bdf1ca72e11de7464b31e4ca7598cb518b6c0"
+    },
+    "runtime/scripts/lib/bug-outbound.mjs": {
+      "bytes": 5005,
+      "sha256": "3e218183c1e679a328c7b66f7b85a700b779c1467677b70b69092eb24fd4cfe7"
+    },
+    "runtime/scripts/lib/bug-projection.mjs": {
+      "bytes": 3083,
+      "sha256": "9d63f1cb47237700e72a898c85c7e7264a057dea1e8b478cbfb625ee1e79a0ce"
+    },
+    "runtime/scripts/lib/business-api.mjs": {
+      "bytes": 4397,
+      "sha256": "570fb198694229d794e0cbc362f62a0273614017c5bc84de79a957ab530f85b8"
+    },
+    "runtime/scripts/lib/business-automation.mjs": {
+      "bytes": 3572,
+      "sha256": "f292cf2573ab62440f3e38385694c0e01fd678539cb7901a10fe833b3b1930b5"
+    },
+    "runtime/scripts/lib/business-command.mjs": {
+      "bytes": 15331,
+      "sha256": "0ab42e474baa09d9e4091946c0fc3f73a6d3e8145eecb847a272297e858feac0"
+    },
+    "runtime/scripts/lib/business-events.mjs": {
+      "bytes": 8801,
+      "sha256": "e39dafb0343c6e24c04f1ed6c3a48cd961bf1b422151fcd07420261703af1f8f"
+    },
+    "runtime/scripts/lib/business-workflow.mjs": {
+      "bytes": 37592,
+      "sha256": "c380e6937c9533930a91bf0225bb70f6f2f178bac0fe94e3840217c950f27116"
+    },
+    "runtime/scripts/lib/credential-origin.mjs": {
+      "bytes": 393,
+      "sha256": "a7947610e7ca08ac4fec4d826558b83920fc0a86109e0f3664b3d82f40064ad9"
+    },
+    "runtime/scripts/lib/devops-collaboration.mjs": {
+      "bytes": 7351,
+      "sha256": "c04f44796ec22427eef16fe8ab6a8a6c18e915970ed0f289c71992cc9d6aa396"
+    },
+    "runtime/scripts/lib/execution-contract.mjs": {
+      "bytes": 2839,
+      "sha256": "a89694956c0c4d88e0ff3c9a9f36eb4fa03d0b195d8b8ddbf556ce491ea5cbf5"
+    },
+    "runtime/scripts/lib/gitea-marker.mjs": {
+      "bytes": 1132,
+      "sha256": "4885570b6c59ee225c3159ce6503f0c3dbd2e8a038817f16110a5ded24096df5"
+    },
+    "runtime/scripts/lib/gitea-sync-common.mjs": {
+      "bytes": 6890,
+      "sha256": "047a21ecac542803d3589b041f403a3f31bc743ea2ee79b7245065cda9a9bb27"
+    },
+    "runtime/scripts/lib/gitea-sync-io.mjs": {
+      "bytes": 6253,
+      "sha256": "2b787702cf42a28210ba12bbef9ecd8daae0fd06e8155c241390dfe51618f453"
+    },
+    "runtime/scripts/lib/gitea-write-io.mjs": {
+      "bytes": 6492,
+      "sha256": "ce04a326648782a7ed130a52cbe5ab0d75130fd190fb128f43146b4861e823fd"
+    },
+    "runtime/scripts/lib/issue-binding.mjs": {
+      "bytes": 2175,
+      "sha256": "fefc7c64663aacd8bc8601ac0b5f714c1fccb27af2276e04668b06daf707d0f9"
+    },
+    "runtime/scripts/lib/localapp-access.mjs": {
+      "bytes": 6983,
+      "sha256": "d49812bce6968e813ce02f2565e719eff7b52003d80bdaef57578f8108358bea"
+    },
+    "runtime/scripts/lib/native-observer.mjs": {
+      "bytes": 8067,
+      "sha256": "5c74fcb052885e4f06ec28061a0cee6c92c2bab189329d7e61dcfc06710f2aed"
+    },
+    "runtime/scripts/lib/native-task-client.mjs": {
+      "bytes": 1858,
+      "sha256": "64b2bfef4757bd3cdb4c8e62cf735ece15d24c7e67434c42c9170f07614fd3b0"
+    },
+    "runtime/scripts/lib/personal-items.mjs": {
+      "bytes": 6024,
+      "sha256": "d86379c05240aa33bc8b880b5eeb727c9a36c27a738cb12eef611dded13601e2"
+    },
+    "runtime/scripts/lib/pr-status-lock.mjs": {
+      "bytes": 2156,
+      "sha256": "b52f0f535fd3293f2d1542eed29a48a7248727999d8de981c7835f662c14e3eb"
+    },
+    "runtime/scripts/lib/pr-work-item-check.mjs": {
+      "bytes": 5927,
+      "sha256": "492245e2651a2f69e6e982722a831e695896fc67146235924eaec7d48e81e253"
+    },
+    "runtime/scripts/lib/pr-work-item-command.mjs": {
+      "bytes": 3483,
+      "sha256": "c1dca337a291ace9bf33b414e4e715391c416e8502e6308e8ff4064fd2d31745"
+    },
+    "runtime/scripts/lib/pr-work-item-gate.mjs": {
+      "bytes": 6993,
+      "sha256": "c2d2b0c6e82b9e0c9481e1f17c46b3f79ce1ee3f00a8f508d20298701b0bc97a"
+    },
+    "runtime/scripts/lib/qedasdd-task.mjs": {
+      "bytes": 1233,
+      "sha256": "585a8e18c3952da3fdb537032f041f05dc13f5fff9fc3297f5860637b9679c3f"
+    },
+    "runtime/scripts/lib/qedasdd-user.mjs": {
+      "bytes": 4558,
+      "sha256": "fea088a5b3036fe64be78ab50344a60b6dc48d921704c0bc38114695be52189a"
+    },
+    "runtime/scripts/lib/release-auto-registration.mjs": {
+      "bytes": 8596,
+      "sha256": "711ab6ba2ad0bdb4c0bf2a86cb198ffe9571035c0be73e1bec16b22b7b410733"
+    },
+    "runtime/scripts/lib/release-registration.mjs": {
+      "bytes": 12928,
+      "sha256": "85a2376c6ae2f647a03c9381371258dd2e31753694ddbb90ee3524d234fc93db"
+    },
+    "runtime/scripts/lib/requirement-command.mjs": {
+      "bytes": 3235,
+      "sha256": "9b17d648b47ea53eccce51de5a5f7bf15d81822fc898b127df80d2e38492a68d"
+    },
+    "runtime/scripts/lib/requirement-outbound.mjs": {
+      "bytes": 8758,
+      "sha256": "dc92bade9ab8bcd701a9e23d82488b44135ccdd4482f1db08a8218a837b96937"
+    },
+    "runtime/scripts/lib/requirement-registration.mjs": {
+      "bytes": 2066,
+      "sha256": "83a3ee2e8bef6206179cdb62a3b664ed383e5e40c60135ee3791915f02b30cf3"
+    },
+    "runtime/scripts/lib/sdd-business-reference.mjs": {
+      "bytes": 1260,
+      "sha256": "44e69af69db5ae6c3be977dfb35d3f0248653c08036fcc4e3c6d97fa6c9573d2"
+    },
+    "runtime/scripts/lib/sdd-connection.mjs": {
+      "bytes": 1017,
+      "sha256": "6f6b8fb338aaf6bfe60ddac44cf24e80a0c28be1ab250e0ec31a7aeb8ac0da8c"
+    },
+    "runtime/scripts/lib/sdd-fact-writer.mjs": {
+      "bytes": 1209,
+      "sha256": "f1914c778517d66f9f97ba7fd9475291c5c1907059b49e69e5dec4d2ab62c2c3"
+    },
+    "runtime/scripts/lib/sdd-registration.mjs": {
+      "bytes": 4036,
+      "sha256": "fd34cb6918f617b0883f8c0a3f2255ffb4afbeb58263b1c496ed5927d635eb02"
+    },
+    "runtime/scripts/lib/sdd-source-policy.mjs": {
+      "bytes": 570,
+      "sha256": "d836d93f0b14c452cba005aaaa8c142355fd768fb483eb0392046ebb1d373892"
+    },
+    "runtime/scripts/lib/sdd-sync-health.mjs": {
+      "bytes": 1571,
+      "sha256": "a4ffcaccd0ce2c1715d42434f9881a7920ad828a91c69c7e832fd562217e4798"
+    },
+    "runtime/scripts/lib/sdd-user-command.mjs": {
+      "bytes": 9335,
+      "sha256": "8c0f267a58feb0e77b436476e958441c3560c4937f3d57929850e41f3d6e9985"
+    },
+    "runtime/scripts/lib/spec-inputs.mjs": {
+      "bytes": 3757,
+      "sha256": "ef1b49f53cb959368f6840c494469c3533d8a6372a70ebb574f0c1ce883fd118"
+    },
+    "runtime/scripts/lib/sync-admission.mjs": {
+      "bytes": 1079,
+      "sha256": "07e7bddaf9a9e27b0e76a1fa280c2719ea9de91bfe0fb7b46420bdbec939413c"
+    },
+    "runtime/scripts/lib/sync-lock.mjs": {
+      "bytes": 1000,
+      "sha256": "41d844168541c4d01d5a9566961f8edd748cbefeda3261d8b581267edf3b44cd"
+    },
+    "runtime/scripts/lib/workflow-name.mjs": {
+      "bytes": 1515,
+      "sha256": "a531c7412b520dda7409a20a1c4853cf2899c3893ce9813d22c302a0f87fa40f"
+    },
+    "runtime/scripts/pr-work-item-setup.mjs": {
+      "bytes": 3300,
+      "sha256": "a2592ef31d8f38f4bb0393aef777c19c2807bb2bae36a389abb728ef92dfaf57"
+    },
+    "runtime/scripts/pr-work-item-worker.mjs": {
+      "bytes": 5648,
+      "sha256": "fc5f1eff5f18d0fc3ac70042b9ad5f31b7aa5bc61e4976496bda6b8afff508dc"
+    },
+    "runtime/scripts/run-team-sync.mjs": {
+      "bytes": 4479,
+      "sha256": "4b531857ca8102696e8fbf220d5a9e272f35775a21a046cdf24862679e1bc57a"
+    },
+    "runtime/scripts/sync-bugs-to-gitea.mjs": {
+      "bytes": 4411,
+      "sha256": "46c008515283717a9fffe0f8231fa06eb7a0b51d9e17d59cf621366ebd937c43"
+    },
+    "runtime/scripts/sync-gitea-delivery.mjs": {
+      "bytes": 16202,
+      "sha256": "47754fc5320634b1ff4a9ed29c3c60a610bca3a8f00fd2c5166043c0ef714d41"
+    },
+    "runtime/scripts/sync-gitea-pr-links.mjs": {
+      "bytes": 15646,
+      "sha256": "35597eeaf39d9d24286e55e6ff390442ccddec3f4530aa9461a7e95d153f40cf"
+    },
+    "runtime/scripts/sync-gitea-to-team.mjs": {
+      "bytes": 36941,
+      "sha256": "78518084bb16ebda16790ea4a006d9cb4bec2323d9ce50d8aeda6d9dc9a3dcff"
+    },
+    "runtime/scripts/sync-managed-facts.mjs": {
+      "bytes": 7670,
+      "sha256": "705dc0e6d340ed09ac1638c12d7fbd77fd5f83e0c7fd67269e260a1b3fe51820"
+    },
+    "runtime/scripts/sync-requirements-to-gitea.mjs": {
+      "bytes": 6982,
+      "sha256": "2ed61e741de5a324d86cc402f13f7da7a7853073e89b8c70520c6f7fb01e4461"
+    },
+    "runtime/scripts/sync-sdd-to-team.mjs": {
+      "bytes": 5106,
+      "sha256": "722510830c3fda0c3ad2870ffe964278e683789f882d747e6e5f137fa94b3cb6"
+    },
+    "runtime/scripts/team-reader.mjs": {
+      "bytes": 2865,
+      "sha256": "5c0f66637eb5a231d23915961d87cfe56c7e3f51725a70976c7033736ccc12e2"
+    },
+    "runtime/scripts/team-writer.mjs": {
+      "bytes": 7538,
+      "sha256": "121d1ecfbd93f8d154fa0182b941ff0a34656b691bfcf5569b7e3e62633d9d12"
+    }
+  }
+}

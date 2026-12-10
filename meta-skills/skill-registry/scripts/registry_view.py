@@ -49,6 +49,7 @@ LEAF_BUDGET_EXEMPT = {
     "independent-tools/branch-manager",
     "independent-tools/obs-window-recording",
     "independent-tools/playwright-testing",
+    "independent-tools/qeda-devops-collaboration",
     "management/disk-space-manager",
     "meta-skills/agents-sync",
     "meta-skills/skill-creator",
