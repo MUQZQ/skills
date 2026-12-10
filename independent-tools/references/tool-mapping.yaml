@@ -106,6 +106,14 @@
       ],
       "skill_name": "release-test-report"
     },
+    "qeda-feature-test-cases": {
+      "intent": [
+        "从客户功能清单生成传统手工测试用例",
+        "功能测试用例表与功能脑图",
+        "出包前整理可分派的手工测试范围"
+      ],
+      "skill_name": "qeda-feature-test-cases"
+    },
     "screenrecord-short-voiceover": {
       "intent": [
         "软件录屏分段加速与配音",

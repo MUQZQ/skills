@@ -205,6 +205,7 @@
         "Magpie 模型路由与分组",
         "QEDAgent 桌面安装包构建与交付",
         "Excel 发布测试报告与正式包冒烟",
+        "从功能清单生成传统测试用例与功能脑图",
         "ZCode 套餐与定时任务模型切换"
       ],
       "entry_path": "independent-tools/SKILL.md",
@@ -306,6 +307,13 @@
             "从发布范围",
             "代码",
             "更新或独立复核"
+          ]
+        },
+        "qeda-feature-test-cases": {
+          "aliases": [
+            "传统测试用例",
+            "功能测试用例",
+            "用例脑图"
           ]
         },
         "screenrecord-short-voiceover": {
