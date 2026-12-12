@@ -205,8 +205,7 @@
         "Magpie 模型路由与分组",
         "Excel 发布测试报告与正式包冒烟",
         "从功能清单生成传统测试用例与功能脑图",
-        "ZCode 套餐与定时任务模型切换",
-        "QEDASDD 原生需求澄清与规格设计"
+        "ZCode 套餐与定时任务模型切换"
       ],
       "entry_path": "independent-tools/SKILL.md",
       "routing_source": "independent-tools/references/tool-mapping.yaml",
@@ -328,20 +327,6 @@
             "切换",
             "定时任务",
             "的模型与套餐"
-          ]
-        },
-        "qeda-devops-collaboration": {
-          "aliases": [
-            "QEDADevOps 团队沙箱协作",
-            "DevOps 需求与 BUG 管理",
-            "团队沙箱需求或 PR 关联"
-          ]
-        },
-        "qedasdd-native": {
-          "aliases": [
-            "QEDASDD 原生包",
-            "QEDASDD 需求分析",
-            "原生 SDD 规格设计"
           ]
         }
       },
@@ -828,7 +813,7 @@
     },
     "management": {
       "display_name": "管理",
-      "responsibility": "路由成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
+      "responsibility": "路由 QEDASDD 原生作业、QEDADevOps 协作、成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
       "intents": [
         "滴答清单",
         "TickTick",
@@ -851,7 +836,9 @@
         "跨盘转移大文件",
         "重复文件去重",
         "成员任务管道",
-        "团队负载与任务断档"
+        "团队负载与任务断档",
+        "QEDASDD 原生需求澄清与规格设计",
+        "QEDADevOps 需求、BUG 与 PR 关联"
       ],
       "entry_path": "management/SKILL.md",
       "routing_source": "management/references/management-mapping.yaml",
@@ -890,9 +877,23 @@
             "团队交付阻塞",
             "任务断档"
           ]
+        },
+        "qeda-devops-collaboration": {
+          "aliases": [
+            "QEDADevOps 团队沙箱协作",
+            "DevOps 需求与 BUG 管理",
+            "团队沙箱需求或 PR 关联"
+          ]
+        },
+        "qedasdd-native": {
+          "aliases": [
+            "QEDASDD 原生包",
+            "QEDASDD 需求分析",
+            "原生 SDD 规格设计"
+          ]
         }
       },
-      "boundary": "任务、数字资料与磁盘空间的管理操作；方法论走 method-router"
+      "boundary": "研发需求与协作、成员管道、个人任务、数字资料与磁盘管理；方法论走 method-router"
     }
   },
   "authority_scope": "repository_registry_and_paths"

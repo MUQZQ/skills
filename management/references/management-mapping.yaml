@@ -46,6 +46,21 @@
         "团队交付阻塞与个人介入建议"
       ],
       "skill_name": "team-pipeline-manager"
+    },
+    "qeda-devops-collaboration": {
+      "intent": [
+        "QEDADevOps 团队沙箱协作",
+        "DevOps 需求与 BUG 管理",
+        "团队沙箱需求或 PR 关联"
+      ],
+      "skill_name": "qeda-devops-collaboration"
+    },
+    "qedasdd-native": {
+      "intent": [
+        "通过原生 QEDASDD 澄清需求、分析和编写 Spec",
+        "接续 QEDASDD 平台角色任务或项目已有原生变更"
+      ],
+      "skill_name": "qedasdd-native"
     }
   },
   "authority_scope": "domain_intent_routing",

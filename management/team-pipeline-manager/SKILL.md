@@ -9,10 +9,10 @@ description: 只读巡检团队成员任务管道，检查谁需要补充任务�
 
 ## 取数
 
-1. 确定仓库、团队与观测月份，默认上海当月。用户已提供封闭样本时只分析样本，并标记演练。真实巡检通过 qeda-devops-collaboration（independent-tools/qeda-devops-collaboration/SKILL.md）核实授权和团队。多团队无法唯一确定时先询问。仅看本人待办不能代表全队。
+1. 确定仓库、团队与观测月份，默认上海当月。用户已提供封闭样本时只分析样本，并标记演练。真实巡检通过 qeda-devops-collaboration（management/qeda-devops-collaboration/SKILL.md）核实授权和团队。多团队无法唯一确定时先询问。仅看本人待办不能代表全队。
 2. QEDAgent 默认从当前业务检出取得仓库根目录，核对 origin 属于 QEDA/QEDAgent。不要把技能目录当成业务仓库。用 `git -C "<业务仓库>" ls-remote origin refs/heads/main` 比对远端与本地 origin/main。落后时在允许范围内仅更新远端跟踪引用，不切分支，不改工作区。远端不可达或提交不一致时注明快照时效待核，不能宣称最新。
 3. 在本技能目录用 Node.js 22 或更高版本运行 `node scripts/pipeline.mjs 团队ID [YYYY-MM] --repo "<业务仓库绝对路径>"`，把返回的 Git责任.提交 与主线 SHA 核对。其他项目没有同格式清单时省略 --repo，保留 DevOps 数据。脚本使用已登录的 DevOps 只读快照与既有月度算法，列出全队当月计划及未关闭工作项（含跨月和未排期）。检查来源时间、修订号、未分配、隐藏成员、未估算和状态表提示。失败时保留其他可核事实，禁止用空数组代替失败。月度计划含完成项，不能反推剩余工时。任务数量不能推断空闲或绩效。
-4. 按需用上述 DevOps 技能的 context、business-context 或 sdd-context 核对关键工作项及当前行动人。只有本人已授权的原生任务才用 qedasdd-native（independent-tools/qedasdd-native/SKILL.md）核实角色、交付物、依赖和阻塞。无权读取或观测过期标待核，禁止刷新回写。区分工作项负责人、实际行动人和管理者。只在定位或核验时下钻 Issue、PR。验收、归档和发布各自取证。
+4. 按需用上述 DevOps 技能的 context、business-context 或 sdd-context 核对关键工作项及当前行动人。只有本人已授权的原生任务才用 qedasdd-native（management/qedasdd-native/SKILL.md）核实角色、交付物、依赖和阻塞。无权读取或观测过期标待核，禁止刷新回写。区分工作项负责人、实际行动人和管理者。只在定位或核验时下钻 Issue、PR。验收、归档和发布各自取证。
 
 ## QEDAgent 责任核对与手工回退
 

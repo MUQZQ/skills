@@ -5,15 +5,15 @@ import { pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { main } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/devops-collaborate.mjs";
-import { createPlatformApi } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/lib/gitea-sync-io.mjs";
-import { readTeamRow } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/team-reader.mjs";
+import { main } from "../../qeda-devops-collaboration/runtime/scripts/devops-collaborate.mjs";
+import { createPlatformApi } from "../../qeda-devops-collaboration/runtime/scripts/lib/gitea-sync-io.mjs";
+import { readTeamRow } from "../../qeda-devops-collaboration/runtime/scripts/team-reader.mjs";
 import {
   planningLeaves,
   planningMonth,
   monthlyPlan,
   currentPlanningMonth,
-} from "../../../independent-tools/qeda-devops-collaboration/runtime/integrations/monthly-planning.mjs";
+} from "../../qeda-devops-collaboration/runtime/integrations/monthly-planning.mjs";
 
 const arrangements = new Set([
   "暂停接新任务",

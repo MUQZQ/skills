@@ -26,7 +26,7 @@
 | 元技能 | `meta-skills/` | Skill 创建、登记、评估与多客户端同步路由 |
 | 方法论 | `method-router/` | 方法论选择、跨阶段保持与证据反馈后的重选，指导任务判断、规划、检查和改进 |
 | 编排 | `orchestration/` | 软件实施、开发验证与 Git 交付阶段的编排路由 |
-| 管理 | `management/` | 路由成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理 |
+| 管理 | `management/` | 路由 QEDASDD 原生作业、QEDADevOps 协作、成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理 |
 
 <!-- END GENERATED registry_view:domains -->
 

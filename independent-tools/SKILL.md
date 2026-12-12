@@ -27,8 +27,6 @@ QEDA 体系内工具按交付链路分组；具体边界与前置条件以各叶
 
 | 分组 | Skill | 何时选它 |
 |------|-------|---------|
-| 需求分析与规格 | `qedasdd-native` | 通过 QEDASDD 澄清需求、编写 Spec 或接续原生角色任务；联动团队沿用原有工作项关联与授权 |
-| 需求与 BUG | `qeda-devops-collaboration` | 已接入 QEDADevOps 团队沙箱的登记、编号关联、PR 关联、个人待办；需要分析或编写规格时接续 QEDASDD 原生流程 |
 | 测试用例与报告 | `qeda-feature-test-cases`、`release-test-report` | 出包前从功能清单产用例基线用前者；发布测试阶段回填实测出报告用后者 |
 | 浏览器与检视 | `playwright-testing`、`prhelp-review-to-guide` | ParamCompare 浏览器端到端测试用前者；从 PrHelp 提取检视记录与指导用后者 |
 | 平台账号与报销 | `qeda-schematic-login`、`qedai-submit-reimbursement` | 方枢/方书登录与测试账号用前者；订阅报销登记与台账用后者 |
