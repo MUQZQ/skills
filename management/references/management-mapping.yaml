@@ -7,6 +7,7 @@
       "intent": [
         "滴答任务管理",
         "每日任务总览与晨报",
+        "个人管理行动与旧 Issue 跟踪卡清理",
         "任务管家多源汇总"
       ],
       "skill_name": "dida-task-manager"
@@ -43,7 +44,8 @@
       "intent": [
         "成员任务管道",
         "团队负载与任务断档",
-        "团队交付阻塞与个人介入建议"
+        "团队交付阻塞与个人介入建议",
+        "按特性田评估分工与容量"
       ],
       "skill_name": "team-pipeline-manager"
     },
@@ -51,6 +53,7 @@
       "intent": [
         "QEDADevOps 团队沙箱协作",
         "DevOps 需求与 BUG 管理",
+        "需求拆分、人员分派与工作量登记",
         "团队沙箱需求或 PR 关联"
       ],
       "skill_name": "qeda-devops-collaboration"

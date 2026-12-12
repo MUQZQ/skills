@@ -1,6 +1,6 @@
 interface:
   display_name: "滴答项目管理"
-  short_description: "按当前项目定时巡检、同步进度并保持滴答清单简洁可控"
+  short_description: "按本人待办与决策整理清单，按授权清理历史跟踪卡"
   default_prompt: "使用 $dida-task-manager 立即巡检当前项目绑定的滴答清单，先只读分析并报告变化。"
 
 policy:

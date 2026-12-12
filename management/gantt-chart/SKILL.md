@@ -7,7 +7,7 @@ description: 把任务、issue 或项目线渲染成终端甘特图并标注分�
 
 ## 定位
 
-把已有任务数据（滴答清单、Git issue、OpenSpec 路线图）转成 Mermaid `gantt` 源码，用
+把已有任务数据（团队 DevOps 计划、个人滴答行动、OpenSpec 路线图或指定 Git 记录）转成 Mermaid `gantt` 源码，用
 `termaid` 渲染为终端字符图。解决「任务很多但看不出时间关系和完成分布」的问题，不新建任务账本、
 不改任务状态。
 
@@ -63,8 +63,7 @@ gantt
 
 ## 使用流程
 
-1. **取数**：明确数据来源与截止日（滴答清单任务、Git issue 的 created/updated/closed、OpenSpec
-   roadmap 的期次）。日期必须来自真实记录，不编造计划日期。
+1. **取数**：团队计划优先读取 qeda-devops-collaboration（management/qeda-devops-collaboration/SKILL.md）返回的迭代与承诺日期。仅有月份就按月分组，缺日期标未排期。人天表示投入，不能换算个人日历工期。个人行动和 Git 事件按请求单独呈现，避免父项与叶子、工作项与关联 Issue 重复累计。
 2. **分组**：按业务线或期次划分 `section`，同组内按开始时间排序。
 3. **映射状态**：已完成→`done`；正在推进或等待合入→`active`；阻塞/超期→`crit`；未开工→无标记。
    只写真实状态，推断项在回复文字里单独说明。
@@ -82,7 +81,7 @@ gantt
 
 ## 边界
 
-- 只做呈现，不修改任务系统数据（滴答清单写入仍走 `dida-task-manager`）。
+- 只做呈现，不修改任务系统数据（滴答清单写入仍走 dida-task-manager（management/dida-task-manager/SKILL.md））。
 - 方法论层的时间管理建议（优先级、精力匹配）不属于本 Skill，归 `method-router`。
 - 需要可交互、可分享的正式交付图（SVG/PNG/链接）时改用 `design` 域的 `drawio-skill` 或外部
   MCP 甘特服务，本 Skill 只负责终端文本图。

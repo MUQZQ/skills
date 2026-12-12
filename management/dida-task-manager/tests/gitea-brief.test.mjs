@@ -89,13 +89,11 @@ test('子命令清单完整且与 SKILL.md 文档同步', () => {
   }
 });
 
-test('SKILL.md 固化不对称双向原则与三闸门', () => {
+test('晨报只提供追溯证据，个人行动与工程状态分开维护', () => {
   const skill = readFileSync(join(HERE, '..', 'SKILL.md'), 'utf8');
-  assert.match(skill, /不对称双向/);
-  assert.match(skill, /正向.*自动/);
-  assert.match(skill, /反向.*提议/);
-  assert.match(skill, /绝不自动关闭/);
-  assert.match(skill, /### 闸门一：完成凭证/);
-  assert.match(skill, /### 闸门二：重要度推导/);
-  assert.match(skill, /### 闸门三：产能与依赖投影/);
+  assert.match(skill, /不要用 Issue 开关、PR 合入、CI 或成员进度自动改动滴答/);
+  assert.match(skill, /不把滴答勾选或删除反写到工程系统/);
+  assert.match(skill, /既有镜像被清理后不得按旧同步逻辑重建/);
+  assert.match(skill, /默认不写滴答/);
+  assert.match(skill, /写入日历须另获明确授权/);
 });
