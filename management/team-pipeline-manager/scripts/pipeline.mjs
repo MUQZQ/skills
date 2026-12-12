@@ -1,0 +1,190 @@
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { main } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/devops-collaborate.mjs";
+import { createPlatformApi } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/lib/gitea-sync-io.mjs";
+import { readTeamRow } from "../../../independent-tools/qeda-devops-collaboration/runtime/scripts/team-reader.mjs";
+import {
+  planningLeaves,
+  planningMonth,
+  monthlyPlan,
+  currentPlanningMonth,
+} from "../../../independent-tools/qeda-devops-collaboration/runtime/integrations/monthly-planning.mjs";
+
+const arrangements = new Set([
+  "暂停接新任务",
+  "仅接紧急任务",
+  "专项攻关",
+  "需要带教",
+]);
+const heading = "成员标识|临时安排|生效日|截止或复查日|备注";
+function validDate(value) {
+  const date = new Date(value);
+  return (
+    /^\d{4}-\d\d-\d\d$/.test(value) &&
+    Number.isFinite(date.valueOf()) &&
+    date.toISOString().startsWith(value)
+  );
+}
+
+// 备注永远不进入结果。历史区间只提示复查，临时限制不覆盖月度投入。
+export function readExceptions(text, team, ids, today) {
+  const active = new Map(),
+    expired = new Set(),
+    warnings = [];
+  const rows = text?.split(/\r?\n/).map((line) => line.trim()) ?? [];
+  const start = rows.findIndex(
+    (line) => line.replace(/\s/g, "") === "|" + heading + "|",
+  );
+  if (
+    start < 0 ||
+    !/^\|(?:\s*:?-{3,}:?\s*\|){5}$/.test(rows[start + 1] ?? "")
+  ) {
+    return { active, warnings: ["状态表缺失或表头异常，临时安排待核"] };
+  }
+  for (const [index, line] of rows.entries()) {
+    if (index <= start + 1 || !line) continue;
+    const cells = line.split("|").map((s) => s.trim());
+    const [, key, rule, from, to] = cells;
+    if (
+      cells.length !== 7 ||
+      cells[0] ||
+      cells.at(-1) ||
+      !/^\d+\/[^/\s]+$/.test(key) ||
+      !arrangements.has(rule) ||
+      !validDate(from) ||
+      !validDate(to) ||
+      from > to
+    ) {
+      warnings.push("状态表第" + (index + 1) + "行格式待核");
+      continue;
+    }
+    if (!key.startsWith(team + "/")) continue;
+    if (!ids.has(key)) {
+      warnings.push("状态表第" + (index + 1) + "行身份待核");
+      continue;
+    }
+    if (to < today) {
+      expired.add(key);
+      continue;
+    }
+    if (from > today) continue;
+    if (active.has(key)) {
+      active.set(key, "限制冲突待核");
+      warnings.push(key + " 存在重叠安排");
+    } else active.set(key, rule + " 至 " + to);
+  }
+  for (const key of expired)
+    if (!active.has(key)) active.set(key, "已到期待复查");
+  return { active, warnings };
+}
+
+export function snapshot(data, team, month, text, today) {
+  if (
+    !["members", "tasks", "bugs", "stages"].every((k) => Array.isArray(data[k]))
+  )
+    throw Error("团队数据缺失");
+  const plan = monthlyPlan(data, month);
+  const people = new Map(plan.members.map((m) => [team + "/" + m.id, m]));
+  if (people.size !== plan.members.length || plan.members.some((m) => !m.id))
+    throw Error("成员标识冲突");
+  const { active, warnings } = readExceptions(text, team, people, today);
+  const stages = new Map(data.stages.map((s) => [s.id, s]));
+  const pending = new Map();
+  const unassigned = [];
+  for (const item of planningLeaves(data)) {
+    const stage = stages.get(item.stageId);
+    if (item.status === "closed" || item.releaseVersion || stage?.isDone)
+      continue;
+    const key = team + "/" + item.assigneeId;
+    const task = {
+      编号: item.requirementKey || item.bugKey || item.id,
+      阶段: item.bugKey ? item.status : stage?.name,
+      目标月: planningMonth(item.iteration),
+      缺估算: !(Number(item.workload) > 0),
+      有阻塞记录: Boolean(item.blockedReason?.trim()),
+      SDD观测: item.sdd?.stage,
+    };
+    if (!people.has(key)) {
+      unassigned.push(task);
+      continue;
+    }
+    if (!pending.has(key)) pending.set(key, []);
+    pending.get(key).push(task);
+  }
+  return {
+    团队: team,
+    计划月份: month,
+    状态日期: today,
+    待核: warnings,
+    未匹配或未分配: unassigned,
+    成员: plan.members.map((m) => {
+      const key = team + "/" + m.id;
+      return {
+        成员标识: key,
+        姓名: m.name,
+        隐藏: m.hidden,
+        临时安排: active.get(key) ?? (warnings.length ? "待核" : "无已知例外"),
+        月计划人天: m.days,
+        月容量: m.capacity,
+        提示: m.invalidAllocation
+          ? "投入待核"
+          : m.days > m.capacity
+            ? "复核月计划"
+            : undefined,
+        未关闭: pending.get(key) ?? [],
+      };
+    }),
+  };
+}
+
+async function run([raw, month = currentPlanningMonth(), ...extra]) {
+  const team = Number(raw);
+  if (
+    !/^[1-9]\d*$/.test(raw) ||
+    !Number.isSafeInteger(team) ||
+    planningMonth(month) !== month ||
+    extra.length
+  )
+    throw Error("参数错误");
+  const { server, loggedIn } = await main(["login-status"]);
+  if (!loggedIn) throw Error("登录失效");
+  if (process.env.QEDAWORK_API_KEY) throw Error("身份来源冲突");
+  const api = createPlatformApi({ server });
+  const row = await readTeamRow(api, team);
+  const path = join(
+    homedir(),
+    ".cc-switch",
+    "local",
+    "team-pipeline",
+    "成员状态表.md",
+  );
+  const text = await readFile(path, "utf8").catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  const now = new Date();
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Shanghai",
+  }).format(now);
+  console.log(
+    JSON.stringify({
+      观测时间: now.toISOString(),
+      修订: row.revision,
+      ...snapshot(JSON.parse(row.data), team, month, text, today),
+    }),
+  );
+}
+if (
+  import.meta.main ??
+  (process.argv[1] &&
+    pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url)
+)
+  run(process.argv.slice(2)).catch(() => {
+    console.error(
+      "管道读取失败，检查团队ID、月份、本人登录、旧 API Key 冲突、团队快照和本地表。不得推断成员空闲。",
+    );
+    process.exitCode = 1;
+  });

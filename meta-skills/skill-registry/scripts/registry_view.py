@@ -90,6 +90,7 @@ TEST_COMMANDS = (
     _discover("orchestration/tests"),
     _discover("management/dida-task-manager/tests"),
     ("node", "--test", "management/dida-task-manager/tests/gitea-brief.test.mjs"),
+    ("node", "--test", "management/team-pipeline-manager/tests/pipeline.test.mjs"),
     _discover("management/disk-space-manager/tests"),
     _discover("management/workspace-organizer/tests"),
     ("node", "--test", "independent-tools/branch-manager/tools/pr-watch.test.mjs"),

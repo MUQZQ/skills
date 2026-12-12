@@ -828,7 +828,7 @@
     },
     "management": {
       "display_name": "管理",
-      "responsibility": "路由任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
+      "responsibility": "路由成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
       "intents": [
         "滴答清单",
         "TickTick",
@@ -849,7 +849,9 @@
         "磁盘空间盘点",
         "清理磁盘空间",
         "跨盘转移大文件",
-        "重复文件去重"
+        "重复文件去重",
+        "成员任务管道",
+        "团队负载与任务断档"
       ],
       "entry_path": "management/SKILL.md",
       "routing_source": "management/references/management-mapping.yaml",
@@ -880,6 +882,13 @@
             "盘点",
             "清理",
             "处理缓存与构建产物"
+          ]
+        },
+        "team-pipeline-manager": {
+          "aliases": [
+            "成员任务管道",
+            "团队交付阻塞",
+            "任务断档"
           ]
         }
       },

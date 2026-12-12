@@ -38,6 +38,14 @@
         "重复文件去重"
       ],
       "skill_name": "disk-space-manager"
+    },
+    "team-pipeline-manager": {
+      "intent": [
+        "成员任务管道",
+        "团队负载与任务断档",
+        "团队交付阻塞与个人介入建议"
+      ],
+      "skill_name": "team-pipeline-manager"
     }
   },
   "authority_scope": "domain_intent_routing",
