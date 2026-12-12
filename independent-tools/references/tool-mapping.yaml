@@ -65,27 +65,12 @@
       ],
       "skill_name": "prhelp-review-to-guide"
     },
-    "qeda-desktop-packaging": {
-      "intent": [
-        "明确指定在本机打包 QEDAgent 旧桌面架构（1030 交付线）",
-        "旧桌面安装包核验或本地 electron-builder/NSIS 排查"
-      ],
-      "skill_name": "qeda-desktop-packaging"
-    },
     "qeda-schematic-login": {
       "intent": [
         "登录启云方原理图站点",
         "实机验收前自动登录"
       ],
       "skill_name": "qeda-schematic-login"
-    },
-    "qeda-windows-release-cd": {
-      "intent": [
-        "QEDAgent 打包、出包或重打，默认使用远端流水线",
-        "upstream release1130、DSH 组合安装器、Gitea Actions 构建与交付",
-        "明确指定本地打包的 DSH 组合安装器"
-      ],
-      "skill_name": "qeda-windows-release-cd"
     },
     "qedai-submit-reimbursement": {
       "intent": [
@@ -149,6 +134,13 @@
         "团队沙箱需求或 PR 关联"
       ],
       "skill_name": "qeda-devops-collaboration"
+    },
+    "qedasdd-native": {
+      "intent": [
+        "通过原生 QEDASDD 澄清需求、分析和编写 Spec",
+        "接续 QEDASDD 平台角色任务或项目已有原生变更"
+      ],
+      "skill_name": "qedasdd-native"
     }
   },
   "authority_scope": "domain_intent_routing",

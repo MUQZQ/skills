@@ -21,7 +21,7 @@
 | 编码规范与重构 | `coding-standards/` | 通用编码约束与安全重构流程路由 |
 | 设计与视觉 | `design/` | UI/UX、前端界面、高保真源稿、图示、可视化和办公文档设计路由 |
 | 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻的系统化流程：装配链先通、声明面四处一致、证据驱动验证 |
-| 独立工具 | `independent-tools/` | 边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 桌面打包）、ZCode 套餐切换 |
+| 独立工具 | `independent-tools/` | 边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 发布测试报告）、ZCode 套餐切换 |
 | 文学创作 | `literary-creation/` | 小说、网文、短篇故事与微短剧的选题和创作能力路由 |
 | 元技能 | `meta-skills/` | Skill 创建、登记、评估与多客户端同步路由 |
 | 方法论 | `method-router/` | 方法论选择、跨阶段保持与证据反馈后的重选，指导任务判断、规划、检查和改进 |
@@ -34,7 +34,7 @@
 规范 `skill_name`，不重复保存物理路径。父 Skill 读取领域映射后，再通过根注册表解析实际路径。
 
 <!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
-当前根注册表包含 10 个领域、100 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、99 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
 
 <!-- END GENERATED registry_view:counts -->
 

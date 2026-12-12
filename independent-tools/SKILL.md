@@ -1,6 +1,6 @@
 ---
 name: independent-tools
-description: 独立工具域统一入口。用于识别并路由边界清晰的专业工具任务，包括媒体转换、Git 分支、浏览器端到端测试、U 盘 Git 同步、环境管理、QEDAgent 桌面打包、OBS 窗口录制与录屏剪辑、Excel 发布测试报告、功能清单生成传统测试用例与脑图、QEDAI 报销登记与本地台账、Magpie 模型路由和 ZCode 套餐切换。只选择一个主工具，不承担跨域编排。
+description: 独立工具域统一入口。用于识别并路由边界清晰的专业工具任务，包括媒体转换、Git 分支、浏览器端到端测试、U 盘 Git 同步、环境管理、QEDAgent 发布测试报告、OBS 窗口录制与录屏剪辑、Excel 发布测试报告、功能清单生成传统测试用例与脑图、QEDAI 报销登记与本地台账、Magpie 模型路由和 ZCode 套餐切换。只选择一个主工具，不承担跨域编排。
 ---
 
 # 独立工具域
@@ -27,8 +27,8 @@ QEDA 体系内工具按交付链路分组；具体边界与前置条件以各叶
 
 | 分组 | Skill | 何时选它 |
 |------|-------|---------|
-| 需求与 BUG | `qeda-devops-collaboration` | 已接入 QEDADevOps 团队沙箱的登记、编号关联、PR 关联、个人待办；独立 SDD 作业不用它 |
+| 需求分析与规格 | `qedasdd-native` | 通过 QEDASDD 澄清需求、编写 Spec 或接续原生角色任务；联动团队沿用原有工作项关联与授权 |
+| 需求与 BUG | `qeda-devops-collaboration` | 已接入 QEDADevOps 团队沙箱的登记、编号关联、PR 关联、个人待办；需要分析或编写规格时接续 QEDASDD 原生流程 |
 | 测试用例与报告 | `qeda-feature-test-cases`、`release-test-report` | 出包前从功能清单产用例基线用前者；发布测试阶段回填实测出报告用后者 |
 | 浏览器与检视 | `playwright-testing`、`prhelp-review-to-guide` | ParamCompare 浏览器端到端测试用前者；从 PrHelp 提取检视记录与指导用后者 |
-| 打包与交付 | `qeda-windows-release-cd`、`qeda-desktop-packaging` | 默认远端流水线出包用前者；仅旧架构（1030 交付线）本地构建用后者 |
 | 平台账号与报销 | `qeda-schematic-login`、`qedai-submit-reimbursement` | 方枢/方书登录与测试账号用前者；订阅报销登记与台账用后者 |

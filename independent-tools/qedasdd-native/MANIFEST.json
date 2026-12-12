@@ -1,0 +1,30 @@
+{
+  "name": "qedasdd-native",
+  "version": "20261209.1",
+  "packageRole": "native-sdd",
+  "devopsRequired": false,
+  "python": "3 standard library",
+  "nativeClientSource": {
+    "url": "https://qedai07.df2cloud.com:12345/qedasdd/qeda_task.py",
+    "sha256": "ac9f42aa03a4dfa66c0bfb59978a849eb5170759c5bee57ab24e19ee108facc5",
+    "bytes": 11771
+  },
+  "files": {
+    "SKILL.md": {
+      "bytes": 3472,
+      "sha256": "43c3fb482dafd8f0716393b11344df579d4d019579a03552baf74657d81a109e"
+    },
+    "references/client.md": {
+      "bytes": 1704,
+      "sha256": "beb5df472a7e9e79f1263341c5ff6e9491fa2f294e2bf8ba542307848847305c"
+    },
+    "scripts/client-provenance.json": {
+      "bytes": 172,
+      "sha256": "3bc37248b7c5936b23bde5e088a9b1224775a39096c4f10f967cbc7337106e54"
+    },
+    "scripts/qeda_task.py": {
+      "bytes": 11771,
+      "sha256": "ac9f42aa03a4dfa66c0bfb59978a849eb5170759c5bee57ab24e19ee108facc5"
+    }
+  }
+}

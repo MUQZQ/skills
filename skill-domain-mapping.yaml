@@ -195,7 +195,7 @@
     },
     "independent-tools": {
       "display_name": "独立工具",
-      "responsibility": "边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 桌面打包）、ZCode 套餐切换",
+      "responsibility": "边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 发布测试报告）、ZCode 套餐切换",
       "intents": [
         "专业单用途工具",
         "媒体转换",
@@ -203,10 +203,10 @@
         "QEDAI 订阅费用报销登记",
         "本地报销台账与图片哈希查重",
         "Magpie 模型路由与分组",
-        "QEDAgent 桌面安装包构建与交付",
         "Excel 发布测试报告与正式包冒烟",
         "从功能清单生成传统测试用例与功能脑图",
-        "ZCode 套餐与定时任务模型切换"
+        "ZCode 套餐与定时任务模型切换",
+        "QEDASDD 原生需求澄清与规格设计"
       ],
       "entry_path": "independent-tools/SKILL.md",
       "routing_source": "independent-tools/references/tool-mapping.yaml",
@@ -274,20 +274,6 @@
             "规格或契约拆成可执行"
           ]
         },
-        "qeda-desktop-packaging": {
-          "aliases": [
-            "旧桌面架构",
-            "交付线",
-            "本地安装包构建"
-          ]
-        },
-        "qeda-windows-release-cd": {
-          "aliases": [
-            "打包默认使用远端流水线",
-            "适用于",
-            "打包"
-          ]
-        },
         "qeda-schematic-login": {
           "aliases": [
             "登录启云方原理图站点",
@@ -349,6 +335,13 @@
             "QEDADevOps 团队沙箱协作",
             "DevOps 需求与 BUG 管理",
             "团队沙箱需求或 PR 关联"
+          ]
+        },
+        "qedasdd-native": {
+          "aliases": [
+            "QEDASDD 原生包",
+            "QEDASDD 需求分析",
+            "原生 SDD 规格设计"
           ]
         }
       },
