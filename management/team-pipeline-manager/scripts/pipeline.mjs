@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { parseArgs } from "node:util";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
@@ -140,7 +142,124 @@ export function snapshot(data, team, month, text, today) {
   };
 }
 
-async function run([raw, month = currentPlanningMonth(), ...extra]) {
+// 按同一提交读取整批对象，避免工作区改动和分支前移影响对账。
+export function readOwners(repo) {
+  const git = (args, input) =>
+    execFileSync("git", ["--no-replace-objects", "-C", repo, ...args], {
+      input,
+      timeout: 15000,
+      maxBuffer: 32 * 1024 * 1024,
+      windowsHide: true,
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+  const commit = git([
+    "rev-parse",
+    "--verify",
+    "refs/remotes/origin/main^{commit}",
+  ])
+    .toString()
+    .trim();
+  const paths = git([
+    "ls-tree",
+    "-rz",
+    "--name-only",
+    commit,
+    "--",
+    "openspec/features/",
+  ])
+    .toString()
+    .split("\0")
+    .filter(
+      (p) => p.endsWith(".json") && p !== "openspec/features/_catalog.json",
+    );
+  if (!paths.length || paths.some((p) => /[\r\n]/.test(p)))
+    throw Error("清单路径异常");
+  const data = git(
+    ["cat-file", "--batch"],
+    paths.map((p) => commit + ":" + p + "\n").join(""),
+  );
+  let offset = 0;
+  const records = [];
+  for (const path of paths) {
+    const end = data.indexOf(10, offset);
+    const header = data
+      .toString("ascii", offset, end)
+      .match(/^[a-f0-9]+ blob (\d+)$/);
+    if (!header) throw Error("清单对象不可读");
+    const start = end + 1;
+    offset = start + Number(header[1]) + 1;
+    if (data[offset - 1] !== 10) throw Error("清单截断");
+    const { value: v } = JSON.parse(data.toString("utf8", start, offset - 1));
+    if (typeof v?.name !== "string" || !v.name.trim())
+      throw Error("清单格式异常");
+    const category = path.endsWith("/_feature.json");
+    const item = {
+      名称: v.name,
+      路径: path,
+      层级: category ? "分类" : "具体特性",
+    };
+    if (v.owner == null || v.owner === "") {
+      if (!category && v.catalog === true)
+        records.push({ ...item, 账号: null });
+      continue;
+    }
+    if (
+      typeof v.owner !== "string" ||
+      !v.owner.trim() ||
+      v.owner.trim() !== v.owner
+    )
+      throw Error("账号格式异常");
+    const status = ["已确认", "暂定"].includes(v.ownerStatus)
+      ? v.ownerStatus
+      : "待核";
+    records.push({ ...item, 账号: v.owner, 状态: status });
+  }
+  if (!records.some((r) => r.账号)) throw Error("无可核对的负责人");
+  return { commit, records };
+}
+
+export function attachOwners(report, members, { commit, records }) {
+  const owners = Map.groupBy(records, (r) => r.账号);
+  const accounts = Map.groupBy(members, (m) => m.accountId);
+  const byId = new Map(
+    members.map((m) => [report.团队 + "/" + m.id, m.accountId]),
+  );
+  for (const person of report.成员) {
+    const account = byId.get(person.成员标识);
+    if (
+      !account ||
+      accounts.get(account).length !== 1 ||
+      !owners.has(account)
+    ) {
+      person.责任待核 = !account
+        ? "缺少账号"
+        : accounts.get(account).length !== 1
+          ? "账号重复"
+          : "Git 无对应登记";
+      continue;
+    }
+    person.责任登记 = owners.get(account);
+  }
+  const unmatched = records.filter(
+    (r) => r.账号 && accounts.get(r.账号)?.length !== 1,
+  );
+  report.Git责任 = {
+    提交: commit,
+    匹配人数: report.成员.filter((m) => m.责任登记).length,
+    未唯一匹配: unmatched,
+    未登记负责人: owners.get(null) ?? [],
+  };
+}
+
+async function run(args) {
+  const {
+    values: { repo },
+    positionals: [raw, month = currentPlanningMonth(), ...extra],
+  } = parseArgs({
+    args,
+    options: { repo: { type: "string" } },
+    allowPositionals: true,
+  });
   const team = Number(raw);
   if (
     !/^[1-9]\d*$/.test(raw) ||
@@ -169,11 +288,24 @@ async function run([raw, month = currentPlanningMonth(), ...extra]) {
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Shanghai",
   }).format(now);
+  const data = JSON.parse(row.data);
+  const report = snapshot(data, team, month, text, today);
+  if (repo) {
+    let catalog;
+    try {
+      catalog = readOwners(repo);
+    } catch {
+      report.待核.push(
+        "Git 责任待核，请核对仓库路径、origin/main 与 openspec/features 清单格式，按技能手工核查",
+      );
+    }
+    if (catalog) attachOwners(report, data.members, catalog);
+  } else report.待核.push("未指定 --repo，Git 责任待核");
   console.log(
     JSON.stringify({
       观测时间: now.toISOString(),
       修订: row.revision,
-      ...snapshot(JSON.parse(row.data), team, month, text, today),
+      ...report,
     }),
   );
 }
