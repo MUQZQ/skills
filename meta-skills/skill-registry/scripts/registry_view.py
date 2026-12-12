@@ -83,6 +83,7 @@ def _discover(directory: str, pattern: str = "test_*.py") -> tuple[str, ...]:
 
 TEST_COMMANDS = (
     _discover("tests"),
+    ("node", "--test", "tests/devops-cli.test.mjs"),
     _discover("code-review/tests"),
     _discover("design/tests"),
     _discover("design/ui-ux-pro-max/scripts/tests"),

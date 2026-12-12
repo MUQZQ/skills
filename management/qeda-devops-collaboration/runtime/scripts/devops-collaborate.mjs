@@ -120,4 +120,5 @@ export async function main(args=process.argv.slice(2),deps={}) {
   }
   fail('SDD_FACT_RETRY_PENDING')
 }
-if(isMain(import.meta.url))main().then(result=>{console.log(JSON.stringify(result,null,2));if(result.ok===false)process.exitCode=1}).catch(error=>{console.error(JSON.stringify({ok:false,error:sanitizedError(error)}));process.exitCode=1})
+// 客户端目录链接会改变入口路径。优先由 Node 判断主模块，导入时不执行命令。
+if(import.meta.main ?? isMain(import.meta.url))main().then(result=>{console.log(JSON.stringify(result,null,2));if(result.ok===false)process.exitCode=1}).catch(error=>{console.error(JSON.stringify({ok:false,error:sanitizedError(error)}));process.exitCode=1})

@@ -1,6 +1,6 @@
 {
   "name": "qeda-devops-collaboration",
-  "version": "20261210.2",
+  "version": "20261212.1",
   "kind": "internal-workspace-build",
   "packageRole": "optional-devops-adapter",
   "nativeWorkflow": "qedasdd-native or existing project QEDASDD",
@@ -99,8 +99,8 @@
       "sha256": "dc6aa77a3c99cfa7f2030aefabaad96ef9c5168c166d23c9db9a9e46120076a1"
     },
     "runtime/scripts/devops-collaborate.mjs": {
-      "bytes": 10858,
-      "sha256": "80c5351dafaf6407cf94d830c1ea12735e20de1ede447135eb92b9d8b8a6e6bb"
+      "bytes": 10988,
+      "sha256": "842e43e51e4432276a64a582f9461e5c29f41df12367836f870d80a7a1a5d4ec"
     },
     "runtime/scripts/gitea-lib.mjs": {
       "bytes": 760922,
