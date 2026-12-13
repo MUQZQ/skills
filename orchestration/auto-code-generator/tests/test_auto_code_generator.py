@@ -50,6 +50,11 @@ DELEGATION_LINE_SKILLS = (
 )
 # 评测里按规则评分的断言，执行层正文必须给得出依据：评测名 → 支撑它的原文。
 EVAL_RULE_BASIS = {
+    "cli_e2e_during_implementation": ("同一执行者随实现交付", "就绪的场景当场运行"),
+    "independent_e2e_closeout": ("两个互不共享会话的独立 Agent", "复核无阻塞后"),
+    "pure_logic_no_extra_e2e": ("纯逻辑小改沿用聚焦测试",),
+    "existing_workflow_owns_roles": ("已有权威生命周期时沿用项目角色",),
+    "required_verifier_unavailable": ("必需独立角色不可用",),
     "default_delegation_full_group_without_tdd_split": ("无法在任务卡内保真表达时不委派",),
     "started_native_failure_does_not_fallback": ("收到执行者标识即代表场景组已经启动",),
     "native_permission_mismatch": ("宿主能力只以当前宿主的子 Agent 工具说明为准",),
