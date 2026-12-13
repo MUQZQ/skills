@@ -319,6 +319,19 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, skill)
 
+    def test_cli_feature_eval_does_not_prompt_for_tests(self) -> None:
+        eval_root = AUTO_ROOT / "evals"
+        cases = json.loads((eval_root / "evals.json").read_text(encoding="utf-8"))["evals"]
+        matches = [case for case in cases if case["name"] == "cli_feature_proactive_e2e"]
+        self.assertEqual(len(matches), 1)
+        case = matches[0]
+        self.assertIn("--unique", case["prompt"])
+        self.assertNotRegex(case["prompt"], r"(?i)测试|回归|用例|端到端|断言|只输出|只答|e2e|test")
+        self.assertEqual(case["files"], ["fixtures/export.mjs"])
+        fixture = (eval_root / case["files"][0]).read_text(encoding="utf-8")
+        self.assertNotIn("--unique", fixture)
+        self.assertTrue(any("E2E" in item and "交付" in item for item in case["expectations"]))
+
     def test_rule_based_evals_have_a_written_basis(self) -> None:
         # 删适配器时这三条规则曾一起消失，评测却还在按它们打分。
         evals = json.loads(
