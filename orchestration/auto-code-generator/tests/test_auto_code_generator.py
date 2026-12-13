@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
 from __future__ import annotations
 
 import json
 import re
 import unittest
 from pathlib import Path
-
 
 SKILLS_ROOT = Path(__file__).resolve().parents[3]
 AUTO_ROOT = SKILLS_ROOT / "orchestration" / "auto-code-generator"
@@ -256,7 +254,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
             with self.subTest(skill=name):
                 domain_name, _ = skills[name]
                 skill_text = (SKILLS_ROOT / domain_name / name / "SKILL.md").read_text(encoding="utf-8")
-                frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)
+                frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.DOTALL)
                 self.assertIsNotNone(frontmatter, name)
                 self.assert_no_retired_tokens(
                     frontmatter.group(1), name, RETIRED_DELEGATION_TOKENS
@@ -350,7 +348,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         for root in (MANAGEMENT_ROOT, SCHEDULING_ROOT):
             domain_name, _ = skills[root.name]
             skill_text = (SKILLS_ROOT / domain_name / root.name / "SKILL.md").read_text(encoding="utf-8")
-            frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)
+            frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.DOTALL)
             self.assertIsNotNone(frontmatter, root.name)
             self.assertIn("description:", frontmatter.group(1), root.name)
 
@@ -359,7 +357,7 @@ class AutoCodeGeneratorContractTests(unittest.TestCase):
         # 归并说明必须是同一组字段，任务卡才是两个 Skill 的共同接口。
         management = (MANAGEMENT_ROOT / "SKILL.md").read_text(encoding="utf-8")
         skill = (AUTO_ROOT / "SKILL.md").read_text(encoding="utf-8")
-        card = re.search(r"```text\n(目标：.*?)\n```", management, re.S)
+        card = re.search(r"```text\n(目标：.*?)\n```", management, re.DOTALL)
         rule = re.search(r"(?m)^\| R1 \| 委派前写清(.+?) \|", management)
         self.assertIsNotNone(card)
         self.assertIsNotNone(rule)
