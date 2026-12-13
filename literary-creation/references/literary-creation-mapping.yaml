@@ -11,6 +11,10 @@
         "原创风险与撞题筛查"
       ],
       "skill_name": "novel-topic-discovery"
+    },
+    "microdrama-production-pipeline": {
+      "intent": ["微短剧视频生产流水线", "分镜台账与镜头状态跟踪", "生成任务、审片与成本复盘"],
+      "skill_name": "microdrama-production-pipeline"
     }
   },
   "authority_scope": "domain_intent_routing",

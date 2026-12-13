@@ -334,12 +334,13 @@
     },
     "literary-creation": {
       "display_name": "文学创作",
-      "responsibility": "小说、网文、短篇故事与微短剧的选题和创作能力路由",
+      "responsibility": "小说、网文、短篇故事与微短剧的选题、创作和制作流程路由",
       "intents": [
         "小说与网文选题",
         "短篇爽文策划",
         "短视频故事与微短剧选题",
-        "原创风险筛查"
+        "原创风险筛查",
+        "微短剧制作流水线"
       ],
       "entry_path": "literary-creation/SKILL.md",
       "routing_source": "literary-creation/references/literary-creation-mapping.yaml",
@@ -350,9 +351,12 @@
             "短篇爽文",
             "当用户提出"
           ]
+        },
+        "microdrama-production-pipeline": {
+          "aliases": ["微短剧生产流水线", "分镜台账", "镜头质检与重做"]
         }
       },
-      "boundary": "小说、网文与短剧的选题策划与审读"
+      "boundary": "小说、网文与短剧的选题策划、审读和微短剧制作流程"
     },
     "meta-skills": {
       "display_name": "元技能",
