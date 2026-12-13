@@ -109,6 +109,10 @@ canon/剧本 → 分镜表 → 机器可读台账 → 镜头状态机 → 参考
 
 废片多来自未预演就生成、参考不合格、一镜多动作、把文字交给模型。按杠杆先做不花积分的准备（预演、锁资产、拆短镜、锁首帧、文字后期），再花积分。原因→对策清单与低成本首镜流程见 `references/reduce-rework.md`。
 
+## 即梦桌面端出片通道
+
+需要用已登录的「即梦 AI」桌面端本地 Agent 批量出图/出片并落到指定画布时，按 `references/jimeng-desktop-agent-channel.md` 操作：动态发现回环端口、`submit_input` 的 `input.parts` 结构、从画布 URL 取 `project_id`、`canvas_video_generate`/`canvas_tasks` 流程，以及积分确认的 `confirmation_requested` 回复字段（`decision=confirm` + 逐项 `approved_credits`）。每次报价仍须先与用户确认额度。
+
 ## 实战反例
 
 | 想法 | 现实 | 规则 |
