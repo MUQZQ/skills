@@ -113,6 +113,14 @@ canon/剧本 → 分镜表 → 机器可读台账 → 镜头状态机 → 参考
 
 需要用已登录的「即梦 AI」桌面端本地 Agent 批量出图/出片并落到指定画布时，按 `references/jimeng-desktop-agent-channel.md` 操作：动态发现回环端口、`submit_input` 的 `input.parts` 结构、从画布 URL 取 `project_id`、`canvas_video_generate`/`canvas_tasks` 流程，以及积分确认的 `confirmation_requested` 回复字段（`decision=confirm` + 逐项 `approved_credits`）。每次报价仍须先与用户确认额度。
 
+## 端到端创作体系
+
+从点子/小说到可送审竖屏成片的六层结构（事实基座→文本→分镜与资产→画面生成→声音与剪辑→质检送审），每层的唯一产物、门禁、以及 AI 与人的分工，见 `references/creation-system.md`。核心原则：审美与合规由人拍板，工程与重复交给 AI；先锁资产再生镜头；配音用自然音色、剪辑由旁白驱动。
+
+## 生态项目与案例
+
+可接入本流水线的开源项目（剪映草稿自动化、自动卡节奏/解说配音、一键成片、画面模型）及成片案例，见 `references/eco-projects.md`。优先采用：`pyJianYingDraft` / `capcut-cli` 做剪映草稿脚本化，`NarratoAI` / `video-recap-skills` 借解说配音思路。第三方代码采用前核实许可证与兼容性，运行前征得用户同意。
+
 ## 实战反例
 
 | 想法 | 现实 | 规则 |
