@@ -95,6 +95,7 @@ TEST_COMMANDS = (
     _discover("management/disk-space-manager/tests"),
     _discover("management/workspace-organizer/tests"),
     ("node", "--test", "independent-tools/branch-manager/tools/pr-watch.test.mjs"),
+    ("node", "--test", "independent-tools/qeda-schematic-login/scripts/login.test.mjs"),
     _discover("independent-tools/screenrecord-short-voiceover/tests"),
 )
 TEST_TIMEOUT_SECONDS = 600
