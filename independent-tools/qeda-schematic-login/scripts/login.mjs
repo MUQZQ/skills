@@ -12,10 +12,11 @@
 //
 // 全局参数：--cdp <本机调试地址>（默认 http://127.0.0.1:9222）、--target <页签 ID>
 
-import { randomInt, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { reserve } from './reservations.mjs'
 
 const SCHEMATIC = 'https://schematic.qyf.df2cloud.com'
 
@@ -58,12 +59,50 @@ function testAccounts() {
   return available
 }
 
+// 只有已知未点击或拿到明确拒绝时才解除提交状态。
+class LoginRejected extends Error {}
+
 function selectTestAccount(current) {
   const available = testAccounts()
-  if (!current) return available[randomInt(available.length)]
   const match = available.find((row) => row.account.toLowerCase() === current.toLowerCase())
-  if (!match) throw new Error('ACCOUNT_MISMATCH 当前身份不属于可用测试账号，保留原现场')
+  if (!match) throw new LoginRejected('ACCOUNT_MISMATCH 当前身份不属于可用测试账号，保留原现场')
   return match
+}
+
+const LOCALAPP = 'https://qedai.df2cloud.com'
+
+function localAppKey() {
+  const configDir = process.env.LOCALAPP_CONFIG_DIR?.trim() ||
+    join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'localapp')
+  const { currentProfile, profiles } = JSON.parse(readFileSync(join(configDir, 'profiles.json'), 'utf8'))
+  if (!profiles || Array.isArray(profiles) || typeof profiles !== 'object') return
+  const matches = Object.entries(profiles).filter(([, profile]) =>
+    [LOCALAPP, LOCALAPP + '/'].includes(profile?.serverUrl))
+  // 先确认身份再校验密钥，当前身份缺少密钥时不能代用他人的配置。
+  const selected = matches.find(([name]) => name === currentProfile) ?? (matches.length === 1 ? matches[0] : null)
+  const key = selected?.[1]?.apiKey
+  if (typeof key === 'string' && /^[\x21-\x7e]+$/.test(key)) return key
+}
+
+async function recordUsage(account, action) {
+  let reason = '缺少明确匹配的 LocalApp 个人配置'
+  try {
+    const key = localAppKey()
+    if (key) {
+      reason = '台账请求失败或返回异常'
+      const response = await fetch(LOCALAPP + '/serve/qinzuoquan/qeda-schematic-usage/api/mutations/%24usage.record', {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+        headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+        body: JSON.stringify({ params: { account, action } }),
+      })
+      if (response.ok && (await response.json())?.success === true) return
+    }
+  } catch (error) {
+    if (error.name === 'TimeoutError') reason = '台账请求超时'
+  }
+  console.warn('USAGE_FAILED ' + reason + '，本次登录仍有效')
 }
 
 async function listPages() {
@@ -193,7 +232,7 @@ async function runAuto() {
     const submitting = process.argv.includes('--submit')
     if (!state.login) {
       if (submitting) throw new Error('FORM_CHANGED 原登录表单已离开')
-      const loggedIn = await waitForLogin(evalJs, { test: true })
+      const loggedIn = await waitForLogin(evalJs, { target: page.id })
       if (loggedIn) return
     }
     const current = await evalJs(`document.querySelector('input.el-input__inner')?.value ?? null`)
@@ -201,10 +240,18 @@ async function runAuto() {
     if (submitting) {
       if (!targetId || !current) throw new Error('FORM_CHANGED 缺少原登录页签或账号')
       const row = selectTestAccount(current)
-      await submit(evalJs, row)
-      return await waitForLogin(evalJs, { test: true, expected: row.account })
+      const { onSubmitError } = await reserve(cdpUrl, page.id, [row], 'submit')
+      try {
+        await submit(evalJs, row)
+        return await waitForLogin(evalJs, { target: page.id, expected: row.account })
+      } catch (error) {
+        onSubmitError(error instanceof LoginRejected)
+        throw error
+      }
     }
-    await prepareCaptcha(evalJs, selectTestAccount(current), true)
+    const candidates = current ? [selectTestAccount(current)] : testAccounts()
+    const { row } = await reserve(cdpUrl, page.id, candidates, current ? 'prefill' : 'prepare')
+    await prepareCaptcha(evalJs, row, true)
     console.log('TARGET=' + page.id)
   } finally {
     ws.close()
@@ -287,7 +334,7 @@ async function runSubmit() {
 
 async function submit(evalJs, row) {
   const captcha = row ? process.env.QEDA_SCHEMATIC_CAPTCHA : argValue('captcha')
-  if (!/^\d{4}$/.test(captcha)) throw new Error('验证码应为 4 位数字')
+  if (!/^\d{4}$/.test(captcha)) throw new LoginRejected('验证码应为 4 位数字')
   const submitted = await evalJs(`(function(){
     var set = function(el, v) {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v)
@@ -307,10 +354,11 @@ async function submit(evalJs, row) {
     button.click()
     return 'submitted'
   })()`)
-  if (submitted !== 'submitted') throw new Error('提交失败：' + submitted)
+  if (submitted === 'FORM_CHANGED' || submitted === 'no-button') throw new LoginRejected('提交失败：' + submitted)
+  if (submitted !== 'submitted') throw new Error('未确认提交结果')
 }
 
-async function waitForLogin(evalJs, { test = false, expected } = {}) {
+async function waitForLogin(evalJs, { target, expected } = {}) {
   let portalDenied = false
   let professionalSelected = false
   const deadline = Date.now() + 25000
@@ -331,16 +379,18 @@ async function waitForLogin(evalJs, { test = false, expected } = {}) {
     if (!state.login && !state.portalDenied && !state.transitioning) {
       const actual = await sessionAccount(evalJs)
       if (!actual) continue
-      if (test) {
+      if (target) {
         const row = selectTestAccount(actual)
-        if (expected && row.account !== expected) throw new Error('ACCOUNT_MISMATCH 业务账号与提交账号不一致')
+        if (expected && row.account !== expected) throw new LoginRejected('ACCOUNT_MISMATCH 业务账号与提交账号不一致')
+        const { recovering } = await reserve(cdpUrl, target, [row], expected ? 'submitted' : 'confirm')
+        await recordUsage(row.account, expected || recovering ? 'login' : 'reuse')
       }
       console.log('LOGIN_OK 方枢业务会话已确认')
       return true
     }
     if (state.login) {
       // 首页在检查期间跳回登录表单时，本次调用继续取号。
-      if (test && !expected) return false
+      if (target && !expected) return false
       const reason = await evalJs(`(() => {
         const text = document.body.innerText || ''
         if (/账号或密码验证失败|密码错误|锁定/.test(text)) return 'CREDENTIAL_REJECTED'
@@ -348,12 +398,11 @@ async function waitForLogin(evalJs, { test = false, expected } = {}) {
         if (/二次验证|短信验证/.test(text) || /修改密码/.test(document.querySelector('.el-dialog__wrapper:not([style*="display: none"]) .el-dialog__title')?.innerText || '')) return 'EXTRA_AUTH_REQUIRED'
         return ''
       })()`)
-      if (reason) throw new Error(reason + ' 登录尚未完成')
+      if (reason) throw new LoginRejected(reason + ' 登录尚未完成')
     }
   }
-  throw new Error(
-    portalDenied ? 'LOGIN_PORTAL_DENIED 门户返回无权限，尚未确认方枢业务会话' : 'LOGIN_TIMEOUT 尚未确认方枢业务会话',
-  )
+  if (portalDenied) throw new LoginRejected('LOGIN_PORTAL_DENIED 门户返回无权限，尚未确认方枢业务会话')
+  throw new Error('LOGIN_TIMEOUT 尚未确认方枢业务会话')
 }
 
 // ---------- enter ----------
