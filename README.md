@@ -40,6 +40,30 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 
 文学选题和微短剧制作的路由示例见 [文学创作领域入口](literary-creation/SKILL.md)。
 
+### 可选的 Skill 候选检索
+
+在 ccs 根目录用 Python 3.12 或更高版本运行。输出中的 `stages` 列出实际成功的步骤，
+`candidates` 给出至多 5 个候选。按候选所属领域继续走正式路由。
+
+```powershell
+python meta-skills/skill-registry/scripts/search_skills.py "整理浏览器收藏夹"
+python meta-skills/skill-registry/scripts/search_skills.py "整理浏览器收藏夹" --offline
+```
+
+精确名称直接在本地解析。其他查询先匹配注册名称、别名和可用的 JSON 意图，
+再用领域入口补足候选池，最多取 16 项。默认使用进程环境中的可选配置。
+
+| 环境变量 | 用途 |
+|---|---|
+| `CCS_BASE_URL` | HTTPS 模型网关的版本根地址 |
+| `CCS_API_KEY` | 网关凭据，仅在本机设置 |
+| `CCS_EMBEDDING_MODEL` | 通过 `/embeddings` 按余弦相似度选出至多 8 项 |
+| `CCS_RERANKER_MODEL` | 通过 `/rerank` 对已有候选重排 |
+
+网关、凭据和对应模型名齐全时，脚本向网关发送查询短语和候选元数据。
+敏感查询用 `--offline`。缺少配置时跳过相应步骤，接口失败时在标准错误输出告警，
+继续使用其余可用步骤。纯本地模式无匹配时返回空列表，可直接查领域映射。
+
 ### 方法论路由契约
 
 方法论领域使用 `route_context` 描述任务，按 `highest_priority_then_specificity` 匹配。
