@@ -25,6 +25,7 @@ REGISTRY_NAME = "skill-domain-mapping.yaml"
 METHOD_SKILL = Path("method-router") / "SKILL.md"
 COUNTED_DOMAIN = "method-router"
 DOMAIN_TEXT_FIELDS = ("display_name", "responsibility", "entry_path", "routing_source")
+REGISTRY_NAME_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 BEGIN_TEMPLATE = (
     "<!-- BEGIN GENERATED {name}：由 meta-skills/skill-registry/scripts/registry_view.py"
@@ -100,23 +101,77 @@ TEST_COMMANDS = (
 TEST_TIMEOUT_SECONDS = 600
 
 
-def load_registry(path: Path) -> dict:
-    """读取根注册表并检查它的结构；它是 JSON 内容，有问题时给出明确错误。"""
+def _domain_path(root: Path, domain: str, source: str) -> Path:
+    """只接受领域内的相对路径，防止目录穿越或链接指向外部。"""
+    parts = source.split("/")
+    if (
+        len(parts) < 2
+        or parts[0] != domain
+        or any(
+            not re.fullmatch(r"[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*", part)
+            for part in parts[1:]
+        )
+    ):
+        raise ValueError(f"领域 {domain} 的路径无效：{source}")
+    path = root / source
+    if path.resolve() != path:
+        raise ValueError(f"领域 {domain} 的链接路径越界：{source}")
+    return path
+
+
+def _load_catalog(root: Path, domain: str, config: dict) -> dict:
+    """只允许读取本域的叶子清单，拒绝跨域、目录穿越和链接逃逸。"""
+    source = f"{domain}/skills.json"
+    if config.get("skills_source") != source or "skills" in config:
+        raise ValueError(f"领域 {domain} 必须只用 skills_source 指向 {source}")
+    path = _domain_path(root, domain, source)
     try:
+        skills = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError(f"无法解析叶子清单 {source}：{error}") from error
+    if not isinstance(skills, dict):
+        raise ValueError(f"{source} 应为叶子对象")
+    return skills
+
+
+def load_registry(path: Path) -> dict:
+    """展开各域清单，保持调用方读取 domains[领域]["skills"] 的契约。"""
+    path = path.resolve()
+    try:
+        # 客户端可能用硬链接发布根表，其下的领域 Junction 仍指向权威仓库。
+        if path.parent != ROOT and path.samefile(ROOT / REGISTRY_NAME):
+            path = ROOT / REGISTRY_NAME
         registry = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise ValueError(f"无法解析根注册表 {path}：{error}") from error
     domains = registry.get("domains") if isinstance(registry, dict) else None
     if not isinstance(domains, dict) or not domains:
         raise ValueError("根注册表结构不完整：domains 应是非空对象")
     for name, config in domains.items():
-        if not isinstance(config, dict) or not isinstance(config.get("skills"), dict):
+        if not REGISTRY_NAME_PATTERN.fullmatch(name) or not isinstance(config, dict):
+            raise ValueError(f"根注册表结构不完整：无效领域 {name}")
+        if registry.get("version") == "2.0" or "skills_source" in config:
+            config["skills"] = _load_catalog(path.parent, name, config)
+        elif not isinstance(config.get("skills"), dict):
             raise ValueError(f"根注册表结构不完整：领域 {name} 缺少 skills 对象")
+        source = config.get("skills_source", name)
+        for leaf, entry in config["skills"].items():
+            if not REGISTRY_NAME_PATTERN.fullmatch(leaf):
+                raise ValueError(f"{source} 的叶子名称无效：{leaf}")
+            _domain_path(path.parent, name, f"{name}/{leaf}/SKILL.md")
+            aliases = entry.get("aliases") if isinstance(entry, dict) else None
+            if not isinstance(aliases, list) or not all(
+                isinstance(alias, str) and alias.strip() for alias in aliases
+            ):
+                raise ValueError(f"{source} 的 {leaf} 缺少有效的 aliases 列表")
         for field in DOMAIN_TEXT_FIELDS:
             if field in config and not isinstance(config[field], str):
                 raise ValueError(
                     f"根注册表结构不完整：领域 {name} 的 {field} 应是字符串"
                 )
+        for field in ("entry_path", "routing_source"):
+            if field in config:
+                _domain_path(path.parent, name, config[field])
     return registry
 
 
@@ -296,6 +351,11 @@ def newline_drift(root: Path, registry: dict) -> list[str]:
     """注册表与各域映射文件须保留文件末尾换行。"""
     sources = [root / REGISTRY_NAME]
     sources += [
+        root / config["skills_source"]
+        for config in registry["domains"].values()
+        if "skills_source" in config
+    ]
+    sources += [
         root / config["routing_source"]
         for config in registry["domains"].values()
         if config["routing_source"].endswith("mapping.yaml")
@@ -313,9 +373,7 @@ def budget_drift(root: Path, registry: dict) -> list[str]:
     registry_path = root / REGISTRY_NAME
     size = registry_path.stat().st_size
     if size > BUDGET["registry_bytes"]:
-        drift.append(
-            f"根注册表 {size} 字节，超过预算 {BUDGET['registry_bytes']} 字节"
-        )
+        drift.append(f"根注册表 {size} 字节，超过预算 {BUDGET['registry_bytes']} 字节")
     for name, config in registry["domains"].items():
         # 路由层 = 领域入口 + 路由源；入口即路由的域只算一次。
         route_paths = [config["entry_path"]]

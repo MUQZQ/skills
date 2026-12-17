@@ -1,11 +1,11 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "scope": "repository-domain-registry",
   "source_of_truth": true,
-  "hierarchy": "AGENTS.md -> skill-domain-mapping.yaml -> domain -> skill",
+  "hierarchy": "AGENTS.md -> skill-domain-mapping.yaml -> domain -> skills.json -> skill",
   "update_policy": {
     "agents_md": "reference_only",
-    "add_or_move_skill": "Always update this root registry; update the owning domain mapping only when intent routing changes."
+    "add_or_move_skill": "更新所属领域的 skills.json，域内意图路由变化时同步更新领域映射。"
   },
   "domains": {
     "code-review": {
@@ -18,84 +18,7 @@
       ],
       "entry_path": "code-review/SKILL.md",
       "routing_source": "code-review/SKILL.md",
-      "skills": {
-        "code-smells": {
-          "aliases": [
-            "代码坏味道检查",
-            "长函数",
-            "重复代码"
-          ]
-        },
-        "lang-go": {
-          "aliases": [
-            "编码规范",
-            "命名",
-            "错误处理"
-          ]
-        },
-        "lang-js": {
-          "aliases": [
-            "编码规范",
-            "命名",
-            "模块化"
-          ]
-        },
-        "lang-python": {
-          "aliases": [
-            "编码规范",
-            "命名",
-            "错误处理"
-          ]
-        },
-        "lang-react": {
-          "aliases": [
-            "前端编码规范",
-            "组件",
-            "状态管理"
-          ]
-        },
-        "lang-ts": {
-          "aliases": [
-            "编码规范",
-            "类型定义",
-            "泛型"
-          ]
-        },
-        "openspec-docs": {
-          "aliases": [
-            "文档审查规则",
-            "审查标准"
-          ]
-        },
-        "permissions-review": {
-          "aliases": [
-            "权限审查规则",
-            "角色定义",
-            "访问控制"
-          ]
-        },
-        "security-review": {
-          "aliases": [
-            "安全审查规则",
-            "密钥管理",
-            "输入验证"
-          ]
-        },
-        "solid-principles": {
-          "aliases": [
-            "五大原则审查",
-            "单一职责",
-            "开闭"
-          ]
-        },
-        "yaml-format": {
-          "aliases": [
-            "格式检查",
-            "语法正确性",
-            "缩进规范"
-          ]
-        }
-      },
+      "skills_source": "code-review/skills.json",
       "boundary": "代码与配置的静态质量、安全与权限审查；功能实施走 orchestration，单工具走 independent-tools"
     },
     "coding-standards": {
@@ -111,15 +34,7 @@
       ],
       "entry_path": "coding-standards/SKILL.md",
       "routing_source": "coding-standards/SKILL.md",
-      "skills": {
-        "refactor-tdd": {
-          "aliases": [
-            "驱动的安全重构流程",
-            "先写特征测试锁定旧行为",
-            "旁路实现新方法"
-          ]
-        }
-      },
+      "skills_source": "coding-standards/skills.json",
       "boundary": "编码规范与重构方法；代码审查走 code-review，实施编排走 orchestration"
     },
     "design": {
@@ -134,44 +49,7 @@
       ],
       "entry_path": "design/SKILL.md",
       "routing_source": "design/references/design-mapping.yaml",
-      "skills": {
-        "drawio-skill": {
-          "aliases": [
-            "流程图",
-            "架构图",
-            "Draw.io",
-            "UML"
-          ]
-        },
-        "frontend-design": {
-          "aliases": [
-            "前端视觉",
-            "UI 设计",
-            "视觉设计"
-          ]
-        },
-        "hifi-prototype-authoring": {
-          "aliases": [
-            "产出",
-            "完善",
-            "用户要求出高保真"
-          ]
-        },
-        "hifi-prototype-implementation": {
-          "aliases": [
-            "依据已确认的",
-            "高保真原型",
-            "节点或设计图实现前端"
-          ]
-        },
-        "ui-ux-pro-max": {
-          "aliases": [
-            "UI/UX",
-            "设计系统",
-            "视觉规范"
-          ]
-        }
-      },
+      "skills_source": "design/skills.json",
       "boundary": "视觉、交互、图形与办公文档设计产物的设计与落地"
     },
     "feature-replication-methodology": {
@@ -190,7 +68,7 @@
       ],
       "entry_path": "feature-replication-methodology/SKILL.md",
       "routing_source": "feature-replication-methodology/SKILL.md",
-      "skills": {},
+      "skills_source": "feature-replication-methodology/skills.json",
       "boundary": "跨仓库功能复刻的方法论；单仓库实施走 orchestration"
     },
     "independent-tools": {
@@ -209,127 +87,7 @@
       ],
       "entry_path": "independent-tools/SKILL.md",
       "routing_source": "independent-tools/references/tool-mapping.yaml",
-      "skills": {
-        "bilibili-convert": {
-          "aliases": [
-            "客户端下载的分离音视频",
-            "文件无损合并为通用",
-            "格式"
-          ]
-        },
-        "branch-manager": {
-          "aliases": [
-            "分支管理工作流",
-            "创建分支",
-            "暂存恢复"
-          ]
-        },
-        "datasheet-params": {
-          "aliases": [
-            "从器件数据手册",
-            "提取",
-            "结构化"
-          ]
-        },
-        "dev-10-ssh": {
-          "aliases": [
-            "dev-10 SSH 登录",
-            "私钥权限",
-            "开发机连接"
-          ]
-        },
-        "magpie-model-routing": {
-          "aliases": [
-            "检查",
-            "设计或按授权更新",
-            "模型路由"
-          ]
-        },
-        "obs-window-recording": {
-          "aliases": [
-            "通过",
-            "自动录制指定桌面窗口",
-            "软件操作教程或产品演示"
-          ]
-        },
-        "playwright-testing": {
-          "aliases": [
-            "项目",
-            "浏览器端到端测试",
-            "当用户提到"
-          ]
-        },
-        "prhelp-review-to-guide": {
-          "aliases": [
-            "检视平台",
-            "提取检视记录全文",
-            "场景验证步骤与实机截图"
-          ]
-        },
-        "project-reviewer": {
-          "aliases": [
-            "工程",
-            "将设计稿",
-            "规格或契约拆成可执行"
-          ]
-        },
-        "qeda-schematic-login": {
-          "aliases": [
-            "登录启云方原理图站点",
-            "方枢",
-            "方书"
-          ]
-        },
-        "qedai-submit-reimbursement": {
-          "aliases": [
-            "在已登录的",
-            "外部",
-            "上传或补传凭证"
-          ]
-        },
-        "release-test-report": {
-          "aliases": [
-            "从发布范围",
-            "代码",
-            "更新或独立复核"
-          ]
-        },
-        "qeda-feature-test-cases": {
-          "aliases": [
-            "传统测试用例",
-            "功能测试用例",
-            "用例脑图"
-          ]
-        },
-        "screenrecord-short-voiceover": {
-          "aliases": [
-            "多素材剪辑",
-            "分段变速",
-            "字幕"
-          ]
-        },
-        "usb-git-manager": {
-          "aliases": [
-            "本地硬盘与",
-            "盘之间的",
-            "仓库双向同步"
-          ]
-        },
-        "uv-env": {
-          "aliases": [
-            "虚拟环境管理",
-            "当用户提到",
-            "安装依赖"
-          ]
-        },
-        "zcode-plan-switch": {
-          "aliases": [
-            "切换",
-            "定时任务",
-            "的模型与套餐"
-          ]
-        }
-      },
+      "skills_source": "independent-tools/skills.json",
       "boundary": "边界清晰的单用途专业工具；跨域编排走 orchestration，方法论走 method-router"
     },
     "literary-creation": {
@@ -345,56 +103,24 @@
       ],
       "entry_path": "literary-creation/SKILL.md",
       "routing_source": "literary-creation/references/literary-creation-mapping.yaml",
-      "skills": {
-        "novel-topic-discovery": {
-          "aliases": [
-            "中文网络小说",
-            "短篇爽文",
-            "短剧榜单对标"
-          ]
-        },
-        "microdrama-production-pipeline": {
-          "aliases": ["微短剧生产流水线", "分镜台账", "镜头质检与重做"]
-        }
-      },
+      "skills_source": "literary-creation/skills.json",
       "boundary": "小说、网文与短剧的选题策划、审读和微短剧制作流程"
     },
     "meta-skills": {
       "display_name": "元技能",
-      "responsibility": "Skill 创建、登记、评估与多客户端同步路由",
+      "responsibility": "Skill 创建、登记、评估、索引维护与多客户端同步路由",
       "intents": [
         "创建或优化 Skill",
         "登记、移动或下线 Skill",
         "新增或调整领域",
         "本仓提交前检查与体系一致性校验",
-        "同步 AGENTS 与 Junction"
+        "同步 AGENTS 与 Junction",
+        "Skill 索引维护、增量向量化与导出索引"
       ],
       "entry_path": "meta-skills/SKILL.md",
       "routing_source": "meta-skills/references/meta-skill-mapping.yaml",
-      "skills": {
-        "agents-sync": {
-          "aliases": [
-            "检查并同步全局",
-            "指令文件",
-            "与权威"
-          ]
-        },
-        "skill-creator": {
-          "aliases": [
-            "创建新",
-            "修改和优化现有",
-            "评估"
-          ]
-        },
-        "skill-registry": {
-          "aliases": [
-            "维护",
-            "体系的注册表与派生物",
-            "当新增"
-          ]
-        }
-      },
-      "boundary": "Skill 的创建、评估、登记与客户端同步"
+      "skills_source": "meta-skills/skills.json",
+      "boundary": "Skill 的创建、评估、登记、索引维护与客户端同步"
     },
     "method-router": {
       "display_name": "方法论",
@@ -412,378 +138,7 @@
       ],
       "entry_path": "method-router/SKILL.md",
       "routing_source": "method-router/references/method-mapping.yaml",
-      "skills": {
-        "5whys": {
-          "aliases": [
-            "根因追问",
-            "通过连续",
-            "为什么"
-          ]
-        },
-        "a3-report": {
-          "aliases": [
-            "一页纸报告",
-            "把一个问题从背景",
-            "现状"
-          ]
-        },
-        "adl-matrix": {
-          "aliases": [
-            "矩阵",
-            "技术生命周期",
-            "竞争地位双维评估框架"
-          ]
-        },
-        "adr": {
-          "aliases": [
-            "架构决策记录",
-            "把重大决策的背景",
-            "选项"
-          ]
-        },
-        "backward-planning": {
-          "aliases": [
-            "逆向规划",
-            "目标与现状差距过大时",
-            "从终态往前推里程碑到现状"
-          ]
-        },
-        "cynefin": {
-          "aliases": [
-            "问题域分类框架",
-            "在执行任何方法论分析之前",
-            "先判断问题属于哪个域"
-          ]
-        },
-        "deep-analysis": {
-          "aliases": [
-            "深度根因分析",
-            "用于启动卡住",
-            "超时"
-          ]
-        },
-        "design-thinking": {
-          "aliases": [
-            "设计思维",
-            "以用户为中心的",
-            "步设计流程"
-          ]
-        },
-        "discovery-sprint": {
-          "aliases": [
-            "探索冲刺",
-            "目标尚模糊的空白任务",
-            "经过问题框定"
-          ]
-        },
-        "dmaic": {
-          "aliases": [
-            "六西格玛改进循环",
-            "定义",
-            "测量"
-          ]
-        },
-        "eisenhower-matrix": {
-          "aliases": [
-            "矩阵",
-            "按紧急度",
-            "重要度四象限分类任务"
-          ]
-        },
-        "first-principles": {
-          "aliases": [
-            "第一性原理思维",
-            "物理约束",
-            "抛弃类比和惯例"
-          ]
-        },
-        "fmea": {
-          "aliases": [
-            "失效模式与影响分析",
-            "对系统",
-            "识别失效模式"
-          ]
-        },
-        "kpt-review": {
-          "aliases": [
-            "复盘",
-            "轻量高频复盘框架",
-            "三栏记录"
-          ]
-        },
-        "management-collaboration": {
-          "aliases": [
-            "管理与协作方法论",
-            "用于多",
-            "或多人任务中的角色分工"
-          ]
-        },
-        "dependency-scheduling": {
-          "aliases": [
-            "依赖与并行调度方法论",
-            "并在完成",
-            "当用户提到并行调度"
-          ]
-        },
-        "multidisciplinary-models": {
-          "aliases": [
-            "多元思维模型",
-            "标出每个模型的解释范围",
-            "盲点"
-          ]
-        },
-        "mental-model-lattice": {
-          "aliases": [
-            "思维模型格栅",
-            "冲突与共同盲点"
-          ]
-        },
-        "inversion-thinking": {
-          "aliases": [
-            "逆向思考",
-            "从失败路径",
-            "仅在用户明确要求逆向思考"
-          ]
-        },
-        "circle-of-competence": {
-          "aliases": [
-            "能力圈",
-            "区分已理解",
-            "并设置原始资料或专家验证"
-          ]
-        },
-        "margin-of-safety": {
-          "aliases": [
-            "安全边际",
-            "检查参数误差",
-            "下行损失"
-          ]
-        },
-        "incentive-analysis": {
-          "aliases": [
-            "激励机制分析",
-            "检查参与者的报酬",
-            "权责"
-          ]
-        },
-        "psychological-misjudgment": {
-          "aliases": [
-            "心理误判检查",
-            "并要求反方解释与反证",
-            "仅在用户明确要求心理误判"
-          ]
-        },
-        "checklist-patience": {
-          "aliases": [
-            "检查清单与耐心等待",
-            "将证据门槛",
-            "复核日期"
-          ]
-        },
-        "mece": {
-          "aliases": [
-            "结构化思维检查",
-            "验证分析维度是否相互独立",
-            "完全穷尽"
-          ]
-        },
-        "ooda-loop": {
-          "aliases": [
-            "快速闭环",
-            "观察",
-            "判断"
-          ]
-        },
-        "pdca-tuning": {
-          "aliases": [
-            "戴明环持续改进方法论",
-            "当用户要求进行系统性调优",
-            "引导用户通过"
-          ]
-        },
-        "pre-mortem": {
-          "aliases": [
-            "事前验尸",
-            "在变更执行前假想",
-            "项目"
-          ]
-        },
-        "pugh-matrix": {
-          "aliases": [
-            "决策矩阵",
-            "多方案量化对比",
-            "加权评分"
-          ]
-        },
-        "rice": {
-          "aliases": [
-            "评分",
-            "需求",
-            "功能优先级量化排序"
-          ]
-        },
-        "scqa": {
-          "aliases": [
-            "叙事框架",
-            "将所有分析",
-            "审查"
-          ]
-        },
-        "token-management": {
-          "aliases": [
-            "制定和调整大模型",
-            "用量",
-            "套餐额度和费用预算"
-          ]
-        },
-        "star": {
-          "aliases": [
-            "结构化叙事",
-            "情境",
-            "任务"
-          ]
-        },
-        "fishbone": {
-          "aliases": [
-            "鱼骨图",
-            "多因素根因分析",
-            "维度穷举再收敛主因"
-          ]
-        },
-        "second-order": {
-          "aliases": [
-            "二阶思考",
-            "决策后果链推演",
-            "一阶"
-          ]
-        },
-        "impact-effort": {
-          "aliases": [
-            "影响",
-            "努力矩阵",
-            "四象限快速排序"
-          ]
-        },
-        "six-hats": {
-          "aliases": [
-            "六顶思考帽",
-            "结构化讨论评审",
-            "用户说"
-          ]
-        },
-        "pareto": {
-          "aliases": [
-            "帕累托",
-            "按影响排序取累计",
-            "头部因素"
-          ]
-        },
-        "smart": {
-          "aliases": [
-            "目标五要素校验",
-            "具体",
-            "可测"
-          ]
-        },
-        "okr": {
-          "aliases": [
-            "目标",
-            "关键结果",
-            "用户说"
-          ]
-        },
-        "sbi": {
-          "aliases": [
-            "反馈",
-            "情境",
-            "行为"
-          ]
-        },
-        "jtbd": {
-          "aliases": [
-            "用户雇佣产品完成任务",
-            "反推需求",
-            "用户说"
-          ]
-        },
-        "scamper": {
-          "aliases": [
-            "改造法",
-            "替代",
-            "组合"
-          ]
-        },
-        "scenario-planning": {
-          "aliases": [
-            "情景规划",
-            "关键变量组合设计",
-            "未来剧本"
-          ]
-        },
-        "kano": {
-          "aliases": [
-            "模型",
-            "双问法把需求分基本型",
-            "期望型"
-          ]
-        },
-        "sipoc": {
-          "aliases": [
-            "画出供应商",
-            "输入",
-            "过程"
-          ]
-        },
-        "feynman": {
-          "aliases": [
-            "费曼技巧",
-            "用大白话讲给外行听",
-            "卡壳处即知识漏洞"
-          ]
-        },
-        "benchmarking": {
-          "aliases": [
-            "对标分析",
-            "选可比标杆量化差距",
-            "定追赶目标"
-          ]
-        },
-        "fta": {
-          "aliases": [
-            "故障树",
-            "顶事件",
-            "逻辑门"
-          ]
-        },
-        "gtd": {
-          "aliases": [
-            "收集",
-            "理清",
-            "组织"
-          ]
-        },
-        "double-loop": {
-          "aliases": [
-            "双环学习",
-            "单环改行为",
-            "双环追问规则"
-          ]
-        },
-        "acceptance-upfront": {
-          "aliases": [
-            "跨领域交付的验收前置方法",
-            "用户要求实施或制作产物",
-            "并希望先定验收标准"
-          ]
-        },
-        "evidence-driven-dev": {
-          "aliases": [
-            "证据驱动开发方法论",
-            "黑盒抓问题",
-            "白盒定根因"
-          ]
-        }
-      },
+      "skills_source": "method-router/skills.json",
       "boundary": "任务推进方法的分析与决策；专业工具走 independent-tools，任务数据操作走 management"
     },
     "orchestration": {
@@ -798,22 +153,7 @@
       ],
       "entry_path": "orchestration/SKILL.md",
       "routing_source": "orchestration/references/orchestration-mapping.yaml",
-      "skills": {
-        "auto-code-generator": {
-          "aliases": [
-            "用户提到",
-            "自动生成代码",
-            "全流程实施"
-          ]
-        },
-        "code-review-before-commit": {
-          "aliases": [
-            "提交代码前的审查选择闸门",
-            "用户请求",
-            "且未明确审查模式时"
-          ]
-        }
-      },
+      "skills_source": "orchestration/skills.json",
       "boundary": "规格驱动的实施编排与 Git 交付"
     },
     "management": {
@@ -849,57 +189,7 @@
       ],
       "entry_path": "management/SKILL.md",
       "routing_source": "management/references/management-mapping.yaml",
-      "skills": {
-        "dida-task-manager": {
-          "aliases": [
-            "读取",
-            "巡检",
-            "个人管理行动与旧 Issue 跟踪卡清理"
-          ]
-        },
-        "gantt-chart": {
-          "aliases": [
-            "把任务",
-            "用户要求甘特图",
-            "任务时间线"
-          ]
-        },
-        "workspace-organizer": {
-          "aliases": [
-            "整理",
-            "桌面图标",
-            "桌面文件和指定文件夹"
-          ]
-        },
-        "disk-space-manager": {
-          "aliases": [
-            "盘点",
-            "清理",
-            "处理缓存与构建产物"
-          ]
-        },
-        "team-pipeline-manager": {
-          "aliases": [
-            "成员任务管道",
-            "团队交付阻塞",
-            "任务断档"
-          ]
-        },
-        "qeda-devops-collaboration": {
-          "aliases": [
-            "QEDADevOps 团队沙箱协作",
-            "DevOps 需求与 BUG 管理",
-            "团队沙箱需求或 PR 关联"
-          ]
-        },
-        "qedasdd-native": {
-          "aliases": [
-            "QEDASDD 原生包",
-            "QEDASDD 需求分析",
-            "原生 SDD 规格设计"
-          ]
-        }
-      },
+      "skills_source": "management/skills.json",
       "boundary": "研发需求与协作、成员管道、个人任务、数字资料与磁盘管理；方法论走 method-router"
     }
   },

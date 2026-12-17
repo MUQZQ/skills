@@ -1,10 +1,17 @@
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ORCHESTRATION_ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_ROOT = ORCHESTRATION_ROOT.parent
+sys.path.insert(0, str(REPOSITORY_ROOT / "meta-skills/skill-registry/scripts"))
+try:
+    from registry_view import load_registry
+finally:
+    sys.path.pop(0)
+
 
 
 class ReviewChoiceGateTests(unittest.TestCase):
@@ -82,15 +89,13 @@ class ReviewChoiceGateTests(unittest.TestCase):
     def test_root_policy_routes_to_the_authoritative_choice_gate(self) -> None:
         # 根指令只引用领域注册表，具体选择门槛由编排域拥有。
         policy = (REPOSITORY_ROOT / "AGENTS.md").read_text(encoding="utf-8")
-        registry = json.loads(
-            (REPOSITORY_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
+        registry = load_registry(REPOSITORY_ROOT / "skill-domain-mapping.yaml")
         domain = registry["domains"]["orchestration"]
         mapping = json.loads(
             (REPOSITORY_ROOT / domain["routing_source"]).read_text(encoding="utf-8")
         )
         route = mapping["routes"]["code-review-before-commit"]
-        target = domain["skills"][route["skill_name"]]
+        self.assertIn(route["skill_name"], domain["skills"])
 
         self.assertIn("skill-domain-mapping.yaml", policy)
         self.assertNotIn("1. 快速 / 2. 不做 / 3. 全量", policy)
@@ -123,9 +128,6 @@ class ReviewChoiceGateTests(unittest.TestCase):
         self.assertIn("无关的工作树变化不自动使结论失效", workflow)
 
     def test_registry_describes_choice_gate_instead_of_automatic_review(self) -> None:
-        registry = json.loads(
-            (REPOSITORY_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
         # description 只存在于叶子 frontmatter，注册表不重复保存
         skill_text = (REPOSITORY_ROOT / "orchestration" / "code-review-before-commit" / "SKILL.md").read_text(encoding="utf-8")
         frontmatter = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\n---", skill_text, re.S)

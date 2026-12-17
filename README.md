@@ -6,7 +6,8 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 | 入口 | 职责 |
 |---|---|
 | [AGENTS.md](AGENTS.md) | 通用约束，包括任务协调、方法论使用、验收和 Git 安全 |
-| [skill-domain-mapping.yaml](skill-domain-mapping.yaml) | 登记领域、规范 Skill 名称及领域入口 |
+| [skill-domain-mapping.yaml](skill-domain-mapping.yaml) | 登记领域、入口和指向叶子清单的 `skills_source` |
+| `<domain>/skills.json` | 登记该领域的规范 Skill 名称与别名 |
 | `<domain>/SKILL.md` 与领域映射 | 解释领域边界，将意图映射到规范 Skill 名称 |
 | `<domain>/<skill>/SKILL.md` | 定义具体能力的输入、步骤、产物和完成条件 |
 
@@ -21,7 +22,7 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 | 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻的系统化流程：装配链先通、声明面四处一致、证据驱动验证 |
 | 独立工具 | `independent-tools/` | 边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 发布测试报告）、ZCode 套餐切换 |
 | 文学创作 | `literary-creation/` | 小说、网文、短篇故事与微短剧的选题、创作和制作流程路由 |
-| 元技能 | `meta-skills/` | Skill 创建、登记、评估与多客户端同步路由 |
+| 元技能 | `meta-skills/` | Skill 创建、登记、评估、索引维护与多客户端同步路由 |
 | 方法论 | `method-router/` | 方法论选择、跨阶段保持与证据反馈后的重选，指导任务判断、规划、检查和改进 |
 | 编排 | `orchestration/` | 软件实施、开发验证与 Git 交付阶段的编排路由 |
 | 管理 | `management/` | 路由 QEDASDD 原生作业、QEDADevOps 协作、成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理 |
@@ -29,7 +30,7 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 <!-- END GENERATED registry_view:domains -->
 
 <!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
-当前根注册表包含 10 个领域、101 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、102 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
 
 <!-- END GENERATED registry_view:counts -->
 
@@ -50,19 +51,41 @@ python meta-skills/skill-registry/scripts/search_skills.py "整理浏览器收�
 python meta-skills/skill-registry/scripts/search_skills.py "整理浏览器收藏夹" --offline
 ```
 
-精确名称直接在本地解析。其他查询先匹配注册名称、别名和可用的 JSON 意图，
-再用领域入口补足候选池，最多取 16 项。默认使用进程环境中的可选配置。
+精确名称在本地解析。日常查询只读索引，缺库时按名称、别名、域意图和 Skill 描述匹配，
+将至多 16 个候选交给可用的模型排序。无匹配时可直接查领域映射。
+
+### 建库与跨机器使用
+
+在有模型的机器上用 [skill-indexer](meta-skills/skill-indexer/SKILL.md) 显式维护索引。
+首次运行会把所有已注册的检索元数据交给配置的网关，后续只补齐变化或缺失的向量。
+默认库 `~/.cc-switch/cache/skills.db` 由同一用户的各客户端共享，保存在仓库外。
+
+```powershell
+$indexer = 'meta-skills/skill-indexer/scripts/skill_index.py'
+python $indexer update
+python $indexer check
+python $indexer export skills-portable.db
+```
+
+将可信的导出文件复制到另一台机器，使用对应版本的 CCS。可以指定文件，也可以把它放到默认库位置。
+导出包含索引数据，不需要复制网关凭据。仅需本地全文索引时用 `update --offline`。
+
+```powershell
+python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offline --db skills-portable.db
+```
 
 | 环境变量 | 用途 |
 |---|---|
 | `CCS_BASE_URL` | HTTPS 模型网关的版本根地址 |
 | `CCS_API_KEY` | 网关凭据，仅在本机设置 |
-| `CCS_EMBEDDING_MODEL` | 通过 `/embeddings` 按余弦相似度选出至多 8 项 |
+| `CCS_EMBEDDING_MODEL` | 通过 `/embeddings` 构建向量和编码新查询 |
 | `CCS_RERANKER_MODEL` | 通过 `/rerank` 对已有候选重排 |
 
-网关、凭据和对应模型名齐全时，脚本向网关发送查询短语和候选元数据。
-敏感查询用 `--offline`。缺少配置时跳过相应步骤，接口失败时在标准错误输出告警，
-继续使用其余可用步骤。纯本地模式无匹配时返回空列表，可直接查领域映射。
+全文检索（`fts`）使用 SQLite FTS5。词面命中可扩展到预计算近邻（`related`）。
+有兼容向量时，在线查询只编码查询短语，合并全库向量召回与文本结果，再按配置重排。
+离线无法为新问题生成向量，没有词面命中时也无法沿关联扩展。
+模型请求可能包含查询短语和候选元数据。敏感查询使用 `--offline`。
+缺少配置时跳过对应阶段，接口失败时告警并保留可用结果。
 
 ### 方法论路由契约
 

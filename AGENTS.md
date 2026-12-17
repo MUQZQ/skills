@@ -49,7 +49,9 @@
 
 统一路由层级为 `AGENTS.md → 领域模块 → 具体 Skill`，通过根注册表定位领域入口。根注册表的权威源是
 `~/.cc-switch/skills/skill-domain-mapping.yaml`，各客户端从自身的
-`skills/skill-domain-mapping.yaml` 读取同步入口。领域和叶子清单由注册表维护。
+`skills/skill-domain-mapping.yaml` 读取同步入口。领域的 `skills_source` 指向该域的叶子清单。
+
+- **候选发现** — 未明确指定 Skill 且难以定位领域时，在 ccs 根目录执行 `python meta-skills/skill-registry/scripts/search_skills.py "检索短语"`，仅传必要的非敏感意图，敏感或禁止联网时加 `--offline`。按候选所属领域继续正式路由。脚本不可用或没有合适结果时直接查领域映射。日常检索不构建索引。
 
 - **来源优先级** — 用户显式指定的 Skill 或来源优先。其余情况优先使用 ccs 中匹配的 Skill，包括与外部来源同名或能力相近的 Skill；ccs 无适用项时再使用其他来源。
 - **遇到卡点先走 ccs** — 遇到解决不了的问题、当前做法无法推进，或不知道下一步怎么做时，先查 ccs 的领域路由，完整加载适用的 Skill，并按其指导继续。

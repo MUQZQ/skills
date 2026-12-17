@@ -1,0 +1,16 @@
+{
+  "auto-code-generator": {
+    "aliases": [
+      "用户提到",
+      "自动生成代码",
+      "全流程实施"
+    ]
+  },
+  "code-review-before-commit": {
+    "aliases": [
+      "提交代码前的审查选择闸门",
+      "用户请求",
+      "且未明确审查模式时"
+    ]
+  }
+}

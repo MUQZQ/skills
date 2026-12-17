@@ -1,0 +1,121 @@
+{
+  "bilibili-convert": {
+    "aliases": [
+      "客户端下载的分离音视频",
+      "文件无损合并为通用",
+      "格式"
+    ]
+  },
+  "branch-manager": {
+    "aliases": [
+      "分支管理工作流",
+      "创建分支",
+      "暂存恢复"
+    ]
+  },
+  "datasheet-params": {
+    "aliases": [
+      "从器件数据手册",
+      "提取",
+      "结构化"
+    ]
+  },
+  "dev-10-ssh": {
+    "aliases": [
+      "dev-10 SSH 登录",
+      "私钥权限",
+      "开发机连接"
+    ]
+  },
+  "magpie-model-routing": {
+    "aliases": [
+      "检查",
+      "设计或按授权更新",
+      "模型路由"
+    ]
+  },
+  "obs-window-recording": {
+    "aliases": [
+      "通过",
+      "自动录制指定桌面窗口",
+      "软件操作教程或产品演示"
+    ]
+  },
+  "playwright-testing": {
+    "aliases": [
+      "项目",
+      "浏览器端到端测试",
+      "当用户提到"
+    ]
+  },
+  "prhelp-review-to-guide": {
+    "aliases": [
+      "检视平台",
+      "提取检视记录全文",
+      "场景验证步骤与实机截图"
+    ]
+  },
+  "project-reviewer": {
+    "aliases": [
+      "工程",
+      "将设计稿",
+      "规格或契约拆成可执行"
+    ]
+  },
+  "qeda-schematic-login": {
+    "aliases": [
+      "登录启云方原理图站点",
+      "方枢",
+      "方书"
+    ]
+  },
+  "qedai-submit-reimbursement": {
+    "aliases": [
+      "在已登录的",
+      "外部",
+      "上传或补传凭证"
+    ]
+  },
+  "release-test-report": {
+    "aliases": [
+      "从发布范围",
+      "代码",
+      "更新或独立复核"
+    ]
+  },
+  "qeda-feature-test-cases": {
+    "aliases": [
+      "传统测试用例",
+      "功能测试用例",
+      "用例脑图"
+    ]
+  },
+  "screenrecord-short-voiceover": {
+    "aliases": [
+      "多素材剪辑",
+      "分段变速",
+      "字幕"
+    ]
+  },
+  "usb-git-manager": {
+    "aliases": [
+      "本地硬盘与",
+      "盘之间的",
+      "仓库双向同步"
+    ]
+  },
+  "uv-env": {
+    "aliases": [
+      "虚拟环境管理",
+      "当用户提到",
+      "安装依赖"
+    ]
+  },
+  "zcode-plan-switch": {
+    "aliases": [
+      "切换",
+      "定时任务",
+      "的模型与套餐"
+    ]
+  }
+}

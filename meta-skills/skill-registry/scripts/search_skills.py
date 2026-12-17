@@ -6,45 +6,22 @@ import json
 import logging
 import math
 import os
-import re
+import sqlite3
+from itertools import zip_longest
+from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 
-from registry_view import REGISTRY_NAME, ROOT, load_registry
+INDEX_SCRIPTS = Path(__file__).resolve().parents[2] / "skill-indexer/scripts"
+sys.path.insert(0, str(INDEX_SCRIPTS))
+try:
+    from skill_metadata import candidates, terms
+finally:
+    sys.path.pop(0)
 
 POOL_SIZE = 16
 TIMEOUT = 6
 MAX_BYTES = 2_000_000
-
-
-def candidates():
-    for domain, config in load_registry(ROOT / REGISTRY_NAME)["domains"].items():
-        yield (
-            domain,
-            " ".join([domain, config["display_name"], *config.get("intents", [])]),
-        )
-        routes = {}
-        source = ROOT / config["routing_source"]
-        if source.suffix == ".yaml":
-            text = source.read_text(encoding="utf-8")
-            if text.lstrip().startswith("{"):
-                routes = json.loads(text)["routes"]
-        for name, item in config["skills"].items():
-            words = [
-                name,
-                *item.get("aliases", []),
-                *routes.get(name, {}).get("intent", []),
-            ]
-            yield f"{domain}/{name}", " ".join(words)
-
-
-def terms(text):
-    words = re.findall(r"[a-z0-9]+|[\u3400-\u9fff]+", text.lower())
-    result = set(words)
-    for word in words:
-        if not word.isascii():
-            result.update(word[i : i + 2] for i in range(len(word) - 1))
-    return result
 
 
 def request_model(endpoint, payload):
@@ -118,7 +95,7 @@ def model_order(endpoint, model, query, pool):
     ]
 
 
-def search(query, offline=False):
+def search(query, offline=False, db=None):
     entries = list(candidates())
     for path, _ in entries:
         if query.lower() in (path, path.split("/")[-1]):
@@ -129,20 +106,57 @@ def search(query, offline=False):
         text = entry[1].lower()
         return (query.lower() in text, len(tokens & terms(text)))
 
-    matches = [item for item in entries if any(relevance(item))]
+    matches = sorted(
+        (item for item in entries if any(relevance(item))), key=relevance, reverse=True
+    )
     # 缺少词面匹配时让模型从领域入口判断，避免任意截取前几个叶子。
     domains = [item for item in entries if "/" not in item[0]]
-    pool = sorted(matches, key=relevance, reverse=True)[:POOL_SIZE]
+    pool = matches[:POOL_SIZE]
     pool.extend(item for item in domains if item not in pool)
     pool = pool[:POOL_SIZE]
     stages = ["local"]
     online = not offline and os.getenv("CCS_BASE_URL") and os.getenv("CCS_API_KEY")
+    if db is None:
+        db = Path.home() / ".cc-switch/cache/skills.db"
+    indexed_query = False
+    if db.is_file():
+        sys.path.insert(0, str(INDEX_SCRIPTS))
+        try:
+            from skill_index import lookup
+        finally:
+            sys.path.pop(0)
+        documents = dict(entries)
+        try:
+            paths, used = lookup(db, query, documents, bool(online))
+        except (sqlite3.Error, OSError, ValueError) as error:
+            logging.warning("索引不可用（%s），改用注册信息", type(error).__name__)
+        else:
+            indexed_query = True
+            if used:
+                stages.extend(used)
+                # 注册信息可能比索引新，优先保留完整短语命中的叶子，再交错合并两路结果。
+                strong = [
+                    p
+                    for p, text in matches
+                    if "/" in p and query.lower() in text.lower()
+                ]
+                pairs = zip_longest(
+                    paths[:POOL_SIZE], [p for p, _ in matches[:POOL_SIZE]]
+                )
+                ordered = dict.fromkeys(
+                    [*strong[:3], *(p for pair in pairs for p in pair)]
+                )
+                pool = [(p, documents[p]) for p in ordered if p in documents][
+                    :POOL_SIZE
+                ]
     for endpoint, variable in [
         ("embeddings", "CCS_EMBEDDING_MODEL"),
         ("rerank", "CCS_RERANKER_MODEL"),
     ]:
         model = os.getenv(variable)
-        if not online or not model:
+        if not pool or not online or not model:
+            continue
+        if endpoint == "embeddings" and indexed_query:
             continue
         try:
             pool = model_order(endpoint, model, query, pool)
@@ -171,10 +185,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="检索短语或 Skill 名称")
     parser.add_argument(
-        "--offline", action="store_true", help="仅使用本地注册表和意图映射"
+        "--offline",
+        action="store_true",
+        help="仅使用本地注册信息、全文索引及预计算关联",
     )
+    parser.add_argument("--db", type=Path, help="读取指定的便携索引")
     args = parser.parse_args()
     query = args.query.strip()
     if not 1 <= len(query) <= 512:
         parser.error("请输入 1 到 512 个字符")
-    sys.stdout.write(json.dumps(search(query, args.offline)) + "\n")
+    sys.stdout.write(json.dumps(search(query, args.offline, args.db)) + "\n")

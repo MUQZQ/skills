@@ -6,6 +6,8 @@
     "agents-sync": {
       "intent": [
         "同步 AGENTS.md",
+        "同步skills",
+        "把技能同步到各个客户端",
         "检查或修复 Skill Junction"
       ],
       "skill_name": "agents-sync"
@@ -16,6 +18,14 @@
         "修改或评估 Skill"
       ],
       "skill_name": "skill-creator"
+    },
+    "skill-indexer": {
+      "intent": [
+        "更新索引和增量向量化",
+        "检查或重建 Skill 向量库",
+        "导出离线索引"
+      ],
+      "skill_name": "skill-indexer"
     },
     "skill-registry": {
       "intent": [
