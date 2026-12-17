@@ -58,7 +58,9 @@ python meta-skills/skill-registry/scripts/search_skills.py "整理浏览器收�
 
 在有模型的机器上用 [skill-indexer](meta-skills/skill-indexer/SKILL.md) 显式维护索引。
 首次运行会把所有已注册的检索元数据交给配置的网关，后续只补齐变化或缺失的向量。
-默认库 `~/.cc-switch/cache/skills.db` 由同一用户的各客户端共享，保存在仓库外。
+工作库 `~/.cc-switch/cache/skills.db` 由同一用户的各客户端共享，保存在仓库外。
+便携库 `indexes/skills.db` 随 Git 分发。离线或缺少向量模型配置时优先读便携库，配置齐全时优先读工作库。
+首选库缺失或读取失败时尝试另一个库，两者都不可用时按注册信息匹配。指定 `--db` 时只尝试指定库。
 
 ```powershell
 $indexer = 'meta-skills/skill-indexer/scripts/skill_index.py'
@@ -67,11 +69,11 @@ python $indexer check
 python $indexer export skills-portable.db
 ```
 
-将可信的导出文件复制到另一台机器，使用对应版本的 CCS。可以指定文件，也可以把它放到默认库位置。
-导出包含索引数据，不需要复制网关凭据。仅需本地全文索引时用 `update --offline`。
+普通用户拉取仓库即可离线查询，无需复制网关凭据。仅需本地全文索引时用 `update --offline`，
+再用 `--db` 指向工作库。便携库更新和冲突处理见 [skill-indexer](meta-skills/skill-indexer/SKILL.md)。
 
 ```powershell
-python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offline --db skills-portable.db
+python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offline
 ```
 
 | 环境变量 | 用途 |
@@ -83,6 +85,7 @@ python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offl
 
 全文检索（`fts`）使用 SQLite FTS5。词面命中可扩展到预计算近邻（`related`）。
 有兼容向量时，在线查询只编码查询短语，合并全库向量召回与文本结果，再按配置重排。
+没有兼容向量时，在线查询可将查询和候选元数据一起编码。已尝试编码查询但失败时不会再发送候选进行向量化。
 离线无法为新问题生成向量，没有词面命中时也无法沿关联扩展。
 模型请求可能包含查询短语和候选元数据。敏感查询使用 `--offline`。
 缺少配置时跳过对应阶段，接口失败时告警并保留可用结果。

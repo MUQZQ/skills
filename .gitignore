@@ -17,6 +17,7 @@ independent-tools/branch-manager/tools/pr-watch.token
 .skill-evals/disk-space-manager-workspace/
 .skill-evals/skill-indexer-workspace/
 *.db
+!/indexes/skills.db
 *.db-journal
 *.db-shm
 *.db-wal

@@ -35,6 +35,68 @@ class SearchTests(unittest.TestCase):
             self.assertIn(EXPECTED, result["candidates"])
             request.assert_not_called()
 
+    def test_default_source_order_and_fallback(self):
+        cache = self.folder / ".cc-switch/cache/skills.db"
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(b"broken")
+        with patch.dict(os.environ, clear=True):
+            self.assertIn("related", search.search("增量向量化")["stages"])
+            with patch.object(search, "PORTABLE_DB", Path(__file__)):
+                with self.assertLogs(level="WARNING") as logs:
+                    self.assertEqual(search.search(QUERY)["stages"], ["local"])
+                self.assertEqual(len(logs.output), 2)
+        with (
+            self.assertLogs(level="WARNING") as logs,
+            patch.dict(os.environ, CCS_RERANKER_MODEL=""),
+            patch.object(search, "request_model", side_effect=TimeoutError) as request,
+        ):
+            self.assertIn("fts", search.search(QUERY)["stages"])
+            request.assert_called_once()
+        self.assertEqual(len(logs.output), 2)
+
+    def test_access_denied_tries_cache_then_registry(self):
+        cache = self.folder / ".cc-switch/cache/skills.db"
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(search.PORTABLE_DB.read_bytes())
+        original = Path.is_file
+        denied = {search.PORTABLE_DB}
+
+        def probe(path):
+            if path in denied:
+                raise PermissionError
+            return original(path)
+
+        with patch.object(Path, "is_file", probe), self.assertLogs(level="WARNING"):
+            self.assertIn("fts", search.search(QUERY, offline=True)["stages"])
+            denied.add(cache)
+            result = search.search(QUERY, offline=True)
+            self.assertEqual(result["stages"], ["local"])
+            self.assertIn(EXPECTED, result["candidates"])
+
+    def test_incompatible_bundle_keeps_online_embedding(self):
+        def reply(endpoint, payload):
+            self.assertEqual(endpoint, "embeddings")
+            return {
+                "data": [
+                    {
+                        "index": i,
+                        "embedding": [1, 0]
+                        if i == 0 or text.startswith("management ")
+                        else [0, 1],
+                    }
+                    for i, text in enumerate(payload["input"])
+                ]
+            }
+
+        with (
+            patch.dict(os.environ, CCS_RERANKER_MODEL=""),
+            patch.object(search, "request_model", side_effect=reply) as request,
+        ):
+            result = search.search("organizefavorites")
+            self.assertEqual(result["stages"], ["local", "embeddings"])
+            self.assertEqual(result["candidates"][0], "management")
+            request.assert_called_once()
+
     def setUp(self):
         # 使用进程环境的副本，避免 Windows 还原空值变量时将其删除。
         self.enterContext(patch.object(os, "environ", dict(os.environ)))
@@ -67,6 +129,26 @@ class SearchTests(unittest.TestCase):
         result = json.loads(output)
         self.assertEqual(result["stages"], ["local"])
         self.assertIn(EXPECTED, result["candidates"])
+
+    def test_bundled_index_without_cache_or_credentials(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("CCS_")}
+        env.update(HOME=str(self.folder), USERPROFILE=str(self.folder))
+        for flags in ([], ["--offline"]):
+            output = subprocess.check_output(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "search_skills.py"),
+                    "增量向量化",
+                    *flags,
+                ],
+                cwd=self.folder,
+                env=env,
+                timeout=30,
+            )
+            result = json.loads(output)
+            self.assertEqual(result["stages"], ["local", "fts", "related"])
+            self.assertEqual(result["candidates"][0], "meta-skills/skill-indexer")
+        self.assertFalse((self.folder / ".cc-switch/cache/skills.db").exists())
 
     def test_no_requests_needed(self):
         with patch.object(search, "request_model") as request:
@@ -122,14 +204,15 @@ class SearchTests(unittest.TestCase):
         )
 
     def test_invalid_or_unreachable_models(self):
-        baseline = search.search(QUERY, offline=True)
+        missing = self.folder / "missing.db"
+        baseline = search.search(QUERY, offline=True, db=missing)
         with (
             patch.object(
                 search, "request_model", side_effect=[TimeoutError(), {"results": []}]
             ),
             self.assertLogs(level="WARNING") as logs,
         ):
-            self.assertEqual(search.search(QUERY), baseline)
+            self.assertEqual(search.search(QUERY, db=missing), baseline)
         self.assertEqual(len(logs.output), 2)
 
     def test_available_stages(self):
@@ -165,7 +248,7 @@ class SearchTests(unittest.TestCase):
                 ),
                 patch.object(search, "request_model", side_effect=reply),
             ):
-                result = search.search(QUERY)
+                result = search.search(QUERY, db=self.folder / "missing.db")
                 self.assertEqual(result["candidates"][0], EXPECTED)
                 self.assertEqual(
                     result["stages"],

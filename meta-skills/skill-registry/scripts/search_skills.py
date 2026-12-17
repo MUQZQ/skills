@@ -13,6 +13,7 @@ import sys
 from urllib.parse import urlsplit
 
 INDEX_SCRIPTS = Path(__file__).resolve().parents[2] / "skill-indexer/scripts"
+PORTABLE_DB = Path(__file__).resolve().parents[3] / "indexes/skills.db"
 sys.path.insert(0, str(INDEX_SCRIPTS))
 try:
     from skill_metadata import candidates, terms
@@ -116,22 +117,29 @@ def search(query, offline=False, db=None):
     pool = pool[:POOL_SIZE]
     stages = ["local"]
     online = not offline and os.getenv("CCS_BASE_URL") and os.getenv("CCS_API_KEY")
-    if db is None:
-        db = Path.home() / ".cc-switch/cache/skills.db"
-    indexed_query = False
-    if db.is_file():
-        sys.path.insert(0, str(INDEX_SCRIPTS))
+    cache = Path.home() / ".cc-switch/cache/skills.db"
+    sources = (
+        (cache, PORTABLE_DB)
+        if online and os.getenv("CCS_EMBEDDING_MODEL")
+        else (PORTABLE_DB, cache)
+    )
+    embedding_attempted = False
+    sys.path.insert(0, str(INDEX_SCRIPTS))
+    try:
+        from skill_index import lookup_with_attempt
+    finally:
+        sys.path.pop(0)
+    documents = dict(entries)
+    for source in (db,) if db is not None else sources:
         try:
-            from skill_index import lookup
-        finally:
-            sys.path.pop(0)
-        documents = dict(entries)
-        try:
-            paths, used = lookup(db, query, documents, bool(online))
+            if not source.is_file():
+                continue
+            paths, used, embedding_attempted = lookup_with_attempt(
+                source, query, documents, bool(online)
+            )
         except (sqlite3.Error, OSError, ValueError) as error:
-            logging.warning("索引不可用（%s），改用注册信息", type(error).__name__)
+            logging.warning("跳过不可用索引（%s）", type(error).__name__)
         else:
-            indexed_query = True
             if used:
                 stages.extend(used)
                 # 注册信息可能比索引新，优先保留完整短语命中的叶子，再交错合并两路结果。
@@ -149,6 +157,7 @@ def search(query, offline=False, db=None):
                 pool = [(p, documents[p]) for p in ordered if p in documents][
                     :POOL_SIZE
                 ]
+            break
     for endpoint, variable in [
         ("embeddings", "CCS_EMBEDDING_MODEL"),
         ("rerank", "CCS_RERANKER_MODEL"),
@@ -156,7 +165,7 @@ def search(query, offline=False, db=None):
         model = os.getenv(variable)
         if not pool or not online or not model:
             continue
-        if endpoint == "embeddings" and indexed_query:
+        if endpoint == "embeddings" and embedding_attempted:
             continue
         try:
             pool = model_order(endpoint, model, query, pool)

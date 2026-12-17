@@ -236,6 +236,14 @@ def update(db, entries, online, rebuild=False):
 def lookup(
     db: Path, query: str, entries: dict[str, str], online: bool
 ) -> tuple[list[str], list[str]]:
+    paths, stages, _ = lookup_with_attempt(db, query, entries, online)
+    return paths, stages
+
+
+def lookup_with_attempt(
+    db: Path, query: str, entries: dict[str, str], online: bool
+) -> tuple[list[str], list[str], bool]:
+    """同时返回是否尝试过查询编码，防止超时后携带候选正文重试。"""
     configured = identity()
     with closing(readonly(db)) as conn:
         conn.execute("BEGIN")
@@ -259,7 +267,7 @@ def lookup(
             ]
         stages = ["fts"] if matches else []
         if not dimensions or not compatible(saved, configured):
-            return matches, stages
+            return matches, stages, False
         expanded = []
         for source in matches[:3]:
             for (path,) in conn.execute(
@@ -271,7 +279,7 @@ def lookup(
         if expanded:
             stages.append("related")
         if not online or not all(configured) or not os.getenv("CCS_API_KEY"):
-            return matches + expanded, stages
+            return matches + expanded, stages, False
         vectors = {
             path: unpack(blob, dimensions)
             for path, blob in conn.execute(
@@ -280,12 +288,12 @@ def lookup(
             if path in valid
         }
     if not vectors:
-        return matches + expanded, stages
+        return matches + expanded, stages, False
     try:
         target = encode([query], dimensions)[0]
     except MODEL_ERRORS as error:
         logging.warning("查询向量不可用（%s），沿用本地排序", type(error).__name__)
-        return matches + expanded, stages
+        return matches + expanded, stages, True
     semantic = sorted(
         vectors, key=lambda path: math.sumprod(target, vectors[path]), reverse=True
     )
@@ -294,7 +302,7 @@ def lookup(
     for ranking in (matches + expanded, semantic):
         for i, path in enumerate(ranking):
             scores[path] = scores.get(path, 0) + 1 / (10 + i)
-    return sorted(scores, key=scores.get, reverse=True), stages + ["embeddings"]
+    return sorted(scores, key=scores.get, reverse=True), stages + ["embeddings"], True
 
 
 def status(conn, entries, check=False):
