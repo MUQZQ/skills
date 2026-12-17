@@ -25,7 +25,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 ## 前置条件
 
-- 在 `main` 的检出里工作。本仓只保留 `main` 一个分支，改动直接提交到 `main`，不为主题另开分支或 PR。
+- 开始前按仓库 [README 的维护流程](../../README.md#维护流程) 核对检出分支。
 - 待登记的 Skill 已写完，`SKILL.md` 以 `---` 开头，frontmatter 含 `name` 与 `description`。
 - 本机有 Python 3.12 或更高：两个契约测试用到了 `os.path.isjunction`。`--with-tests` 另需 `node` 运行其中两个套件。
 
@@ -46,7 +46,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 | 环节 | 位置 | 何时改 |
 |------|------|------|
 | 根注册表 | `skill-domain-mapping.yaml` 的 `domains.<领域>` | 总是。领域含 `boundary`、`intents`；叶子条目只含 `aliases` |
-| 域意图映射 | 注册表里该领域的 `routing_source` | 域内意图路由变化时；只引用 `skill_name`，不写路径 |
+| 域意图映射 | 注册表里该领域的 `routing_source` | 域内意图路由变化时，按该域格式引用规范名称或执行链，路径由命名约定推导 |
 | 领域入口 | `<领域>/SKILL.md` | 路由写在入口文档里的领域，或领域的职责描述变化时 |
 | README | `README.md` 的两个生成区 | 总是，由 `--write` 写入 |
 | 架构图 | `skill-domain-architecture.drawio` 与两张 PNG | 计数或卡片变化时，手工改 |
@@ -67,7 +67,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 3. 域内需要按意图区分它时，按上一节的写法更新域意图映射。
 4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README。
 5. 更新架构图：「领域到 Skill」页在该领域容器里加一个叶子方框，容器标题的计数加一；「领域总览」页该领域卡片的子 Skill 数加一，注册表卡片的总数加一。容器放不下时调高度，并给下方的容器让位。按 README「架构图」一节的命令重新导出两张 PNG。
-6. 走完[校验](#校验)，提交到 `main`，再交接 [`agents-sync`](../agents-sync/SKILL.md) 同步客户端。提交前按 `orchestration/code-review-before-commit` 选择审查模式。
+6. 按仓库的[提交前检查](../../README.md#提交前检查)完成[校验](#校验)，由 [`agents-sync`](../agents-sync/SKILL.md) 核对客户端。按 `orchestration/code-review-before-commit` 选择审查模式，通过检查后按仓库维护流程提交。
 
 ### 移动或改名
 
