@@ -2,7 +2,7 @@
 """从根注册表派生 README 生成区与架构图计数，并校验这些派生物是否新鲜。
 
 默认输出域表与计数句。--write 把生成区写回 README；--check 重新生成后与仓库内的
-README 生成区、drawio 计数比对，发现过期即以非零状态退出；--with-tests 追加运行
+README 生成区、drawio 计数比对，发现过期即以非零状态退出；--write 同时同步索引；--with-tests 追加运行
 仓库里的全部测试套件。派生规则只有这一份实现，校验不做第二套规则。
 """
 
@@ -428,6 +428,22 @@ def write_readme(root: Path = ROOT) -> None:
         handle.write(text.replace("\n", newline))
 
 
+def sync_index(root: Path) -> bool:
+    """由索引器处理凭据、增量向量化与便携库更新。"""
+    script = root / "meta-skills/skill-indexer/scripts/skill_index.py"
+    try:
+        completed = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "sync"],
+            cwd=root,
+            check=False,
+            timeout=600,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print(f"无法完成索引同步（{type(error).__name__}）", file=sys.stderr)
+        return False
+    return completed.returncode == 0
+
+
 def covered_test_targets(commands: tuple = TEST_COMMANDS) -> set[str]:
     """这些命令各自覆盖的测试目录或测试文件，用仓库相对路径表示。"""
     targets: set[str] = set()
@@ -513,7 +529,7 @@ def _describe(error: BaseException) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="根注册表派生物的生成与校验")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--write", action="store_true", help="把生成区写回 README")
+    mode.add_argument("--write", action="store_true", help="更新 README 并同步检索索引")
     mode.add_argument(
         "--check", action="store_true", help="校验 README 生成区与 drawio 计数"
     )
@@ -536,6 +552,9 @@ def main(argv: list[str] | None = None) -> int:
             write_readme(root)
         except (OSError, ValueError, KeyError, TypeError) as error:
             print(f"无法写入 README：{_describe(error)}", file=sys.stderr)
+            return 1
+        if root == ROOT and not sync_index(root):
+            print("README 已更新，索引同步未完成，请按 skill-indexer 提示处理", file=sys.stderr)
             return 1
         if not args.with_tests:
             print("已更新 README 的生成区")

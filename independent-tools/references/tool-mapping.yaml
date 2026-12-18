@@ -65,6 +65,14 @@
       ],
       "skill_name": "prhelp-review-to-guide"
     },
+    "qedagent-instance-manager": {
+      "intent": [
+        "QEDAgent Manager 拉取、查询与启动实例",
+        "重开、关闭或归档 QEDAgent 副本",
+        "QEDAgent 插件热切换与实例路由"
+      ],
+      "skill_name": "qedagent-instance-manager"
+    },
     "qeda-schematic-login": {
       "intent": [
         "登录启云方原理图站点",
