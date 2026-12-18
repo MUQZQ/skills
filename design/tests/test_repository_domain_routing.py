@@ -20,7 +20,7 @@ class RepositoryDomainRoutingContractTest(unittest.TestCase):
 
     def test_design_mapping_is_v1_source_of_truth(self) -> None:
         content = DESIGN_MAPPING.read_text(encoding="utf-8")
-        self.assertIn('version: "1.1"', content)
+        self.assertIn('version: "1.2"', content)
         self.assertIn("domain: design", content)
         self.assertIn("source_of_truth: true", content)
         self.assertIn("registry_source: ../../skill-domain-mapping.yaml", content)
@@ -32,12 +32,15 @@ class RepositoryDomainRoutingContractTest(unittest.TestCase):
             "hifi_prototype_implementation": "hifi-prototype-implementation",
             "diagram": "drawio-skill",
             "interactive_visualization": "visualize:visualize",
+            "motion_showreel": "motion-showreel",
+            "ppt_master": "ppt-master",
             "presentation": "presentations:Presentations",
             "document": "documents:documents",
             "pdf": "pdf:pdf",
         }.items():
             self.assertIn(f"  {route}:", content)
-            self.assertIn(f"primary_skill: {skill}", content)
+            block = content.split(f"  {route}:\n", 1)[1].split("\n\n", 1)[0]
+            self.assertIn(f"primary_skill: {skill}", block)
 
     def test_hifi_authoring_and_implementation_are_distinct_routes(self) -> None:
         content = DESIGN_MAPPING.read_text(encoding="utf-8")

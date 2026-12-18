@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">技术架构</tspan>
+</text>
+</g>
+<g id="004_technical_architecture-content" data-pptx-bounds="0 0 1280 720">
+<g id="shape-33" data-name="AutoShape 4">
+<rect x="103.87" y="78.33" width="245.67" height="589.73" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="226.7" y="93.84" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="14.67" font-weight="bold">总体架构</tspan>
+</text>
+</g>
+<g id="shape-37" data-name="AutoShape 4">
+<rect x="113.33" y="114.93" width="226.8" height="120.2" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="226.73" y="130.44" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">接入层</tspan>
+</text>
+</g>
+<g id="shape-39" data-name="AutoShape 4">
+<rect x="119.93" y="190.73" width="67.13" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.75" y="210.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">业务应用</tspan>
+</text>
+</g>
+<g id="shape-38" data-name="AutoShape 4">
+<rect x="119.93" y="150.87" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.75" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">应用层</tspan>
+</text>
+</g>
+<g id="shape-42" data-name="AutoShape 4">
+<rect x="229.87" y="150.87" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="237.68" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">服务层</tspan>
+</text>
+</g>
+<g id="shape-51" data-name="AutoShape 4">
+<rect x="193.2" y="190.73" width="67.13" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="201.01" y="210.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">平台能力</tspan>
+</text>
+</g>
+<g id="shape-52" data-name="AutoShape 4">
+<rect x="266.47" y="190.73" width="67.13" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="274.28" y="210.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据资产</tspan>
+</text>
+</g>
+<g id="shape-53" data-name="AutoShape 4">
+<rect x="113.27" y="241" width="226.8" height="144.8" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="226.67" y="256.5" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">数据层</tspan>
+</text>
+</g>
+<g id="shape-55" data-name="AutoShape 4">
+<rect x="119.87" y="276.93" width="103.67" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.68" y="303.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">基础设施</tspan>
+</text>
+</g>
+<g id="shape-56" data-name="AutoShape 4">
+<rect x="229.8" y="276.93" width="103.67" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="281.63" y="303.17" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">能力组件</tspan>
+</text>
+</g>
+<g id="shape-59" data-name="AutoShape 4">
+<rect x="119.87" y="329.2" width="103.67" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.68" y="355.43" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">接口服务</tspan>
+</text>
+</g>
+<g id="shape-61" data-name="AutoShape 4">
+<rect x="229.8" y="329.2" width="103.67" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="237.61" y="355.43" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">任务调度</tspan>
+</text>
+</g>
+<g id="shape-62" data-name="AutoShape 4">
+<rect x="113.27" y="392.2" width="226.8" height="120.2" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="226.67" y="407.7" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">消息总线</tspan>
+</text>
+</g>
+<g id="shape-63" data-name="AutoShape 4">
+<rect x="119.87" y="468" width="103.8" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.68" y="487.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">权限认证</tspan>
+</text>
+</g>
+<g id="shape-65" data-name="AutoShape 4">
+<rect x="119.87" y="428.13" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.68" y="447.73" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">日志审计</tspan>
+</text>
+</g>
+<g id="shape-66" data-name="AutoShape 4">
+<rect x="229.8" y="428.13" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="237.61" y="447.73" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">监控告警</tspan>
+</text>
+</g>
+<g id="shape-68" data-name="AutoShape 4">
+<rect x="229.93" y="468" width="103.6" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="237.75" y="487.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">缓存服务</tspan>
+</text>
+</g>
+<g id="shape-69" data-name="AutoShape 4">
+<rect x="113.27" y="518.6" width="226.8" height="138.73" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="226.67" y="534.1" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">文件服务</tspan>
+</text>
+</g>
+<g id="shape-73" data-name="AutoShape 4">
+<rect x="119.87" y="554.53" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="127.68" y="574.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据同步</tspan>
+</text>
+</g>
+<g id="shape-74" data-name="AutoShape 4">
+<rect x="229.8" y="554.53" width="103.67" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="237.61" y="574.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">模型服务</tspan>
+</text>
+</g>
+<g id="shape-79" data-name="AutoShape 4">
+<rect x="358.07" y="78.33" width="565.6" height="589.73" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="93.84" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="14.67" font-weight="bold">运行</tspan>
+<tspan fill="#000000" font-size="14.67" font-weight="bold">架构</tspan>
+</text>
+</g>
+<g id="shape-115" data-name="AutoShape 4">
+<rect x="932.4" y="78.33" width="245.67" height="589.73" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="1055.23" y="93.84" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="14.67" font-weight="bold">开发</tspan>
+<tspan fill="#000000" font-size="14.67" font-weight="bold">架构</tspan>
+</text>
+</g>
+<g id="shape-146" data-name="AutoShape 4">
+<rect x="367.8" y="114.93" width="546.13" height="80.2" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="130.44" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">规则引擎</tspan>
+</text>
+</g>
+<g id="shape-147" data-name="AutoShape 4">
+<rect x="375.13" y="150.87" width="128.53" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.95" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">报表服务</tspan>
+</text>
+</g>
+<g id="shape-152" data-name="AutoShape 4">
+<rect x="509.53" y="150.87" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="517.35" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">门户框架</tspan>
+</text>
+</g>
+<g id="shape-153" data-name="AutoShape 4">
+<rect x="643.87" y="150.87" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="651.68" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">移动端框架</tspan>
+</text>
+</g>
+<g id="shape-154" data-name="AutoShape 4">
+<rect x="778.2" y="150.87" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="786.01" y="170.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">接入层</tspan>
+</text>
+</g>
+<g id="shape-169" data-name="AutoShape 4">
+<rect x="367.8" y="200.73" width="546.13" height="120.2" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="216.24" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">应用层</tspan>
+</text>
+</g>
+<g id="shape-170" data-name="AutoShape 4">
+<rect x="375.13" y="236.67" width="128.53" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.95" y="256.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">服务层</tspan>
+</text>
+</g>
+<g id="shape-171" data-name="AutoShape 4">
+<rect x="509.53" y="236.67" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="517.35" y="256.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据层</tspan>
+</text>
+</g>
+<g id="shape-172" data-name="AutoShape 4">
+<rect x="643.87" y="236.67" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="651.68" y="256.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">基础设施</tspan>
+</text>
+</g>
+<g id="shape-173" data-name="AutoShape 4">
+<rect x="778.2" y="236.67" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="786.01" y="256.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">能力组件</tspan>
+</text>
+</g>
+<g id="shape-174" data-name="AutoShape 4">
+<rect x="375.13" y="276.53" width="128.53" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.95" y="296.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">接口服务</tspan>
+</text>
+</g>
+<g id="shape-175" data-name="AutoShape 4">
+<rect x="509.53" y="276.53" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="517.35" y="296.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">任务调度</tspan>
+</text>
+</g>
+<g id="shape-176" data-name="AutoShape 4">
+<rect x="643.87" y="276.53" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="651.68" y="296.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">机会点</tspan>
+<tspan fill="#000000" font-size="13.33">管理</tspan>
+</text>
+</g>
+<g id="shape-177" data-name="AutoShape 4">
+<rect x="778.2" y="276.53" width="128.47" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="786.01" y="296.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">消息总线</tspan>
+</text>
+</g>
+<g id="shape-179" data-name="AutoShape 4">
+<rect x="367.8" y="327.4" width="546.13" height="133.2" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="342.9" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">权限认证</tspan>
+</text>
+</g>
+<g id="shape-180" data-name="AutoShape 4">
+<rect x="374.4" y="363.33" width="128.93" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.21" y="389.57" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">日志审计</tspan>
+</text>
+</g>
+<g id="shape-181" data-name="AutoShape 4">
+<rect x="509.53" y="363.33" width="128.53" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="517.35" y="389.57" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">监控告警</tspan>
+</text>
+</g>
+<g id="shape-182" data-name="AutoShape 4">
+<rect x="643.8" y="363.33" width="128.53" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="651.61" y="389.57" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">缓存服务</tspan>
+</text>
+</g>
+<g id="shape-183" data-name="AutoShape 4">
+<rect x="778.2" y="363.33" width="128.53" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="842.47" y="389.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">文件服务</tspan>
+</text>
+</g>
+<g id="shape-184" data-name="AutoShape 4">
+<rect x="374.4" y="415.33" width="532.33" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.21" y="434.93" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据同步</tspan>
+</text>
+</g>
+<g id="shape-185" data-name="AutoShape 4">
+<rect x="367.8" y="468" width="546.13" height="91" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="483.5" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">模型服务</tspan>
+</text>
+</g>
+<g id="shape-186" data-name="AutoShape 4">
+<rect x="374.4" y="503.93" width="173.73" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.21" y="530.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">规则引擎</tspan>
+</text>
+</g>
+<g id="shape-190" data-name="AutoShape 4">
+<rect x="367.8" y="566.4" width="546.13" height="91" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="640.87" y="581.9" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">报表服务</tspan>
+</text>
+</g>
+<g id="shape-191" data-name="AutoShape 4">
+<rect x="374.4" y="602.33" width="89.33" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="382.21" y="628.57" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">门户框架</tspan>
+</text>
+</g>
+<g id="shape-202" data-name="AutoShape 4">
+<rect x="553.73" y="503.93" width="173.73" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="561.55" y="530.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">移动端框架</tspan>
+</text>
+</g>
+<g id="shape-203" data-name="AutoShape 4">
+<rect x="733.07" y="503.93" width="173.73" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="740.88" y="530.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">接入层</tspan>
+</text>
+</g>
+<g id="shape-208" data-name="AutoShape 4">
+<rect x="468.2" y="602.33" width="84.13" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="510.27" y="628.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">应用层</tspan>
+</text>
+</g>
+<g id="shape-213" data-name="AutoShape 4">
+<rect x="556.8" y="602.33" width="84.13" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="598.87" y="628.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">服务层</tspan>
+</text>
+</g>
+<g id="shape-214" data-name="AutoShape 4">
+<rect x="645.4" y="602.33" width="84.13" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="687.47" y="628.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据层</tspan>
+</text>
+</g>
+<g id="shape-215" data-name="AutoShape 4">
+<rect x="734" y="602.33" width="84.13" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="741.81" y="628.57" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">基础设施</tspan>
+</text>
+</g>
+<g id="shape-216" data-name="AutoShape 4">
+<rect x="822.6" y="602.33" width="84.13" height="45.8" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="864.67" y="628.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">...</tspan>
+</text>
+</g>
+<g id="shape-219" data-name="AutoShape 4">
+<rect x="941.87" y="114.93" width="226.8" height="252.73" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="1055.27" y="130.44" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">能力组件</tspan>
+</text>
+</g>
+<g id="shape-221" data-name="AutoShape 4">
+<rect x="948.47" y="150.87" width="213.6" height="85.73" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="1055.27" y="166.11" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">接口服务</tspan>
+</text>
+</g>
+<g id="shape-226" data-name="AutoShape 4">
+<rect x="955.4" y="186.4" width="96.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.21" y="206" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">任务调度</tspan>
+</text>
+</g>
+<g id="shape-230" data-name="AutoShape 4">
+<rect x="1058.33" y="186.4" width="96.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="1066.15" y="206" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">消息总线</tspan>
+</text>
+</g>
+<g id="shape-232" data-name="AutoShape 4">
+<rect x="948.4" y="243.47" width="213.6" height="114.6" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="1055.2" y="258.71" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">运维</tspan>
+<tspan fill="#000000" font-size="13.33">分析</tspan>
+</text>
+</g>
+<g id="shape-233" data-name="AutoShape 4">
+<rect x="955.33" y="279" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.15" y="298.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">权限认证</tspan>
+</text>
+</g>
+<g id="shape-234" data-name="AutoShape 4">
+<rect x="955.4" y="316.87" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.21" y="336.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">日志审计</tspan>
+</text>
+</g>
+<g id="shape-254" data-name="AutoShape 4">
+<rect x="941.8" y="375" width="226.8" height="282.27" fill="#D9D9D9" fill-opacity="0.3098" stroke-width="1" stroke="#A6A6A6" stroke-linejoin="miter" />
+<text x="1055.2" y="390.5" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="14.67" fill="#000000">
+<tspan fill="#000000" font-size="14.67">监控告警</tspan>
+</text>
+</g>
+<g id="shape-258" data-name="AutoShape 4">
+<rect x="948.4" y="410.93" width="213.6" height="114.6" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="1055.2" y="426.17" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">缓存服务</tspan>
+</text>
+</g>
+<g id="shape-259" data-name="AutoShape 4">
+<rect x="955.33" y="446.47" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.15" y="466.07" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">文件服务</tspan>
+</text>
+</g>
+<g id="shape-260" data-name="AutoShape 4">
+<rect x="955.4" y="484.33" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.21" y="503.93" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">数据同步</tspan>
+</text>
+</g>
+<g id="shape-261" data-name="AutoShape 4">
+<rect x="948.4" y="532.8" width="213.6" height="114.6" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="1055.2" y="548.04" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">模型服务</tspan>
+</text>
+</g>
+<g id="shape-262" data-name="AutoShape 4">
+<rect x="955.33" y="568.33" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.15" y="587.93" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">规则引擎</tspan>
+</text>
+</g>
+<g id="shape-263" data-name="AutoShape 4">
+<rect x="955.4" y="606.2" width="199.87" height="32.53" fill="#FFFFFF" fill-opacity="0.6549" stroke-width="1" stroke="#808080" stroke-linejoin="round" />
+<text x="963.21" y="625.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">
+<tspan fill="#000000" font-size="13.33">报表服务</tspan>
+</text>
+</g>
+</g>
+</svg>

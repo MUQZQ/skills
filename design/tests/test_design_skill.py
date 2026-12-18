@@ -26,7 +26,9 @@ class DesignSkillContractTest(unittest.TestCase):
             "| `hifi-prototype-implementation` | 依据已确认的原型或设计稿实施，以及对现有界面做逐页独立验收与复审 |",
             "| `drawio-skill` | 流程图、架构图、UML、ER 与 Draw.io 产物 |",
             "| `visualize:visualize` | 对话内交互式可视化、图表、模拟器与解释工具 |",
-            "| `presentations:Presentations` / `documents:documents` / `pdf:pdf` | 对应办公文档产物 |",
+            "| `motion-showreel` | 用代码制作动效视频、产品片和动态排版，或将 PPT 内容改编为短片，交付 MP4 与源码 |",
+            "| `ppt-master` | 可编辑 PPTX、模板、QYF 管理层汇报、原生增强及保留放映效果的视频导出 |",
+            "| `presentations:Presentations` / `documents:documents` / `pdf:pdf` | 通用演示文稿、Word 和 PDF 等对应产物 |",
         )
         for route in expected_routes:
             with self.subTest(route=route):
@@ -38,7 +40,7 @@ class DesignSkillContractTest(unittest.TestCase):
             "用户显式指定具体 Skill 时直接服从",
             "每个阶段只选择一个主 Skill",
             "系统或产品问题定义、架构决策与重构方法进入 `method-router`",
-            "视觉、交互、图示或办公文档产物明确时由 `design` 直接路由",
+            "视觉、交互、图示、动效视频或办公文档产物明确时由 `design` 直接路由",
             "只执行所选主 Skill 的验收合同",
             "不建立第二套生命周期、任务状态或 Git 权限",
         )
@@ -87,7 +89,7 @@ class DesignSkillContractTest(unittest.TestCase):
         self.assertNotIn(b"\n", without_crlf)
 
     def test_repository_owned_leaf_skills_are_nested_under_design(self) -> None:
-        for name in ("ui-ux-pro-max", "frontend-design", "hifi-prototype-authoring", "hifi-prototype-implementation", "drawio-skill"):
+        for name in ("ui-ux-pro-max", "frontend-design", "hifi-prototype-authoring", "hifi-prototype-implementation", "drawio-skill", "motion-showreel", "ppt-master"):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / "design" / name / "SKILL.md").is_file())
                 self.assertFalse((ROOT / name).exists())

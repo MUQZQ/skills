@@ -84,6 +84,19 @@ def _discover(directory: str, pattern: str = "test_*.py") -> tuple[str, ...]:
 TEST_COMMANDS = (
     _discover("tests"),
     ("node", "--test", "tests/qeda-req-cli.test.mjs"),
+    (
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        *(
+            f"design/motion-showreel/scripts/test/{name}.test.mjs"
+            for name in (
+                "editor-layout", "editor-model", "editor-progress", "editor",
+                "long", "narration-clock", "narration", "preview",
+                "render-context", "starter", "tools",
+            )
+        ),
+    ),
     _discover("code-review/tests"),
     _discover("design/tests"),
     _discover("design/ui-ux-pro-max/scripts/tests"),

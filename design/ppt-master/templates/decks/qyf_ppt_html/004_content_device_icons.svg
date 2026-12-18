@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<marker id="marrow1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#D0CECE" />
+</marker>
+<marker id="marrow2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#D0CECE" />
+</marker>
+<marker id="marrow3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#D0CECE" />
+</marker>
+<marker id="marrow4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#D0CECE" />
+</marker>
+<marker id="marrow5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#D0CECE" />
+</marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">设备图标</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-2" data-name="矩形 1">
+<rect x="919.93" y="499.13" width="153.8" height="89" fill="#E7E6E6" stroke-width="1" stroke="#D0CECE" stroke-dasharray="3 3" />
+</g>
+<g id="shape-3" data-name="副标题 5">
+<rect x="42.64" y="107.87" width="179.27" height="37.27" stroke="none" fill="none" />
+<text x="52.24" y="144.13" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="21.33" fill="#44546A">
+<tspan fill="#44546A" font-size="21.33">设备连接类图标</tspan>
+</text>
+</g>
+<g id="shape-4" data-name="图片 1">
+<image href="image264.png" x="84" y="210.6" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-24" data-name="图片 3">
+<image href="image266.png" x="200.6" y="210.6" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-66" data-name="图片 4">
+<image href="image268.png" x="328.33" y="210.6" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-67" data-name="图片 5">
+<image href="image270.png" x="452.87" y="210.6" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-70" data-name="图片 6">
+<image href="image272.png" x="84" y="340" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-71" data-name="图片 8">
+<image href="image274.png" x="460.8" y="479.13" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-72" data-name="图片 9">
+<image href="image276.png" x="200.6" y="340" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-73" data-name="图片 15">
+<image href="image278.png" x="453.73" y="340" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-74" data-name="图片 16">
+<image href="image280.png" x="84" y="479.13" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-75" data-name="图片 19">
+<image href="image282.png" x="333.47" y="479.13" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-76" data-name="图片 21">
+<image href="image284.png" x="205.6" y="483.93" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-77" data-name="副标题 5">
+<rect x="84" y="288.93" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="93.6" y="320.67" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">服务器群</tspan>
+</text>
+</g>
+<g id="shape-78" data-name="副标题 5">
+<rect x="193.53" y="288.93" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="203.13" y="320.67" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据计算</tspan>
+</text>
+</g>
+<g id="shape-79" data-name="副标题 5">
+<rect x="319.27" y="288.93" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="328.87" y="320.67" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">计算分析</tspan>
+</text>
+</g>
+<g id="shape-80" data-name="副标题 5">
+<rect x="446.6" y="288.93" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="456.2" y="320.67" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据核心</tspan>
+</text>
+</g>
+<g id="shape-81" data-name="副标题 5">
+<rect x="84" y="428" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="93.6" y="459.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据计算</tspan>
+</text>
+</g>
+<g id="shape-82" data-name="副标题 5">
+<rect x="193.53" y="428" width="86.2" height="25.6" stroke="none" fill="none" />
+<text x="203.13" y="459.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据计算</tspan>
+</text>
+</g>
+<g id="shape-83" data-name="副标题 5">
+<rect x="88.8" y="566" width="76.6" height="25.6" stroke="none" fill="none" />
+<text x="98.4" y="597.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">用户群</tspan>
+</text>
+</g>
+<g id="shape-85" data-name="副标题 5">
+<rect x="213.8" y="566" width="76.6" height="25.6" stroke="none" fill="none" />
+<text x="223.4" y="597.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">云网络</tspan>
+</text>
+</g>
+<g id="shape-86" data-name="副标题 5">
+<rect x="333.47" y="566" width="97" height="25.6" stroke="none" fill="none" />
+<text x="343.07" y="597.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">单位</tspan>
+<tspan fill="#44546A" font-size="16">/</tspan>
+<tspan fill="#44546A" font-size="16">部门</tspan>
+</text>
+</g>
+<g id="shape-87" data-name="副标题 5">
+<rect x="476" y="566" width="56.8" height="25.6" stroke="none" fill="none" />
+<text x="485.6" y="597.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据</tspan>
+</text>
+</g>
+<g id="shape-88" data-name="副标题 5">
+<rect x="446.6" y="428" width="84.53" height="25.6" stroke="none" fill="none" />
+<text x="456.2" y="459.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据处理</tspan>
+</text>
+</g>
+<g id="shape-89" data-name="副标题 5">
+<rect x="328.33" y="428" width="84.53" height="25.6" stroke="none" fill="none" />
+<text x="337.93" y="459.73" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据清洗</tspan>
+</text>
+</g>
+<g id="shape-90" data-name="组合 89">
+<g id="shape-91" data-name="图片 12">
+<image href="image286.png" x="333.47" y="342.67" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-92" data-name="副标题 5">
+<rect x="344.6" y="373.6" width="54.33" height="25.6" stroke="none" fill="none" />
+<text x="354.2" y="405.33" text-anchor="start" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">指标口径</tspan>
+</text>
+</g>
+</g>
+<g id="shape-93" data-name="图片 44">
+<image href="image272.png" x="884.53" y="320.4" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-94" data-name="图片 46">
+<image href="image282.png" x="617.47" y="332.27" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-95" data-name="图片 47">
+<image href="image268.png" x="989.93" y="156.4" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-96" data-name="图片 48">
+<image href="image268.png" x="731.6" y="428" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-97" data-name="图片 49">
+<image href="image272.png" x="924.53" y="342.67" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-98" data-name="图片 50">
+<image href="image272.png" x="852.53" y="342.67" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-99" data-name="图片 51">
+<image href="image272.png" x="889.13" y="367.4" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-100" data-name="图片 54">
+<image href="image266.png" x="1073.73" y="340" width="72" height="72" preserveAspectRatio="none" />
+</g>
+<g id="shape-125" data-name="图片 57">
+<image href="image274.png" x="1000.6" y="522.47" width="59.13" height="59.13" preserveAspectRatio="none" />
+</g>
+<g id="shape-126" data-name="图片 58">
+<image href="image274.png" x="934.8" y="522.47" width="59.13" height="59.13" preserveAspectRatio="none" />
+</g>
+<g id="shape-127" data-name="直接箭头连接符 59">
+<line x1="706.07" y1="376" x2="842.73" y2="376" stroke-width="1" stroke="#D0CECE" fill="#5B9BD5" />
+</g>
+<g id="shape-128" data-name="直接箭头连接符 60">
+<line x1="1006.47" y1="373.6" x2="1061.93" y2="373.6" stroke-width="1" stroke="#D0CECE" fill="#5B9BD5" />
+</g>
+<g id="shape-129" data-name="副标题 5">
+<rect x="996.8" y="232.87" width="58.27" height="25.6" fill="none" stroke-width="1" stroke="#D0CECE" />
+<text x="1025.93" y="264.6" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">用户画像</tspan>
+</text>
+</g>
+<g id="shape-130" data-name="副标题 5">
+<rect x="610.1" y="288.93" width="79.37" height="37.8" fill="none" stroke-width="1" stroke="#D0CECE" />
+<text x="649.78" y="326.76" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">业务系统</tspan>
+</text>
+</g>
+<g id="shape-131" data-name="副标题 5">
+<rect x="891.4" y="288.93" width="58.27" height="25.6" fill="#FFFFFF" stroke-width="1" stroke="#D0CECE" />
+<text x="920.53" y="320.67" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据集市</tspan>
+</text>
+</g>
+<g id="shape-132" data-name="副标题 5">
+<rect x="1080.53" y="300.93" width="58.27" height="25.6" fill="#FFFFFF" stroke-width="1" stroke="#D0CECE" />
+<text x="1109.67" y="332.67" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">审核节点</tspan>
+</text>
+</g>
+<g id="shape-133" data-name="副标题 5">
+<rect x="967.73" y="490.47" width="58.27" height="25.6" fill="#FFFFFF" stroke-width="1" stroke="#D0CECE" />
+<text x="996.87" y="522.2" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">指标看板</tspan>
+</text>
+</g>
+<g id="shape-134" data-name="副标题 5">
+<rect x="738.47" y="507.13" width="58.27" height="25.6" fill="none" stroke-width="1" stroke="#D0CECE" />
+<text x="767.6" y="538.87" text-anchor="middle" xml:space="preserve" font-family="&quot;Microsoft YaHei Regular&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">归档目录</tspan>
+</text>
+</g>
+<g id="shape-135" data-name="肘形连接符 134" transform="rotate(90 1093.07 478.67)">
+<rect x="1029.07" y="459.33" width="128" height="38.67" stroke-width="1" stroke="#D0CECE" fill="#5B9BD5" />
+</g>
+<g id="shape-136" data-name="肘形连接符 135" transform="rotate(270 954.5 230.1)">
+<rect x="911.13" y="194.73" width="86.73" height="70.73" stroke-width="1" stroke="#D0CECE" fill="#5B9BD5" />
+</g>
+<g id="shape-137" data-name="肘形连接符 136" transform="rotate(90 694.3 465.93) translate(694.3 465.93) scale(1 -1) translate(-694.3 -465.93)">
+<rect x="640.33" y="421.73" width="107.93" height="88.4" stroke-width="1" stroke="#D0CECE" fill="#5B9BD5" />
+</g>
+</svg>

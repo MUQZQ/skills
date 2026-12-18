@@ -1,0 +1,44 @@
+{
+  "qyf_ppt_html": {
+    "summary": "Full 39-page component library rebuilt from QYF-PPT模板V2.0, with shared SVG deck chrome, source content components, and a native-table exemplar migrated onto it.",
+    "canvas_format": "ppt169",
+    "page_count": 39,
+    "primary_color": "#C00000"
+  },
+  "group-management-report": {
+    "summary": "QYF 2.0 derived management report template for executive updates, business review, KPI snapshots, value summaries, and native table pages.",
+    "canvas_format": "ppt169",
+    "page_count": 9,
+    "primary_color": "#C00000"
+  },
+  "rd-technical-blueprint": {
+    "summary": "QYF 2.0 derived technical blueprint template for architecture reviews, module breakdowns, data flows, roadmaps, and native interface tables.",
+    "canvas_format": "ppt169",
+    "page_count": 10,
+    "primary_color": "#C00000"
+  },
+  "sales-client-proposal": {
+    "summary": "QYF 2.0 derived client proposal template for solution highlights, value mapping, scenario proposals, result showcases, and native value tables.",
+    "canvas_format": "ppt169",
+    "page_count": 9,
+    "primary_color": "#C00000"
+  },
+  "project-review-summary": {
+    "summary": "QYF 2.0 derived project review template for issue analysis, timelines, action plans, KPI reviews, risk responses, and native tracking tables.",
+    "canvas_format": "ppt169",
+    "page_count": 10,
+    "primary_color": "#C00000"
+  },
+  "rd-product-review": {
+    "summary": "QYF 2.0 derived product review template for capability maps, product logic, factor reviews, decision matrices, and native review tables.",
+    "canvas_format": "ppt169",
+    "page_count": 10,
+    "primary_color": "#C00000"
+  },
+  "group-knowledge-share": {
+    "summary": "QYF 2.0 derived knowledge sharing template for internal training, collaboration summaries, key takeaways, and native checklist tables.",
+    "canvas_format": "ppt169",
+    "page_count": 8,
+    "primary_color": "#C00000"
+  }
+}

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">逻辑图</tspan>
+</text>
+</g>
+<g id="004_issue_analysis-content" data-pptx-bounds="0 0 1280 720">
+<defs>
+<filter id="fx1" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx2" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#D9D9D9" flood-opacity="0.11" />
+</filter>
+<filter id="fx3" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<linearGradient id="ggrad1" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx4" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad2" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx5" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#356CFF" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad3" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx6" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad4" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx7" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad5" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx8" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad6" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx9" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad7" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx10" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<filter id="fx11" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.1" />
+</filter>
+<filter id="fx12" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.1" />
+</filter>
+<filter id="fx13" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.1" />
+</filter>
+</defs>
+<g id="shape-2" data-name="椭圆 1">
+<circle cx="641.33" cy="365.87" fill="none" stroke-width="1" stroke="#D0CECE" stroke-opacity="0.37" filter="url(#fx1)" r="322.4" />
+</g>
+<g id="shape-3" data-name="椭圆 2">
+<circle cx="639.9" cy="370.9" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx2)" r="120.9" />
+</g>
+<g id="shape-7" data-name="椭圆 6">
+<circle cx="641.3" cy="370.9" fill="none" stroke-width="1" stroke="#000000" stroke-opacity="0.1" filter="url(#fx3)" r="193.77" />
+</g>
+<g id="shape-8" data-name="椭圆 7">
+<circle cx="640.03" cy="370.9" fill="url(#ggrad1)" stroke-width="1" stroke="none" filter="url(#fx4)" r="92.17" />
+</g>
+<g id="shape-4" data-name="矩形 3">
+<rect x="563.13" y="379.4" width="156.33" height="57.07" fill="none" stroke="none" stroke-width="1" />
+<text x="641.3" y="414.6" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="26.67" font-weight="bold">目标定义</tspan>
+</text>
+</g>
+<g id="shape-11" data-name="图片 6">
+<image href="../images/image289.png" x="608.6" y="314.07" width="65.33" height="65.33" preserveAspectRatio="none" />
+</g>
+<g id="shape-12" data-name="椭圆 11">
+<circle cx="491.67" cy="247.53" fill="url(#ggrad2)" stroke-width="1" stroke="none" filter="url(#fx5)" r="8.13" />
+</g>
+<g id="shape-14" data-name="椭圆 13">
+<circle cx="539.73" cy="535.13" fill="url(#ggrad3)" stroke-width="1" stroke="none" filter="url(#fx6)" r="8.13" />
+</g>
+<g id="shape-24" data-name="椭圆 23">
+<circle cx="827.73" cy="322.2" fill="url(#ggrad4)" stroke-width="1" stroke="none" filter="url(#fx7)" r="8.13" />
+</g>
+<g id="shape-25" data-name="组合 24">
+<g id="shape-35" data-name="椭圆 34">
+<circle cx="778.07" cy="510.2" fill="url(#ggrad5)" stroke-width="1" stroke="none" filter="url(#fx8)" r="45.87" />
+</g>
+<g id="shape-36" data-name="图片 12">
+<image href="../images/image291.png" x="756.73" y="488.2" width="44" height="44" preserveAspectRatio="none" />
+</g>
+</g>
+<g id="shape-37" data-name="组合 36">
+<g id="shape-38" data-name="椭圆 37">
+<circle cx="451.13" cy="401.4" fill="url(#ggrad6)" stroke-width="1" stroke="none" filter="url(#fx9)" r="45.87" />
+</g>
+<g id="shape-39" data-name="图片 15">
+<image href="../images/image291.png" x="429.13" y="379.4" width="44" height="44" preserveAspectRatio="none" />
+</g>
+</g>
+<g id="shape-40" data-name="组合 39">
+<g id="shape-41" data-name="椭圆 40">
+<circle cx="717.6" cy="199.13" fill="url(#ggrad7)" stroke-width="1" stroke="none" filter="url(#fx10)" r="45.87" />
+</g>
+<g id="shape-42" data-name="图片 18">
+<image href="../images/image291.png" x="695.6" y="177.13" width="44" height="44" preserveAspectRatio="none" />
+</g>
+</g>
+<g id="shape-43" data-name="组合 42">
+<g id="shape-44" data-name="矩形 43">
+<rect x="161.92" y="272.01" width="226.77" height="152.86" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx11)" />
+<text x="177.04" y="357.46" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">明确业务目标和衡量指标</tspan>
+</text>
+</g>
+<g id="shape-45" data-name="矩形 44">
+<rect x="161.92" y="272.01" width="226.77" height="50.73" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="177.04" y="302.71" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">路径设计</tspan>
+</text>
+</g>
+</g>
+<g id="shape-46" data-name="组合 45">
+<g id="shape-47" data-name="矩形 46">
+<rect x="847.68" y="104.9" width="226.77" height="152.86" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx12)" />
+<text x="862.8" y="190.35" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">拆解实施路径与里程碑</tspan>
+</text>
+</g>
+<g id="shape-48" data-name="矩形 47">
+<rect x="847.68" y="104.9" width="226.77" height="50.73" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="862.8" y="135.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">能力建设</tspan>
+</text>
+</g>
+</g>
+<g id="shape-49" data-name="组合 48">
+<g id="shape-50" data-name="矩形 49">
+<rect x="852.3" y="527" width="226.77" height="152.86" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx13)" />
+<text x="867.41" y="612.45" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">建设流程、数据和系统能力</tspan>
+</text>
+</g>
+<g id="shape-51" data-name="矩形 50">
+<rect x="852.3" y="527" width="226.77" height="50.73" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="867.41" y="557.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">效果评估</tspan>
+</text>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1280" height="720" viewBox="0 0 1280 720"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="layout-shape-25" data-name="图片 24">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5"/>
+</g>
+<g id="layout-shape-2" data-name="矩形 1">
+<rect x="381.67" y="303.33" width="898.33" height="113.4" fill="#C00000" stroke="none" stroke-width="1"/>
+</g>
+<g id="shape-13" data-name="标题 12" data-ph-type="title">
+<rect x="415.6" y="315.67" width="763.47" height="88.53" fill="none"/>
+<text x="423.60" y="374.63" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="42" fill="#FFFFFF" font-weight="bold"><tspan fill="#FFFFFF" font-size="42" font-weight="bold">技术方案总览</tspan></text>
+</g>
+<g id="shape-14" data-name="文本占位符 13" data-ph-type="body">
+<rect x="278.2" y="329.6" width="94.27" height="60.93" fill="none"/>
+<text x="325.33" y="367.06" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A"><tspan fill="#44546A" font-size="20">从架构到落地路径</tspan></text>
+</g></svg>

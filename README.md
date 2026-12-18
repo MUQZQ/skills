@@ -18,7 +18,7 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 |------|------|------|
 | 代码审查 | `code-review/` | 按文件和风险类型路由审查规则并汇总结论 |
 | 编码规范与重构 | `coding-standards/` | 通用编码约束与安全重构流程路由 |
-| 设计与视觉 | `design/` | UI/UX、前端界面、高保真源稿、图示、可视化和办公文档设计路由 |
+| 设计与视觉 | `design/` | UI/UX、前端界面、高保真源稿、图示、动效视频、可视化和办公文档设计路由 |
 | 功能复刻方法论 | `feature-replication-methodology/` | 跨仓库功能复刻的系统化流程：装配链先通、声明面四处一致、证据驱动验证 |
 | 独立工具 | `independent-tools/` | 边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 发布测试报告与实例管理）、ZCode 套餐切换 |
 | 文学创作 | `literary-creation/` | 小说、网文、短篇故事与微短剧的选题、创作和制作流程路由 |
@@ -30,7 +30,7 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 <!-- END GENERATED registry_view:domains -->
 
 <!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
-当前根注册表包含 10 个领域、103 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、105 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
 
 <!-- END GENERATED registry_view:counts -->
 
@@ -119,6 +119,8 @@ python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offl
 `python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests`，
 再用 `meta-skills/agents-sync` 确认客户端指向权威源。各检查项由哪条命令保证，见
 [skill-registry 的校验一节](meta-skills/skill-registry/SKILL.md#校验)。
+
+PPT 预览测试需要 Flask 3（`python -m pip install "flask>=3"`）。动效测试需要 Node.js 20+、npm、sh（Windows 可用 Git Bash）、ffmpeg 和 ffprobe。首次运行前执行 `sh design/motion-showreel/scripts/setup.sh`，按锁文件在用户缓存安装 Playwright 和 Tone.js，复用 `CHROME_PATH` 指定的浏览器或下载 Chromium。不要在发布目录安装 `node_modules`。
 
 ## 方法论驱动的运行架构
 

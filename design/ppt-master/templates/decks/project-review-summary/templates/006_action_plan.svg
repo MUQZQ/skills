@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">实施计划</tspan>
+</text>
+</g>
+<g id="006_action_plan-content" data-pptx-bounds="0 0 1280 720">
+<g id="shape-5" data-name="矩形: 圆角 2">
+<rect x="71.2" y="280.73" width="271.07" height="333" rx="8.55" ry="8.55" fill="#F2F2F2" fill-opacity="0.65" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-6" data-name="矩形: 圆角 3">
+<rect x="360.07" y="280.73" width="271.07" height="333" rx="8.55" ry="8.55" fill="#F2F2F2" fill-opacity="0.65" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-7" data-name="矩形: 圆角 4">
+<rect x="648.87" y="280.73" width="271.07" height="333" rx="8.55" ry="8.55" fill="#F2F2F2" fill-opacity="0.65" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-8" data-name="矩形: 圆角 5">
+<rect x="937.73" y="280.73" width="271.07" height="333" rx="8.55" ry="8.55" fill="#F2F2F2" fill-opacity="0.65" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-9" data-name="ïŝlíďe">
+<g id="shape-10" data-name="îŝľïḍe">
+<ellipse cx="206.73" cy="177.8" rx="34.67" ry="34.67" fill="#FFFFFF" stroke-width="3" stroke="#C00000" stroke-linejoin="round" />
+</g>
+<g id="shape-11" data-name="iṧḷïḓe">
+<path d="M 202.37 183.71 L 202.37 185.88 L 206.21 185.88 L 206.21 183.71 Z M 195.13 183.71 L 195.13 185.88 L 198.97 185.88 L 198.97 183.71 Z M 214.46 181.91 L 214.46 183.81 L 219.17 183.81 L 219.17 181.91 Z M 202.37 180.1 L 202.37 182.27 L 206.21 182.27 L 206.21 180.1 Z M 195.13 180.1 L 195.13 182.27 L 198.97 182.27 L 198.97 180.1 Z M 214.46 178.28 L 214.46 180.2 L 219.17 180.2 L 219.17 178.28 Z M 202.37 176.48 L 202.37 178.65 L 206.21 178.65 L 206.21 176.48 Z M 195.13 176.48 L 195.13 178.65 L 198.97 178.65 L 198.97 176.48 Z M 214.46 174.67 L 214.46 176.58 L 219.17 176.58 L 219.17 174.67 Z M 202.37 172.87 L 202.37 175.04 L 206.21 175.04 L 206.21 172.87 Z M 195.13 172.87 L 195.13 175.04 L 198.97 175.04 L 198.97 172.87 Z M 214.46 171.06 L 214.46 172.96 L 219.17 172.96 L 219.17 171.06 Z M 201.21 168.05 L 209.55 168.05 L 209.55 168.97 L 201.21 168.97 Z M 201.21 165.76 L 209.55 165.76 L 209.55 166.67 L 201.21 166.67 Z M 199.89 164.54 L 199.89 171 L 208.44 171 L 208.44 180.16 L 208.44 189.6 L 209.81 189.6 L 209.81 180.16 L 209.81 170.97 L 210.86 170.39 L 210.86 164.54 Z M 198.64 163.29 L 212.12 163.29 L 212.12 169.69 L 213.06 169.17 L 220.57 169.17 L 220.57 189.6 L 221.8 189.6 L 221.8 192.31 L 191.67 192.31 L 191.67 189.6 L 192.9 189.6 L 192.9 171 L 198.64 171 Z" fill="#595959" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-12" data-name="ïşlïḓé">
+<rect x="71.2" y="223.93" width="271.07" height="45.27" rx="7.54" ry="7.54" fill="#C00000" stroke-width="1" stroke="none" stroke-linejoin="miter" />
+<text x="206.73" y="252.57" text-anchor="middle" xml:space="preserve" font-family="&quot;Lucida Sans Unicode&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">需求梳理</tspan>
+</text>
+</g>
+<g id="shape-13" data-name="îṥļïḑê">
+<rect x="360.07" y="223.93" width="271.07" height="45.27" rx="7.54" ry="7.54" fill="#D9D9D9" stroke-width="1" stroke="none" stroke-linejoin="miter" />
+<text x="495.6" y="252.57" text-anchor="middle" xml:space="preserve" font-family="&quot;Lucida Sans Unicode&quot;, sans-serif" font-size="24" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="24" font-weight="bold">蓝图设计</tspan>
+</text>
+</g>
+<g id="shape-14" data-name="îṡḷïḋè">
+<g id="shape-15" data-name="íṩľide">
+<ellipse cx="495.6" cy="177.8" rx="34.67" ry="34.67" fill="#FFFFFF" stroke-width="3" stroke="#BFBFBF" stroke-linejoin="round" />
+</g>
+<g id="shape-16" data-name="isļîḍé">
+<path d="M 491.23 183.71 L 491.23 185.88 L 495.08 185.88 L 495.08 183.71 Z M 483.99 183.71 L 483.99 185.88 L 487.84 185.88 L 487.84 183.71 Z M 503.33 181.91 L 503.33 183.81 L 508.04 183.81 L 508.04 181.91 Z M 491.23 180.1 L 491.23 182.27 L 495.08 182.27 L 495.08 180.1 Z M 483.99 180.1 L 483.99 182.27 L 487.84 182.27 L 487.84 180.1 Z M 503.33 178.28 L 503.33 180.2 L 508.04 180.2 L 508.04 178.28 Z M 491.23 176.48 L 491.23 178.65 L 495.08 178.65 L 495.08 176.48 Z M 483.99 176.48 L 483.99 178.65 L 487.84 178.65 L 487.84 176.48 Z M 503.33 174.67 L 503.33 176.58 L 508.04 176.58 L 508.04 174.67 Z M 491.23 172.87 L 491.23 175.04 L 495.08 175.04 L 495.08 172.87 Z M 483.99 172.87 L 483.99 175.04 L 487.84 175.04 L 487.84 172.87 Z M 503.33 171.06 L 503.33 172.96 L 508.04 172.96 L 508.04 171.06 Z M 490.08 168.05 L 498.41 168.05 L 498.41 168.97 L 490.08 168.97 Z M 490.08 165.76 L 498.41 165.76 L 498.41 166.67 L 490.08 166.67 Z M 488.75 164.54 L 488.75 171 L 497.3 171 L 497.3 180.16 L 497.3 189.6 L 498.68 189.6 L 498.68 180.16 L 498.68 170.97 L 499.73 170.39 L 499.73 164.54 Z M 487.5 163.29 L 500.99 163.29 L 500.99 169.69 L 501.93 169.17 L 509.44 169.17 L 509.44 189.6 L 510.67 189.6 L 510.67 192.31 L 480.53 192.31 L 480.53 189.6 L 481.76 189.6 L 481.76 171 L 487.5 171 Z" fill="#595959" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-17" data-name="işḷiḑe">
+<g id="shape-18" data-name="iŝḻïďê">
+<ellipse cx="784.4" cy="177.8" rx="34.67" ry="34.67" fill="#FFFFFF" stroke-width="3" stroke="#C00000" stroke-linejoin="round" />
+</g>
+<g id="shape-19" data-name="iṥḻîďê">
+<path d="M 780.03 183.71 L 780.03 185.88 L 783.88 185.88 L 783.88 183.71 Z M 772.79 183.71 L 772.79 185.88 L 776.64 185.88 L 776.64 183.71 Z M 792.13 181.91 L 792.13 183.81 L 796.84 183.81 L 796.84 181.91 Z M 780.03 180.1 L 780.03 182.27 L 783.88 182.27 L 783.88 180.1 Z M 772.79 180.1 L 772.79 182.27 L 776.64 182.27 L 776.64 180.1 Z M 792.13 178.28 L 792.13 180.2 L 796.84 180.2 L 796.84 178.28 Z M 780.03 176.48 L 780.03 178.65 L 783.88 178.65 L 783.88 176.48 Z M 772.79 176.48 L 772.79 178.65 L 776.64 178.65 L 776.64 176.48 Z M 792.13 174.67 L 792.13 176.58 L 796.84 176.58 L 796.84 174.67 Z M 780.03 172.87 L 780.03 175.04 L 783.88 175.04 L 783.88 172.87 Z M 772.79 172.87 L 772.79 175.04 L 776.64 175.04 L 776.64 172.87 Z M 792.13 171.06 L 792.13 172.96 L 796.84 172.96 L 796.84 171.06 Z M 778.88 168.05 L 787.21 168.05 L 787.21 168.97 L 778.88 168.97 Z M 778.88 165.76 L 787.21 165.76 L 787.21 166.67 L 778.88 166.67 Z M 777.55 164.54 L 777.55 171 L 786.1 171 L 786.1 180.16 L 786.1 189.6 L 787.48 189.6 L 787.48 180.16 L 787.48 170.97 L 788.53 170.39 L 788.53 164.54 Z M 776.3 163.29 L 789.79 163.29 L 789.79 169.69 L 790.73 169.17 L 798.24 169.17 L 798.24 189.6 L 799.47 189.6 L 799.47 192.31 L 769.33 192.31 L 769.33 189.6 L 770.56 189.6 L 770.56 171 L 776.3 171 Z" fill="#595959" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-20" data-name="ísļiḑê">
+<g id="shape-21" data-name="îSľíde">
+<ellipse cx="1073.27" cy="177.8" rx="34.67" ry="34.67" fill="#FFFFFF" stroke-width="3" stroke="#BFBFBF" stroke-linejoin="round" />
+</g>
+<g id="shape-22" data-name="ïṧ1îḑe">
+<path d="M 1068.9 183.71 L 1068.9 185.88 L 1072.74 185.88 L 1072.74 183.71 Z M 1061.66 183.71 L 1061.66 185.88 L 1065.5 185.88 L 1065.5 183.71 Z M 1081 181.91 L 1081 183.81 L 1085.7 183.81 L 1085.7 181.91 Z M 1068.9 180.1 L 1068.9 182.27 L 1072.74 182.27 L 1072.74 180.1 Z M 1061.66 180.1 L 1061.66 182.27 L 1065.5 182.27 L 1065.5 180.1 Z M 1081 178.28 L 1081 180.2 L 1085.7 180.2 L 1085.7 178.28 Z M 1068.9 176.48 L 1068.9 178.65 L 1072.74 178.65 L 1072.74 176.48 Z M 1061.66 176.48 L 1061.66 178.65 L 1065.5 178.65 L 1065.5 176.48 Z M 1081 174.67 L 1081 176.58 L 1085.7 176.58 L 1085.7 174.67 Z M 1068.9 172.87 L 1068.9 175.04 L 1072.74 175.04 L 1072.74 172.87 Z M 1061.66 172.87 L 1061.66 175.04 L 1065.5 175.04 L 1065.5 172.87 Z M 1081 171.06 L 1081 172.96 L 1085.7 172.96 L 1085.7 171.06 Z M 1067.75 168.05 L 1076.08 168.05 L 1076.08 168.97 L 1067.75 168.97 Z M 1067.75 165.76 L 1076.08 165.76 L 1076.08 166.67 L 1067.75 166.67 Z M 1066.42 164.54 L 1066.42 171 L 1074.97 171 L 1074.97 180.16 L 1074.97 189.6 L 1076.34 189.6 L 1076.34 180.16 L 1076.34 170.97 L 1077.4 170.39 L 1077.4 164.54 Z M 1065.17 163.29 L 1078.65 163.29 L 1078.65 169.69 L 1079.6 169.17 L 1087.1 169.17 L 1087.1 189.6 L 1088.33 189.6 L 1088.33 192.31 L 1058.2 192.31 L 1058.2 189.6 L 1059.43 189.6 L 1059.43 171 L 1065.17 171 Z" fill="#595959" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-23" data-name="ïŝļîḑe">
+<rect x="648.87" y="223.93" width="271.07" height="45.27" rx="7.54" ry="7.54" fill="#C00000" stroke-width="1" stroke="none" stroke-linejoin="miter" />
+<text x="784.4" y="252.57" text-anchor="middle" xml:space="preserve" font-family="&quot;Lucida Sans Unicode&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">系统建设</tspan>
+</text>
+</g>
+<g id="shape-24" data-name="ïṣļîḍê">
+<rect x="937.73" y="223.93" width="271.07" height="45.27" rx="7.54" ry="7.54" fill="#D9D9D9" stroke-width="1" stroke="none" stroke-linejoin="miter" />
+<text x="1073.27" y="252.57" text-anchor="middle" xml:space="preserve" font-family="&quot;Lucida Sans Unicode&quot;, sans-serif" font-size="24" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="24" font-weight="bold">试点上线</tspan>
+</text>
+</g>
+<g id="shape-25" data-name="işļiḋe">
+<rect x="102.07" y="318.67" width="209.4" height="101.8" fill="none" />
+<text x="111.8" y="339.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">明确目标、范围和责任分工</tspan>
+</text>
+<text x="111.8" y="387.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">关键输出</tspan>
+</text>
+</g>
+<g id="shape-26" data-name="işļiḋe">
+<rect x="102.07" y="466.33" width="209.4" height="101.8" fill="none" />
+<text x="111.8" y="487" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">形成流程、数据和系统方案</tspan>
+</text>
+<text x="111.8" y="535.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">验收标准</tspan>
+</text>
+</g>
+<g id="shape-27" data-name="işļiḋe">
+<rect x="390.33" y="318.67" width="209.4" height="101.8" fill="none" />
+<text x="400.07" y="339.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">完成配置、联调和测试验证</tspan>
+</text>
+<text x="400.07" y="387.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">风险事项</tspan>
+</text>
+</g>
+<g id="shape-28" data-name="işļiḋe">
+<rect x="390.33" y="466.33" width="209.4" height="101.8" fill="none" />
+<text x="400.07" y="487" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">组织培训、上线和效果跟踪</tspan>
+</text>
+<text x="400.07" y="535.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">下一步动作</tspan>
+</text>
+</g>
+<g id="shape-29" data-name="işļiḋe">
+<rect x="679.73" y="318.67" width="209.4" height="101.8" fill="none" />
+<text x="689.47" y="339.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">明确目标、范围和责任分工</tspan>
+</text>
+<text x="689.47" y="387.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">关键输出</tspan>
+</text>
+</g>
+<g id="shape-30" data-name="işļiḋe">
+<rect x="679.73" y="466.33" width="209.4" height="101.8" fill="none" />
+<text x="689.47" y="487" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">形成流程、数据和系统方案</tspan>
+</text>
+<text x="689.47" y="535.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">验收标准</tspan>
+</text>
+</g>
+<g id="shape-31" data-name="işļiḋe">
+<rect x="967.47" y="318.67" width="209.4" height="104.33" fill="none" />
+<text x="977.2" y="339.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">完成配置、联调和测试验证</tspan>
+</text>
+<text x="977.2" y="387.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">风险事项</tspan>
+</text>
+</g>
+<g id="shape-32" data-name="işļiḋe">
+<rect x="967.47" y="466.33" width="209.4" height="101.8" fill="none" />
+<text x="977.2" y="487" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">组织培训、上线和效果跟踪</tspan>
+</text>
+<text x="977.2" y="535.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">下一步动作</tspan>
+</text>
+</g>
+<g id="shape-33" data-name="直接连接符 32">
+<line x1="97.4" y1="444.2" x2="311.47" y2="444.2" stroke-width="0.333" stroke-linecap="round" stroke="#BFBFBF" stroke-linejoin="round" fill="#5B9BD5" />
+</g>
+<g id="shape-34" data-name="直接连接符 33">
+<line x1="390.33" y1="444.2" x2="604.4" y2="444.2" stroke-width="0.333" stroke-linecap="round" stroke="#BFBFBF" stroke-linejoin="round" fill="#5B9BD5" />
+</g>
+<g id="shape-35" data-name="直接连接符 34">
+<line x1="675.07" y1="444.2" x2="889.13" y2="444.2" stroke-width="0.333" stroke-linecap="round" stroke="#BFBFBF" stroke-linejoin="round" fill="#5B9BD5" />
+</g>
+<g id="shape-36" data-name="直接连接符 35">
+<line x1="967.47" y1="444.2" x2="1181.53" y2="444.2" stroke-width="0.333" stroke-linecap="round" stroke="#BFBFBF" stroke-linejoin="round" fill="#5B9BD5" />
+</g>
+</g>
+</svg>

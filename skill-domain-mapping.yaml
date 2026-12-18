@@ -39,18 +39,19 @@
     },
     "design": {
       "display_name": "设计与视觉",
-      "responsibility": "UI/UX、前端界面、高保真源稿、图示、可视化和办公文档设计路由",
+      "responsibility": "UI/UX、前端界面、高保真源稿、图示、动效视频、可视化和办公文档设计路由",
       "intents": [
         "UI/UX",
         "前端视觉",
         "图表与架构图",
         "办公文档设计",
+        "动效视频",
         "高保真源稿产出"
       ],
       "entry_path": "design/SKILL.md",
       "routing_source": "design/references/design-mapping.yaml",
       "skills_source": "design/skills.json",
-      "boundary": "视觉、交互、图形与办公文档设计产物的设计与落地"
+      "boundary": "视觉、交互、图形、动效视频与办公文档设计产物的设计与落地"
     },
     "feature-replication-methodology": {
       "display_name": "功能复刻方法论",

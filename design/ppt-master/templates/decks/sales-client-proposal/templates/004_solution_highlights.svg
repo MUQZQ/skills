@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">方案亮点</tspan>
+</text>
+</g>
+<g id="004_solution_highlights-content" data-pptx-bounds="0 0 1280 720">
+<defs>
+<linearGradient id="ggrad1" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" />
+<stop offset="0.95" stop-color="#F2F2F2" stop-opacity="0.4" />
+</linearGradient>
+<radialGradient id="ggrad2" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0.85" stop-color="#F2F2F2" stop-opacity="0.45" />
+<stop offset="1" stop-color="#D9D9D9" stop-opacity="0.05" />
+</radialGradient>
+<linearGradient id="ggrad3" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad4" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad5" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad6" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad7" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad8" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#BFBFBF" stop-opacity="0.05" />
+<stop offset="1" stop-color="#BFBFBF" stop-opacity="0.25" />
+</linearGradient>
+<linearGradient id="ggrad9" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad10" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad11" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad12" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<radialGradient id="ggrad13" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0.85" stop-color="#F2F2F2" stop-opacity="0.45" />
+<stop offset="1" stop-color="#D9D9D9" stop-opacity="0.05" />
+</radialGradient>
+<radialGradient id="ggrad14" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0.85" stop-color="#F2F2F2" stop-opacity="0.45" />
+<stop offset="1" stop-color="#D9D9D9" stop-opacity="0.05" />
+</radialGradient>
+<linearGradient id="ggrad15" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad16" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad17" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+<linearGradient id="ggrad18" x1="1.0843" y1="0.3651" x2="-0.0843" y2="0.6349">
+<stop offset="0.75" stop-color="#F7FAFD" stop-opacity="0" />
+<stop offset="0.75" stop-color="#C00000" />
+</linearGradient>
+</defs>
+<g id="shape-14" data-name="文本占位符 13" data-ph-type="body">
+<rect x="17.2" y="63" width="1231.73" height="68" fill="none" />
+<text x="25.20" y="104.00" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A">
+<tspan fill="#44546A" font-size="20">围绕流程、数据、体验和治理形成方案亮点</tspan>
+</text>
+</g>
+<g id="shape-71" data-name="等腰三角形 70">
+<polygon points="640.26,124.13 808.73,204.87 471.13,204.87" fill="url(#ggrad1)" stroke-width="0.333" stroke-linecap="butt" stroke="none" stroke-linejoin="miter" />
+</g>
+<g id="shape-72" data-name="文本框 71">
+<rect x="463.3" y="138.47" width="349.93" height="74.2" fill="none" />
+<text x="638.27" y="165.93" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">流程自动化</tspan>
+</text>
+<text x="638.27" y="197.93" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">统一运营门户</tspan>
+</text>
+</g>
+<g id="shape-40" data-name="矩形 39">
+<rect x="471.13" y="235.27" width="337.67" height="429.4" fill="url(#ggrad2)" stroke-width="0.333" stroke-linecap="butt" stroke="#FFFFFF" stroke-opacity="0.1" stroke-linejoin="miter" />
+</g>
+<g id="shape-119" data-name="矩形 118">
+<rect x="534.03" y="268.2" width="211.87" height="29.6" fill="url(#ggrad3)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="287" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">减少人工流转</tspan>
+</text>
+</g>
+<g id="shape-4" data-name="矩形 3">
+<rect x="534.03" y="322.07" width="211.87" height="29.6" fill="url(#ggrad4)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="340.87" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">统一任务入口</tspan>
+</text>
+</g>
+<g id="shape-6" data-name="矩形 5">
+<rect x="534.03" y="375.93" width="211.87" height="29.6" fill="url(#ggrad5)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="394.73" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">沉淀业务规则</tspan>
+</text>
+</g>
+<g id="shape-7" data-name="矩形 6">
+<rect x="534.03" y="429.8" width="211.87" height="29.6" fill="url(#ggrad6)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="448.6" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">提升处理效率</tspan>
+</text>
+</g>
+<g id="shape-8" data-name="矩形 7">
+<rect x="534.03" y="483.67" width="211.87" height="29.6" fill="url(#ggrad7)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="502.47" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">打通数据孤岛</tspan>
+</text>
+</g>
+<g id="shape-9" data-name="矩形 8">
+<rect x="534.03" y="537.53" width="211.87" height="29.6" fill="url(#ggrad8)" stroke-width="0.333" stroke-linecap="butt" stroke="#D9D9D9" stroke-linejoin="miter" />
+<text x="639.97" y="556.33" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="16" font-weight="bold">建设指标体系</tspan>
+</text>
+</g>
+<g id="shape-10" data-name="右箭头 9" transform="rotate(90 639.97 359.6)">
+<polygon points="626.23,353.87 639.97,353.87 639.97,348.13 653.7,359.6 639.97,371.07 639.97,365.33 626.23,365.33" fill="url(#ggrad9)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-11" data-name="右箭头 10" transform="rotate(90 639.97 467.87)">
+<polygon points="626.23,462.13 639.97,462.13 639.97,456.4 653.7,467.87 639.97,479.33 639.97,473.6 626.23,473.6" fill="url(#ggrad10)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-12" data-name="右箭头 11" transform="rotate(90 639.97 417.67)">
+<polygon points="626.23,411.93 639.97,411.93 639.97,406.2 653.7,417.67 639.97,429.13 639.97,423.4 626.23,423.4" fill="url(#ggrad11)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-13" data-name="右箭头 12" transform="rotate(90 639.97 521.73)">
+<polygon points="626.23,516 639.97,516 639.97,510.27 653.7,521.73 639.97,533.2 639.97,527.47 626.23,527.47" fill="url(#ggrad12)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-41" data-name="文本框 40">
+<rect x="484.43" y="601.6" width="311.07" height="36.67" fill="none" />
+<text x="639.97" y="622.27" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="18.67" font-weight="bold">形成复用组件</tspan>
+</text>
+</g>
+<g id="shape-18" data-name="矩形 17">
+<rect x="108.47" y="264.6" width="337.67" height="400.07" fill="url(#ggrad13)" stroke-width="0.333" stroke-linecap="butt" stroke="#FFFFFF" stroke-opacity="0.1" stroke-linejoin="miter" />
+</g>
+<g id="shape-30" data-name="文本框 29">
+<rect x="121.77" y="601.6" width="311.07" height="36.67" fill="none" />
+<text x="277.3" y="622.27" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="18.67" font-weight="bold">支撑智能分析</tspan>
+</text>
+</g>
+<g id="shape-179" data-name="Oval 182">
+<ellipse cx="191" cy="345.53" rx="22.6" ry="22.6" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="191" y="350.2" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">规范服务流程</tspan>
+</text>
+</g>
+<g id="shape-31" data-name="Oval 182">
+<ellipse cx="275.4" cy="375.4" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="275.4" y="380.07" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">保障可持续运营</tspan>
+</text>
+</g>
+<g id="shape-32" data-name="Oval 182">
+<ellipse cx="262.53" cy="460.33" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="262.53" y="465" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">减少人工流转</tspan>
+</text>
+</g>
+<g id="shape-33" data-name="Oval 182">
+<ellipse cx="337.87" cy="458.27" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="337.87" y="450.93" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">统一任务入口</tspan>
+</text>
+</g>
+<g id="shape-34" data-name="Oval 182">
+<ellipse cx="345.8" cy="344.53" rx="38.67" ry="38.67" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="345.8" y="348.27" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="10.67" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="10.67" font-weight="bold">沉淀业务规则</tspan>
+</text>
+</g>
+<g id="shape-35" data-name="Oval 182">
+<ellipse cx="346.2" cy="537.27" rx="37.87" ry="37.87" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="346.2" y="529" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="10.67" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="10.67" font-weight="bold">提升处理效率</tspan>
+</text>
+</g>
+<g id="shape-37" data-name="Oval 182">
+<ellipse cx="413.3" cy="372.7" rx="22.1" ry="22.1" fill="#C00000" fill-opacity="0.05" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="413.3" y="369.49" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">打通数据孤岛</tspan>
+</text>
+</g>
+<g id="shape-38" data-name="Oval 182">
+<ellipse cx="158.27" cy="419.67" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="158.27" y="424.33" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">建设指标体系</tspan>
+</text>
+</g>
+<g id="shape-39" data-name="Oval 182">
+<ellipse cx="215.13" cy="520.73" rx="22.6" ry="22.6" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="215.13" y="525.4" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">持续优化</tspan>
+</text>
+</g>
+<g id="shape-42" data-name="Oval 182">
+<ellipse cx="215.4" cy="409.4" rx="15.87" ry="15.87" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="215.4" y="414.07" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">形成复用组件</tspan>
+</text>
+</g>
+<g id="shape-43" data-name="Oval 182">
+<ellipse cx="144.6" cy="485.6" rx="15.87" ry="15.87" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="144.6" y="490.27" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">持续优化</tspan>
+</text>
+</g>
+<g id="shape-44" data-name="矩形 43">
+<rect x="833.8" y="264.6" width="337.67" height="400.07" fill="url(#ggrad14)" stroke-width="0.333" stroke-linecap="butt" stroke="#FFFFFF" stroke-opacity="0.1" stroke-linejoin="miter" />
+</g>
+<g id="shape-45" data-name="文本框 44">
+<rect x="847.1" y="601.6" width="311.07" height="36.67" fill="none" />
+<text x="1002.63" y="622.27" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="18.67" font-weight="bold">支撑智能分析</tspan>
+</text>
+</g>
+<g id="shape-48" data-name="Oval 182">
+<ellipse cx="1008.8" cy="428.53" rx="33.73" ry="33.73" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1008.8" y="433.2" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">规范服务流程</tspan>
+</text>
+</g>
+<g id="shape-49" data-name="Oval 182">
+<ellipse cx="1070.53" cy="488.93" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1070.53" y="493.6" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">保障可持续运营</tspan>
+</text>
+</g>
+<g id="shape-50" data-name="Oval 182">
+<ellipse cx="922.97" cy="373.5" rx="39.43" ry="39.43" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="922.97" y="377.23" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="10.67" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="10.67" font-weight="bold">减少人工流转</tspan>
+</text>
+</g>
+<g id="shape-51" data-name="Oval 182">
+<ellipse cx="969.87" cy="520.73" rx="37.87" ry="37.87" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="969.87" y="524.47" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="10.67" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="10.67" font-weight="bold">统一任务入口</tspan>
+</text>
+</g>
+<g id="shape-52" data-name="Oval 182">
+<ellipse cx="881.43" cy="450.63" rx="22.1" ry="22.1" fill="#C00000" fill-opacity="0.05" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="881.43" y="455.3" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">沉淀业务规则</tspan>
+</text>
+</g>
+<g id="shape-53" data-name="Oval 182">
+<ellipse cx="1054.07" cy="322.13" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1054.07" y="326.8" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">提升处理效率</tspan>
+</text>
+</g>
+<g id="shape-54" data-name="Oval 182">
+<ellipse cx="1121.07" cy="431.27" rx="22.6" ry="22.6" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1121.07" y="435.93" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">持续优化</tspan>
+</text>
+</g>
+<g id="shape-56" data-name="Oval 182">
+<ellipse cx="1142.8" cy="485.6" rx="15.87" ry="15.87" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1142.8" y="490.27" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">持续优化</tspan>
+</text>
+</g>
+<g id="shape-57" data-name="Oval 182">
+<ellipse cx="992.7" cy="356.17" rx="22.1" ry="22.1" fill="#C00000" fill-opacity="0.05" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="992.7" y="360.83" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">打通数据孤岛</tspan>
+</text>
+</g>
+<g id="shape-58" data-name="Oval 182">
+<ellipse cx="1113.13" cy="365" rx="29.53" ry="29.53" fill="#C00000" fill-opacity="0.02" stroke-width="1.333" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+<text x="1113.13" y="369.67" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, &quot;Lucida Sans Unicode&quot;, sans-serif" font-size="13.33" fill="#404040" font-weight="bold">
+<tspan fill="#404040" font-size="13.33" font-weight="bold">建设指标体系</tspan>
+</text>
+</g>
+<g id="shape-61" data-name="直接连接符 60" transform="translate(639.37 208.63) scale(1 -1) translate(-639.37 -208.63)">
+<line x1="470.87" y1="208.53" x2="807.87" y2="208.73" fill="none" stroke-width="0.667" stroke-linecap="butt" stroke="#C00000" stroke-linejoin="miter" />
+</g>
+<g id="shape-84" data-name="组合 83" transform="rotate(357 400.2 231.33)">
+<g id="shape-111" data-name="右箭头 110" transform="rotate(159 396.7 234.93)">
+<polygon points="357.67,229.2 396.7,229.2 396.7,223.47 435.73,234.93 396.7,246.4 396.7,240.67 357.67,240.67" fill="url(#ggrad15)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-83" data-name="右箭头 82" transform="rotate(338 415.43 227.73)">
+<polygon points="388.07,222 415.43,222 415.43,216.27 442.8,227.73 415.43,239.2 415.43,233.47 388.07,233.47" fill="url(#ggrad16)" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-88" data-name="组合 87" transform="rotate(3 879.4 231.33) translate(879.4 231.33) scale(-1 1) translate(-879.4 -231.33)">
+<g id="shape-89" data-name="右箭头 88" transform="rotate(159 875.9 234.93)">
+<polygon points="836.87,229.2 875.9,229.2 875.9,223.47 914.93,234.93 875.9,246.4 875.9,240.67 836.87,240.67" fill="url(#ggrad17)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-90" data-name="右箭头 89" transform="rotate(338 894.63 227.73)">
+<polygon points="867.27,222 894.63,222 894.63,216.27 922,227.73 894.63,239.2 894.63,233.47 867.27,233.47" fill="url(#ggrad18)" stroke="none" stroke-width="1" />
+</g>
+</g>
+</g>
+</svg>
