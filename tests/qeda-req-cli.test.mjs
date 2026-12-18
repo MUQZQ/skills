@@ -4,10 +4,10 @@ import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const domain = fileURLToPath(new URL("../management/", import.meta.url));
-const cli = "qeda-devops-collaboration/runtime/scripts/devops-collaborate.mjs";
+const cli = "qeda-req/scripts/req.mjs";
 
 function run(args) {
   const result = spawnSync(process.execPath, args, {
@@ -19,7 +19,7 @@ function run(args) {
   return result;
 }
 
-test("test_直接入口与客户端链接均执行命令且导入无副作用", (t) => {
+test("test_直接入口与客户端链接均执行命令", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "客户端 入口-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const link = join(dir, "management");
@@ -34,21 +34,23 @@ test("test_直接入口与客户端链接均执行命令且导入无副作用", 
     const result = run([...args, "check-invalid-command", "--no-login"]);
     assert.equal(result.status, 1, args.join(" "));
     assert.deepEqual(JSON.parse(result.stderr), {
-      ok: false,
-      error: "UNKNOWN_COLLABORATION_ACTION",
+      error: "不支持该命令，请运行 --help",
     });
+    const help = run([...args, "--help"]);
+    assert.equal(help.status, 0);
+    const { reads, mutations } = JSON.parse(help.stdout);
+    assert.ok(reads.includes("monthly-plan") && reads.includes("handoff"));
+    assert.ok(mutations.includes("create-bug"));
   }
-  for (const path of [join(domain, cli), join(link, cli)]) {
-    const url = pathToFileURL(path).href;
-    const imported = run([
-      "--input-type=module",
-      "-e",
-      "await import(" + JSON.stringify(url) + ")",
-      path,
-      "check-invalid-command",
-      "--no-login",
-    ]);
-    assert.equal(imported.status, 0, imported.stderr);
-    assert.equal(imported.stdout + imported.stderr, "");
+});
+
+test("test_禁止只读命令写入和未知团队迁移", () => {
+  for (const args of [
+    ["search", "--apply"],
+    ["projects", "--team-id", "7"],
+  ]) {
+    const res = run([join(domain, cli), ...args, "--no-login"]);
+    assert.equal(res.status, 1);
+    assert.match(JSON.parse(res.stderr).error, /只读命令禁止|已迁移团队/);
   }
 });

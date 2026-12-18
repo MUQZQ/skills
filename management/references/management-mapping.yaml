@@ -49,14 +49,14 @@
       ],
       "skill_name": "team-pipeline-manager"
     },
-    "qeda-devops-collaboration": {
+    "qeda-req": {
       "intent": [
-        "QEDADevOps 团队沙箱协作",
-        "DevOps 需求与 BUG 管理",
+        "QEDA Req 项目协作与个人待办",
+        "RR、IR、US 与 BUG 的查询、登记和流转",
         "需求拆分、人员分派与工作量登记",
-        "团队沙箱需求或 PR 关联"
+        "迭代计划、月度负载与研发接续"
       ],
-      "skill_name": "qeda-devops-collaboration"
+      "skill_name": "qeda-req"
     },
     "qedasdd-native": {
       "intent": [

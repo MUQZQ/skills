@@ -1,5 +1,6 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -39,40 +40,74 @@ test("test_缺表错行无效日期未知成员与重叠待核", () => {
     assert.equal(read(text).warnings.length, 1);
   assert.equal(read(header + row + row).active.get("1/a"), "限制冲突待核");
 });
-test("test_同名分离不泄露备注完成项只计计划", () => {
-  const data = {
-    members: ["a", "b"].map((id) => ({ id, name: "同名" })),
-    stages: [{ id: "done", isDone: true }],
-    tasks: [
-      { kind: "IR", id: "ir" },
-      {
-        kind: "US",
-        id: "u",
-        stageId: "done",
-        assigneeId: "a",
-        workload: 5,
-        iteration: "2026-12",
-      },
-      { kind: "US", id: "w", assigneeId: "b", blockedReason: "内部原因" },
-      { kind: "US", id: "x", assigneeId: "unknown" },
-    ],
-    bugs: [{ bugKey: "BUG1", status: "closed" }],
-  };
-  const result = snapshot(data, 1, "2026-12", header + row, "2026-12-12");
+const info = { actor: "viewer", project: "AIP", revision: 1 };
+const member = (user) => ({ user, capacity: 10, days: 5 });
+const plan = {
+  ...info,
+  load: { month: "2026-12", members: ["a", "b"].map(member) },
+  plans: [{ name: "冲刺", start: "2026-12-01" }],
+};
+const search = { ...info, total: 0, items: [] };
+const reportFor = (monthly = plan, items = search, text = header) =>
+  snapshot(monthly, items, "AIP", "2026-12", text, "2026-12-12");
+
+test("test_按账号分配且只保留开放的 US 和 BUG 并隐藏私密文字", () => {
+  const items = [
+    { type: "IR", id: "ir" },
+    { type: "US", id: "u", owner: "a", status: "已完成" },
+    { type: "BUG", id: "closed", owner: "b", status: "已关闭" },
+    { type: "BUG", id: "dup", owner: "a", status: "重复单" },
+    { type: "BUG", id: "no", owner: "b", status: "已拒绝" },
+    {
+      type: "US",
+      id: "w",
+      owner: "b",
+      status: "进行中",
+      title: "内部原因",
+      iteration: "冲刺",
+    },
+    { type: "BUG", id: "x", owner: "unknown", status: "待复测" },
+  ];
+  const result = reportFor(
+    plan,
+    { ...info, items, total: items.length },
+    header + row.replace("1/a", "AIP/a"),
+  );
   const [a, b] = result.成员;
   assert.equal(a.月计划人天, 5);
   assert.equal(a.未关闭.length, 0);
+  assert.equal(a.临时安排, "专项攻关 至 2026-12-12");
   assert.equal(b.临时安排, "无已知例外");
-  assert.equal(b.未关闭[0].缺估算, true);
-  assert.equal(b.未关闭[0].有阻塞记录, true);
+  assert.deepEqual(b.未关闭, [
+    { 编号: "w", 阶段: "进行中", 目标月: "2026-12", 缺估算: true },
+  ]);
   assert.deepEqual(
     result.未匹配或未分配.map((t) => t.编号),
     ["x"],
   );
   assert.doesNotMatch(JSON.stringify(result), /私人信息|内部原因/);
+  assert.equal(
+    reportFor(plan, search, header + row.replace("1/a", "6/a")).成员[0]
+      .临时安排,
+    "待核",
+  );
+});
+test("test_拒绝跨账号项目版本或不完整数据", () => {
+  for (const diff of [
+    { actor: "other" },
+    { project: "AIA" },
+    { revision: 2 },
+    { total: 1 },
+    { items: null },
+  ])
+    assert.throws(() => reportFor(plan, { ...search, ...diff }), /快照不一致/);
   assert.throws(
-    () => snapshot({ ...data, bugs: null }, 1, "2026-12", header, "2026-12-12"),
-    /缺失/,
+    () =>
+      reportFor({
+        ...plan,
+        load: { ...plan.load, members: ["a", "a"].map(member) },
+      }),
+    /成员标识/,
   );
 });
 
@@ -113,19 +148,9 @@ test("test_按提交读取中文路径并保留两边的缺口", (t) => {
   git("update-ref", "refs/remotes/origin/main", commit);
   save("确认", { owner: "其他" });
   const catalog = readOwners(repo);
-  const members = ["A", "a", "C", "C", null].map((accountId, id) => ({
-    accountId,
-    id: String(id + 1),
-    name: "同名",
-  }));
-  const report = snapshot(
-    { members, tasks: [], bugs: [], stages: [] },
-    1,
-    "2026-12",
-    header,
-    "2026-12-12",
-  );
-  attachOwners(report, members, catalog);
+  const members = ["A", "a"].map(member);
+  const report = reportFor({ ...plan, load: { ...plan.load, members } });
+  attachOwners(report, catalog);
   assert.equal(report.Git责任.提交, commit);
   assert.equal(report.Git责任.匹配人数, 1);
   assert.deepEqual(
@@ -137,7 +162,7 @@ test("test_按提交读取中文路径并保留两边的缺口", (t) => {
   );
   assert.deepEqual(
     report.成员.slice(1).map((m) => m.责任待核),
-    ["Git 无对应登记", "账号重复", "账号重复", "缺少账号"],
+    ["Git 无对应登记"],
   );
   assert.deepEqual(
     report.Git责任.未登记负责人.map((r) => r.名称),
@@ -149,53 +174,63 @@ test("test_按提交读取中文路径并保留两边的缺口", (t) => {
   ]);
   assert.ok(report.Git责任.未唯一匹配.every((r) => r.状态 === "待核"));
 });
-test("test_跨月分摊开放缺陷及取消项", () => {
-  const data = {
-    members: [{ id: "a" }],
-    stages: [],
-    tasks: [
-      {
-        kind: "US",
-        id: "u",
-        assigneeId: "a",
-        iteration: "2026-11",
-        workload: 5,
-        monthlyEstimates: { "2026-11": 2, "2026-12": 3 },
-      },
-      {
-        kind: "US",
-        id: "c",
-        assigneeId: "a",
-        iteration: "2026-12",
-        workload: 7,
-        requirementStatus: "cancelled",
-      },
-    ],
-    bugs: [
-      {
-        bugKey: "BUG1",
-        status: "fixing",
-        assigneeId: "a",
-        iteration: "2026-12",
-        workload: 4,
-      },
-      {
-        bugKey: "BUG2",
-        status: "analysis",
-        assigneeId: "a",
-        iteration: "2026-12",
-        workload: 2,
-        workflowCancelled: true,
-      },
-    ],
-  };
-  const report = (month) =>
-    snapshot(data, 1, month, header, "2026-12-12").成员[0];
-  assert.equal(report("2026-11").月计划人天, 2);
-  assert.equal(report("2026-12").月计划人天, 7);
-  assert.deepEqual(
-    report("2026-12").未关闭.map((t) => t.编号),
-    ["u", "BUG1"],
+test("test_直接沿用平台跨月分摊且零产能不视为空闲", () => {
+  const members = [{ user: "a", days: 7, capacity: 0 }];
+  const [result] = reportFor({ ...plan, load: { ...plan.load, members } }).成员;
+  assert.equal(result.月计划人天, 7);
+  assert.equal(result.提示, "无产能");
+});
+
+// 在进程边界替换网络，实际运行巡检和随包分发的两个只读命令。
+test("test_迁移团队通过真实命令取数并拒绝混用不同修订", (t) => {
+  const home = mkdtempSync(join(tmpdir(), "巡检-"));
+  t.after(() => rmSync(home, { recursive: true, force: true }));
+  const stub = `
+    globalThis.fetch = async (url, options) => {
+      const ok = data => Response.json({success:true,data});
+      if(url.endsWith("/api/me")) return ok({id:"viewer"});
+      if(!url.includes("/queries/")) throw Error("非查询请求");
+      const name = url.split("/").at(-1);
+      const row = {position_no:1,payload:"{}"};
+      const rows = {
+        "projects.heads":[{project_key:"team-sandbox-6",code:"AIP",revision:
+          process.env.DRIFT && process.argv[2]==="search" ? 2:1,settings:"{}"}],
+        "project_members.rows":[{...row,entity_key:"a"}],
+        "iterations.rows":[{...row,entity_key:"i",plan_name:"2026-12",payload:JSON.stringify({kind:"迭代计划"})}],
+        "req_items.rows":[{...row,entity_key:"BUG1",item_type:"BUG",status:"待复测",assignee:"a",iteration_key:"i",estimate:2}]
+      };
+      return ok({rows:rows[name]??[]});
+    };
+  `;
+  const cli = fileURLToPath(
+    new URL("../scripts/pipeline.mjs", import.meta.url),
   );
-  assert.equal(report("2026-12").未关闭[1].阶段, "fixing");
+  const run = (project, drift) =>
+    spawnSync(process.execPath, [cli, project, "2026-12"], {
+      timeout: 15000,
+      windowsHide: true,
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        HOME: home,
+        USERPROFILE: home,
+        LOCALAPP_AUTH_HOME: home,
+        QEDAWORK_API_KEY: "offline-test",
+        DRIFT: drift,
+        NODE_OPTIONS:
+          "--import=data:text/javascript," + encodeURIComponent(stub),
+      },
+    });
+  for (const project of ["6", "AIP"]) {
+    const result = run(project, "");
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.团队, "AIP");
+    assert.equal(report.成员[0].月计划人天, 2);
+    assert.equal(report.成员[0].未关闭[0].编号, "BUG1");
+  }
+  const failed = run("AIP", "1");
+  assert.equal(failed.status, 1);
+  assert.equal(failed.stdout, "");
+  assert.match(failed.stderr, /管道读取失败/);
 });

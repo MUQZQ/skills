@@ -7,7 +7,7 @@ description: 把任务、issue 或项目线渲染成终端甘特图并标注分�
 
 ## 定位
 
-把已有任务数据（团队 DevOps 计划、个人滴答行动、OpenSpec 路线图或指定 Git 记录）转成 Mermaid `gantt` 源码，用
+把已有任务数据（团队 QEDA Req 计划、个人滴答行动、OpenSpec 路线图或指定 Git 记录）转成 Mermaid `gantt` 源码，用
 `termaid` 渲染为终端字符图。解决「任务很多但看不出时间关系和完成分布」的问题，不新建任务账本、
 不改任务状态。
 
@@ -63,7 +63,7 @@ gantt
 
 ## 使用流程
 
-1. **取数**：团队计划优先读取 qeda-devops-collaboration（management/qeda-devops-collaboration/SKILL.md）返回的迭代与承诺日期。仅有月份就按月分组，缺日期标未排期。人天表示投入，不能换算个人日历工期。个人行动和 Git 事件按请求单独呈现，避免父项与叶子、工作项与关联 Issue 重复累计。
+1. **取数**：团队计划优先读取 qeda-req（management/qeda-req/SKILL.md）返回的迭代与承诺日期。仅有月份就按月分组，缺日期标未排期。人天表示投入，不能换算个人日历工期。个人行动和 Git 事件按请求单独呈现，避免父项与叶子、工作项与关联 Issue 重复累计。
 2. **分组**：按业务线或期次划分 `section`，同组内按开始时间排序。
 3. **映射状态**：已完成→`done`；正在推进或等待合入→`active`；阻塞/超期→`crit`；未开工→无标记。
    只写真实状态，推断项在回复文字里单独说明。
