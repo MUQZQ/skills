@@ -5,6 +5,7 @@
 //   findStarts   where cuts / transitions start (for reference videos)
 //   fitGrid      the beat grid those starts sit on → step, offset, units per segment, BPM candidates
 //   heatmap      per segment: where in the frame things move (red over the segment's last frame)
+import { mediaTools } from './ffmpeg.mjs';
 import fs from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 
@@ -16,7 +17,7 @@ export const smallSize = (info, width) => ({ w: width, h: Math.max(2, Math.round
 /** Calls onFrame(Uint8Array gray, index) for every frame, scaled to w×h. */
 export function grayFrames(video, w, h, onFrame) {
   return new Promise((resolve, reject) => {
-    const ff = spawn('ffmpeg', ['-v', 'error', '-i', video, '-an', '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const ff = spawn(mediaTools().ffmpeg, ['-v', 'error', '-i', video, '-an', '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
     const size = w * h; let buf = Buffer.alloc(0), k = 0, err = '';
     ff.stdout.on('data', chunk => {
       buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
@@ -165,7 +166,7 @@ export async function heatmap(video, info, segments, file, { width = 320, skip =
 
 export function writePng(rgb, w, h, file) {
   fs.rmSync(file, { force: true });
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${w}x${h}`, '-i', '-', '-frames:v', '1', file], { input: rgb });
+  const r = spawnSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${w}x${h}`, '-i', '-', '-frames:v', '1', file], { input: rgb });
   if (r.status !== 0 || !fs.existsSync(file) || !fs.statSync(file).size) throw new Error(`could not write ${file}: ${String(r.stderr || '').trim().split('\n').pop()}`);
   return file;
 }

@@ -11,6 +11,7 @@
 //   sfx.add(S.whoosh(0.6), cutTime - 0.6 * 0.7)   // whoosh peaks at 70 % of its length
 //   S.steps('x..x..x.') / S.swing(n, 1/3) / S.humanize(t)   rhythm helpers; S.space({ room, damp }) sets the reverb
 //   mallet / organ / vox / shaker / rim / cowbell / ambience   more instrument families; bus { crush, wow } for lo-fi
+import { mediaTools } from './ffmpeg.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
@@ -488,7 +489,7 @@ export function writeWav(file, L, R, bits = 24) {
 }
 // decode any audio file with ffmpeg → {L, R} at 48 kHz
 export function loadAudio(file, channels = 2) {
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', String(channels), '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
+  const raw = execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', String(channels), '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
   const f = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
   if (channels === 1) return Float32Array.from(f);
   const n = f.length / 2, L = new Float32Array(n), R = new Float32Array(n);

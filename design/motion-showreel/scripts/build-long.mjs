@@ -6,6 +6,7 @@
 //  chapters:[{id:'intro',project:'chapters/intro',start:0,duration:60,audio?:'audio/intro.wav',
 //             inputs?:['index.html','motion.js','timeline.js','assets']}],render?:{workers:3,crf:16}}
 // Top-level audio and chapter audio are mutually exclusive. Missing chapter audio becomes silence.
+import { mediaTools } from './lib/ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -86,7 +87,7 @@ export async function chapterHash(chapter, spec, exclude = []) {
 }
 
 function probe(file) {
-  const json = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-count_packets', '-of', 'json', file], { maxBuffer: 4 * 1024 * 1024 }).toString());
+  const json = JSON.parse(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-count_packets', '-of', 'json', file], { maxBuffer: 4 * 1024 * 1024 }).toString());
   const video = json.streams.find(s => s.codec_type === 'video'), audio = json.streams.find(s => s.codec_type === 'audio');
   const rate = video?.r_frame_rate?.split('/').map(Number);
   return { duration: +json.format.duration, video, audio, fps: rate ? rate[0] / rate[1] : 0 };
@@ -186,7 +187,7 @@ export async function buildLong(manifestFile, options = {}) {
           const temp = audioFile.replace(/\.wav$/, '.building.wav');
           const source = chapter.audio ? ['-i', chapter.audio] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(chapter.duration)];
           try {
-            await run('ffmpeg', ['-v', 'error', '-y', ...source, '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', temp]);
+            await run(mediaTools().ffmpeg, ['-v', 'error', '-y', ...source, '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', temp]);
             assertAudio(temp, chapter.duration, chapter.id, spec.fps);
             fs.renameSync(temp, audioFile); saveJson(audioMeta, { hash: key });
           } finally { fs.rmSync(temp, { force: true }); }
@@ -204,7 +205,7 @@ export async function buildLong(manifestFile, options = {}) {
     if (audioFiles.length || spec.audio) ff.push('-map', '1:a:0', '-c:a', 'aac', '-b:a', '256k');
     else ff.push('-an');
     ff.push('-movflags', '+faststart', staging);
-    await run('ffmpeg', ff);
+    await run(mediaTools().ffmpeg, ff);
     // Use the full film clock for QA even when each chapter uses its own local timeline.
     let t0 = 0;
     const timeline = path.join(cache, 'timeline.mjs');

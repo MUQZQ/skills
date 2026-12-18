@@ -1,3 +1,4 @@
+import { mediaTools } from './ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -45,7 +46,7 @@ export async function waveform(root, track) {
   const job = newJob('waveform');
   // Measure peaks before reducing to display bins. Downsampling the audio itself
   // would filter out treble and incorrectly draw high-frequency SFX as silence.
-  const data = await runProcess('ffmpeg', ['-v', 'error', '-nostdin', '-i', file, '-map', '0:a:0', '-af', 'aresample=48000,asetnsamples=n=2400:p=1,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.Peak_level:file=-', '-f', 'null', '-'], job, { binary: true });
+  const data = await runProcess(mediaTools().ffmpeg, ['-v', 'error', '-nostdin', '-i', file, '-map', '0:a:0', '-af', 'aresample=48000,asetnsamples=n=2400:p=1,astats=metadata=1:reset=1,ametadata=mode=print:key=lavfi.astats.Overall.Peak_level:file=-', '-f', 'null', '-'], job, { binary: true });
   const peaks = [...data.toString().matchAll(/lavfi\.astats\.Overall\.Peak_level=([-\d.inf]+)/g)].map(m => Number.isFinite(+m[1]) ? +(10 ** (+m[1] / 20)).toFixed(5) : 0);
   const result = { duration: track.sourceDuration, interval: 0.05, peaks };
   atomicJSON(cache, result); return result;
@@ -89,7 +90,7 @@ export async function prepareEditorAudio(root, project, input, job) {
     const graph = filters.join(';');
     if (graph.length > 100000) throw new Error('音轨编辑较复杂，请按章节编辑或减少重复切分');
     job.phase = '重新混音（不渲染视频）';
-    await runProcess('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...args, '-filter_complex', graph, '-map', '[final]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', tmp], job);
+    await runProcess(mediaTools().ffmpeg, ['-v', 'error', '-nostdin', '-y', ...args, '-filter_complex', graph, '-map', '[final]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', tmp], job);
     if (job.cancelled) throw new Error('任务已取消');
     fs.renameSync(tmp, out); return { file: relative, original: false, key };
   } finally { fs.rmSync(tmp, { force: true }); }

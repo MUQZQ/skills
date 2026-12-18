@@ -1,3 +1,4 @@
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ function rootFor(t) {
 }
 function scene(root, color = '#4678ac') {
   fs.writeFileSync(path.join(root, 'editor.json'), JSON.stringify({ duration: 1, size: '320x180', tracks: [{ id: 'bgm', kind: 'bgm', file: 'tone.wav' }] }));
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', path.join(root, 'tone.wav')]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', path.join(root, 'tone.wav')]);
   fs.writeFileSync(path.join(root, 'index.html'), `<!doctype html><style>body{margin:0}</style><canvas width="320" height="180"></canvas><script>window.DUR=1;window.READY=true;window.render=t=>{window.lastRendered=t;const g=document.querySelector('canvas').getContext('2d');g.fillStyle='${color}';g.fillRect(0,0,320,180);g.fillStyle='#fff';g.fillRect(20+t*80,40,30,30)};window.render(0)</script>`);
 }
 function assertNoMP4(root) {

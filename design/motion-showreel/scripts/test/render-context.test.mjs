@@ -1,3 +1,4 @@
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -42,7 +43,7 @@ function render(root, name, ...args) {
 }
 
 function frame(file, time) {
-  return execFileSync('ffmpeg', ['-v', 'error', '-ss', String(time), '-i', file,
+  return execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-ss', String(time), '-i', file,
     '-frames:v', '1', '-pix_fmt', 'gray', '-f', 'rawvideo', '-']);
 }
 

@@ -17,6 +17,7 @@
 // qa without --expect-size / --expect-fps / --expect-duration / --audio says which checks did NOT run (never "all passed").
 // The project's timeline.js (found next to out/ automatically) may export HOLDS = [[t0, t1], …]: freezes inside a
 // declared hold are reported as intended holds instead of dead air. SHOTS = [{ id, t0, t1 }] makes motion report per shot.
+import { mediaTools } from './lib/ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -36,7 +37,7 @@ fs.mkdirSync(path.dirname(outPrefix), { recursive: true });
 
 function probe(v) {
   let j;
-  try { j = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '-count_packets', v], { stdio: ['ignore', 'pipe', 'pipe'] }).toString()); }
+  try { j = JSON.parse(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '-count_packets', v], { stdio: ['ignore', 'pipe', 'pipe'] }).toString()); }
   catch (e) { die(`cannot read ${v}: ${String(e.stderr || e.message).trim().split('\n')[0]}`); }
   const vs = j.streams.find(s => s.codec_type === 'video'); if (!vs) die(`no video stream in ${v}`);
   const [a, b] = vs.r_frame_rate.split('/').map(Number);
@@ -45,12 +46,12 @@ function probe(v) {
 // run ffmpeg and insist the output file really exists and is non-empty
 function ffOut(argv, file) {
   try { fs.rmSync(file, { force: true }); } catch {}
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-v', 'error', '-y', ...argv, file], { encoding: 'utf8' });
+  const r = spawnSync(mediaTools().ffmpeg, ['-hide_banner', '-v', 'error', '-y', ...argv, file], { encoding: 'utf8' });
   if (r.status !== 0 || !fs.existsSync(file) || fs.statSync(file).size === 0) die(`ffmpeg produced no ${path.basename(file)}${r.stderr ? ': ' + r.stderr.trim().split('\n').pop() : ''}`);
   return file;
 }
 const inRange = (t, label) => { if (!(t >= 0 && t < info.dur)) die(`${label} ${t}s is outside the video (0–${info.dur.toFixed(2)}s)`); return t; };
-const hasDrawtext = (() => { try { return execFileSync('ffmpeg', ['-hide_banner', '-filters'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().includes(' drawtext '); } catch { return false; } })();
+const hasDrawtext = (() => { try { return execFileSync(mediaTools().ffmpeg, ['-hide_banner', '-filters'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().includes(' drawtext '); } catch { return false; } })();
 const stamp = hasDrawtext ? `,drawtext=text='%{pts\\:hms}':x=8:y=8:fontsize=h/9:fontcolor=white:box=1:boxcolor=black@0.6` : '';
 
 function makeSheet(file, cells, width) {
@@ -86,7 +87,7 @@ async function frames() {
 // A loop's last frame is one frame step BEFORE the first (render(DUR) = render(0)), so first vs last differ by one step
 // of motion: comparing that to a fixed threshold fails every loop with fast full-frame motion. Instead, the seam step
 // (last → first) must look like the ordinary steps on either side of it (last-1 → last, first → second).
-const ssimOf = (a, b) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-i', a, '-i', b, '-lavfi', 'ssim', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; return +(/All:(-?[\d.]+)/.exec(r)?.[1] ?? NaN); };   // SSIM goes negative for inverted images: keep the sign
+const ssimOf = (a, b) => { const r = spawnSync(mediaTools().ffmpeg, ['-hide_banner', '-i', a, '-i', b, '-lavfi', 'ssim', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; return +(/All:(-?[\d.]+)/.exec(r)?.[1] ?? NaN); };   // SSIM goes negative for inverted images: keep the sign
 async function loop() {
   const n = info.frames; if (n < 4) die(`loop check needs at least 4 frames (got ${n})`);
   const frame = (k, name) => ffOut(['-i', video, '-vf', `select=eq(n\\,${k})`, '-frames:v', '1'], `${outPrefix}-${name}.png`);
@@ -102,7 +103,7 @@ async function loop() {
 }
 function detect() {
   const freezeMin = +(opt.freeze || 0.8);
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', video, '-vf', `freezedetect=n=0.0005:d=${freezeMin},blackdetect=d=0.04:pix_th=0.06,select='gt(scene,0.32)',metadata=print:key=lavfi.scene_score:file=-`, '-an', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(mediaTools().ffmpeg, ['-hide_banner', '-nostats', '-i', video, '-vf', `freezedetect=n=0.0005:d=${freezeMin},blackdetect=d=0.04:pix_th=0.06,select='gt(scene,0.32)',metadata=print:key=lavfi.scene_score:file=-`, '-an', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.error || r.status !== 0) die(`ffmpeg could not analyse ${video}: ${r.error?.message || r.stderr.trim().split('\n').pop()}`);
   const txt = r.stdout + '\n' + r.stderr;
   // freezes: pair starts with ends in order; a freeze still open at EOF runs to the end of the video
@@ -222,7 +223,7 @@ async function heat() {
 function loudness(file) {
   // Per-frame ebur128 messages are verbose; keep only the final info-level summary.
   // Capturing 10 log lines/s overflowed spawnSync's buffer on videos around ten minutes long.
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-loglevel', 'info', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding: 'utf8' });
+  const r = spawnSync(mediaTools().ffmpeg, ['-hide_banner', '-nostats', '-loglevel', 'info', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding: 'utf8' });
   if (r.error || r.status !== 0) die(`could not measure loudness: ${r.error?.message || r.stderr.trim().split('\n').pop()}`);
   const st = r.stderr;
   if (!st.includes('Summary:')) die('could not measure loudness: ffmpeg returned no ebur128 summary');

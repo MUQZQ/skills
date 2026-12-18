@@ -2,6 +2,22 @@
 
 This directory contains user-facing scripts for conversion, project setup, SVG processing, source-preserving PPTX editing, export, recorded narration, and image generation.
 
+## 可选资源
+
+独立安装只需把核心 ZIP 解压为 `ppt-master/`，按 `requirements.txt` 准备所选路线的 Python 依赖。沿用入口的发布文件检查。下文命令从核心目录运行，在其他目录运行时给脚本加上绝对路径。
+
+| 何时使用 | 可选 ZIP | 读取方式 |
+|---|---|---|
+| 查看图片风格样例 | `ppt-master-gallery.zip` | 确认页按需取图。调阅原始图库时运行 `python scripts/resource_packs.py gallery` |
+| 使用预置 QYF 工作区 | `ppt-master-decks.zip` | 选定编号后运行 `python scripts/resource_packs.py decks group-management-report`，使用输出的绝对路径。不要编辑资源原件 |
+| 添加库内特定音效 | `ppt-master-sounds.zip` | `python scripts/sound_sync.py list --query whoosh` 只查目录。确定编号后按[音效说明](../templates/sounds/README.md)同步 |
+
+- 资源 ZIP 与 `ppt-master/` 放在同一父目录，保留文件名。独立发行版首次使用某一包时按核心内的 `resource-packs.json` 校验大小和 SHA-256，解压到 `~/.cache/ppt-master/<摘要>/`，后续复用。若缓存文件缺失或大小变化，会从校验通过的 ZIP 补齐。可用绝对路径 `PPT_MASTER_CACHE` 更改缓存位置。移走 ZIP 后该来源停用，已复制到项目的文件保留。
+- 源码版直接读取同级 `ppt-master-resources/` 中的 `gallery/`、`decks/`、`sounds/`，也可把资源 ZIP 解压到核心目录的父目录，保留相同结构。解压目录优先，其次兼容原版内置文件，再检查独立发行版 ZIP。指定绝对路径 `PPT_MASTER_RESOURCES` 时仅在该目录下查找这三个子目录或 ZIP。
+- `python scripts/resource_packs.py --status` 只检查来源是否存在，不校验内容或展开 ZIP。缺包、校验失败或目录不可写时，按提示补齐配套文件或修正缓存位置，重试原步骤。图库缺失保留文字，音效未指定时静音，明确指定的模板或音效不可替换。资源包不注册为 Skill。
+
+维护者在 ccs 根目录运行 `python design/ppt-master-resources/build.py <新输出目录>` 可重建四个 ZIP。构建器读取 Git 登记的核心和素材路径及其当前内容，新增文件须先加入索引。
+
 ## Directory Layout
 
 - Top-level `scripts/`: runnable entry scripts

@@ -1,3 +1,4 @@
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -32,7 +33,7 @@ test('preview limits origins, credentials and files to its own project', async t
 async function fixture(t, { tracks = [], importPreview = false, audio } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'showreel-preview-'));
   fs.mkdirSync(path.join(root, 'audio'));
-  for (const name of tracks) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=4', path.join(root, 'audio', name)], { stdio: 'ignore' });
+  for (const name of tracks) execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=4', path.join(root, 'audio', name)], { stdio: 'ignore' });
   if (importPreview) fs.copyFileSync(path.join(S, '..', 'assets', 'starter', 'preview.js'), path.join(root, 'preview.js'));
   fs.writeFileSync(path.join(root, 'index.html'), `<!doctype html><canvas width="64" height="36"></canvas><script>
     window.DUR=4;window.READY=true;window.render=t=>{window.lastRendered=t;const g=document.querySelector('canvas').getContext('2d');g.fillStyle='rgb('+Math.floor(t*30)+',100,100)';g.fillRect(0,0,64,36);};window.render(0);

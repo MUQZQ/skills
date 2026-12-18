@@ -27,13 +27,15 @@ DUR=$(node --input-type=module -e 'import { pathToFileURL } from "node:url"; con
 # Refuse a conflicting prepared mix before rendering; never silently cut speech to the picture.
 node --input-type=module -e '
 import { execFileSync } from "node:child_process";
-const [raw, fps, mode, file] = process.argv.slice(1), dur = Number(raw);
+import { pathToFileURL } from "node:url";
+const [raw, fps, mode, file, resolver] = process.argv.slice(1), dur = Number(raw);
 if (!Number.isFinite(dur) || dur <= 0 || dur > 1200) throw new Error("timeline DUR must be positive and at most 1200 seconds; confirm a duration conflict with the user");
 if (mode === "file") {
-  const n = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], {encoding:"utf8"}).trim());
+  const { mediaTools } = await import(pathToFileURL(resolver).href);
+  const n = Number(execFileSync(mediaTools().ffprobe, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], {encoding:"utf8"}).trim());
   if (!Number.isFinite(n) || Math.abs(n - dur) > 1.5 / Number(fps)) throw new Error("prepared audio duration conflicts with timeline; confirm the duration before building (no automatic trimming or speed change)");
 }
-' "$DUR" "$FPS" "$AUDIO" "$AUDIO_FILE"
+' "$DUR" "$FPS" "$AUDIO" "$AUDIO_FILE" "$SKILL/scripts/lib/ffmpeg.mjs"
 
 for a in "$@"; do case "$a" in
   --fps*|--size*|--out*|--audio*|--start*|--duration*)

@@ -1,3 +1,4 @@
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,7 +36,7 @@ function fixture(t, config = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'showreel-editor-model-'));
   fs.mkdirSync(path.join(root, 'audio'));
   fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html>test');
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=4', path.join(root, 'audio/a.wav')]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=4', path.join(root, 'audio/a.wav')]);
   fs.writeFileSync(path.join(root, 'editor.json'), JSON.stringify({ duration: 4, size: '320x180', tracks: [{ id: 'fx', kind: 'sfx', file: 'audio/a.wav' }], ...config }));
   t.after(() => fs.rmSync(root, { recursive: true, force: true })); return root;
 }
@@ -63,7 +64,7 @@ test('original soundtrack is reused byte-for-byte; clip edits render only a cach
   session.tracks[0].clips = [{ ...session.tracks[0].clips[0], start: 1, in: 0.5, duration: 1, fadeIn: 0.1, fadeOut: 0.1 }];
   const edited = await prepareEditorAudio(root, project, session, newJob('mix'));
   assert.notEqual(edited.file, original.file);
-  const bytes = execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(root, edited.file), '-ac', '1', '-ar', '8000', '-f', 'f32le', '-']);
+  const bytes = execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-i', path.join(root, edited.file), '-ac', '1', '-ar', '8000', '-f', 'f32le', '-']);
   assert.ok(rms(bytes, 0.1, 0.8) < 0.0001, 'moved clip leaves silence before start');
   assert.ok(rms(bytes, 1.2, 1.8) > 0.01, 'clip is audible inside its edited range');
   assert.ok(rms(bytes, 2.2, 3) < 0.0001, 'clip ends at its edited out point');
@@ -87,7 +88,7 @@ test('voice timing is locked; malicious ranges, duplicate clips, unknown paths a
   fs.symlinkSync(os.tmpdir(), path.join(root, 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
   assert.throws(() => localFile(root, 'escape'), /outside/);
   const old = initialSession(project);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=4', path.join(root, 'audio/a.wav')]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=4', path.join(root, 'audio/a.wav')]);
   const replaced = await discoverEditorProject(root);
   assert.notEqual(replaced.sourceSignature, project.sourceSignature);
   assert.throws(() => validateSession(old, replaced), /current source/);
@@ -106,7 +107,7 @@ test('waveform uses real audio and is cached; server gates mutations and preserv
   const wave = await waveform(root, data.project.tracks[0]);
   assert.equal(wave.interval, 0.05); assert.ok(wave.peaks.length >= 79); assert.ok(wave.peaks.some(v => v > 0));
   assert.deepEqual(await waveform(root, data.project.tracks[0]), wave);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=4000:duration=4', path.join(root, 'audio/high.wav')]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=4000:duration=4', path.join(root, 'audio/high.wav')]);
   const high = await waveform(root, { file: 'audio/high.wav', sourceDuration: 4 });
   assert.ok(high.peaks.some(v => v > 0.1), 'treble remains visible in the waveform');
   const invalid = structuredClone(data.session); invalid.tracks[0].clips.push(structuredClone(invalid.tracks[0].clips[0]));

@@ -1,3 +1,4 @@
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ async function fixture(t, { audio = true, duration = 4, prepare } = {}) {
   fs.mkdirSync(path.join(root, 'audio'));
   fs.mkdirSync(path.join(root, 'assets')); fs.writeFileSync(path.join(root, 'assets/helper.js'), 'window.rootAssetLoaded=true;');
   if (audio) {
-    for (const [name, frequency] of [['voice', 440], ['music', 880], ['fx', 220]]) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=frequency=${frequency}:duration=${duration}`, path.join(root, 'audio', `${name}.wav`)]);
+    for (const [name, frequency] of [['voice', 440], ['music', 880], ['fx', 220]]) execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=frequency=${frequency}:duration=${duration}`, path.join(root, 'audio', `${name}.wav`)]);
     fs.copyFileSync(path.join(root, 'audio/voice.wav'), path.join(root, 'audio/final.wav'));
   }
   fs.writeFileSync(path.join(root, 'editor.json'), JSON.stringify({ duration, size: '320x180', ...(audio ? { audio: 'audio/final.wav', tracks: ['voice', 'bgm', 'sfx'].map((kind, i) => ({ id: kind, kind, file: `audio/${['voice', 'music', 'fx'][i]}.wav`, gain: kind === 'voice' ? 1 : 0.25 })) } : {}) }));
@@ -121,7 +122,7 @@ test('export button renders the original page through the existing renderer and 
   const url = await page.locator('#download').getAttribute('href');
   const file = path.join(root, decodeURIComponent(url.slice('/project/'.length)));
   assert.ok(fs.existsSync(file));
-  const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height,codec_type,r_frame_rate:format=duration', '-of', 'json', file]));
+  const probe = JSON.parse(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-show_entries', 'stream=width,height,codec_type,r_frame_rate:format=duration', '-of', 'json', file]));
   assert.equal(probe.streams[0].width, 320); assert.equal(probe.streams[0].height, 180); assert.equal(probe.streams[0].r_frame_rate, '10/1');
   assert.equal(probe.streams.some(s => s.codec_type === 'audio'), false);
   assert.ok(Math.abs(Number(probe.format.duration) - 1) < 0.01);

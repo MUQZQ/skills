@@ -1,15 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
-<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
-<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
-<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
-<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
-<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
-<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
-<tspan fill="#C00000" font-size="26.67" font-weight="bold">阶段规划</tspan>
-</text>
-</g>
-<g id="008_roadmap-content" data-pptx-bounds="0 0 1280 720">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
 <defs>
 <linearGradient id="ggrad1" x1="0.5" y1="0" x2="0.5" y2="1">
 <stop offset="0" stop-color="#F7FAFD" stop-opacity="0" />
@@ -36,11 +25,11 @@
 </radialGradient>
 <linearGradient id="ggrad6" x1="0" y1="0.5" x2="1" y2="0.5">
 <stop offset="1" stop-color="#C00000" stop-opacity="0" />
-<stop offset="1" stop-color="#C00000" />
+<stop offset="0.52" stop-color="#C00000" />
 </linearGradient>
 <linearGradient id="ggrad7" x1="0" y1="0.5" x2="1" y2="0.5">
 <stop offset="1" stop-color="#C00000" stop-opacity="0" />
-<stop offset="1" stop-color="#C00000" />
+<stop offset="0.52" stop-color="#C00000" />
 </linearGradient>
 <linearGradient id="ggrad8" x1="1" y1="0.5" x2="0" y2="0.5">
 <stop offset="0" stop-color="#C00000" stop-opacity="0.8" />
@@ -51,6 +40,23 @@
 <stop offset="1" stop-color="#FF0000" stop-opacity="0.26" />
 </linearGradient>
 </defs>
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">阶段规划</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
 <g id="shape-110" data-name="矩形 109">
 <rect x="829.2" y="71.67" width="436.07" height="636.73" fill="#F2F2F2" fill-opacity="0.6" stroke-width="1.333" stroke="#BFBFBF" />
 </g>
@@ -117,11 +123,11 @@
 </g>
 </g>
 <g id="shape-25" data-name="同侧圆角矩形 25" transform="translate(824.4 405.07) scale(-1 1) translate(-824.4 -405.07)">
-<path d="M 803.4 119.93 L 845.4 119.93 L 845.4 690.2 L 845.4 690.2 L 803.4 690.2 L 803.4 690.2 L 803.4 119.93 Z" data-pptx-prst="round2SameRect" data-pptx-adj1="0" data-pptx-adj2="0" fill="#E7E6E6" stroke="none" stroke-width="1" />
-</g>
-<text x="824.4" y="409.73" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#595959" font-weight="bold">
+<path d="M 803.4 119.93 L 845.4 119.93 L 845.4 690.2 L 845.4 690.2 L 803.4 690.2 L 803.4 690.2 L 803.4 119.93 Z" data-pptx-prst="round2SameRect" data-pptx-frame="803.4 119.93 42 570.27" data-pptx-adj1="0" data-pptx-adj2="0" fill="#E7E6E6" stroke="none" stroke-width="1" />
+<text x="824.4" y="409.73" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#595959" font-weight="bold" transform="translate(824.4 405.07) scale(-1 1) translate(-824.4 -405.07)">
 <tspan fill="#595959" font-size="18.67" font-weight="bold">围绕业务目标拆解阶段任务，形成可跟踪、可验收的推进路径。</tspan>
 </text>
+</g>
 <g id="shape-26" data-name="立方体 25">
 <rect x="105.37" y="610.85" width="649.3" height="85.43" fill="url(#ggrad5)" stroke-width="2" stroke="#FFFFFF" />
 </g>
@@ -203,13 +209,13 @@
 </text>
 </g>
 <g id="shape-47" data-name="图片 46">
-<image href="../images/image288_fx_eae4ae13.png" x="143.37" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
+<image href="image288_fx_eae4ae13.png" x="143.37" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
 </g>
 <g id="shape-48" data-name="图片 47">
-<image href="../images/image288_fx_eae4ae13.png" x="240.83" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
+<image href="image288_fx_eae4ae13.png" x="240.83" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
 </g>
 <g id="shape-50" data-name="图片 49">
-<image href="../images/image288_fx_eae4ae13.png" x="338.23" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
+<image href="image288_fx_eae4ae13.png" x="338.23" y="619.87" width="31.95" height="30.24" preserveAspectRatio="none" />
 </g>
 <g id="shape-57" data-name="矩形 56">
 <rect x="706.6" y="116.27" width="40.13" height="19.33" fill="#FFFFFF" stroke="none" stroke-width="1" />
@@ -451,16 +457,16 @@
 </text>
 </g>
 <g id="shape-129" data-name="图片 128">
-<image href="../images/image52.png" x="612.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
+<image href="image52.png" x="612.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
 </g>
 <g id="shape-82" data-name="图片 81">
-<image href="../images/image18.png" x="471.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
+<image href="image18.png" x="471.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
 </g>
 <g id="shape-128" data-name="图片 127" transform="rotate(90 337.3 116.68)">
-<image href="../images/image51.png" x="318.43" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
+<image href="image51.png" x="318.43" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
 </g>
 <g id="shape-121" data-name="图片 120">
-<image href="../images/image44.png" x="195.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
+<image href="image44.png" x="195.96" y="97.77" width="37.73" height="37.83" preserveAspectRatio="none" />
 </g>
 <g id="shape-83" data-name="文本框 82">
 <rect x="111.88" y="167.45" width="84.01" height="28.93" fill="none" />
@@ -493,10 +499,10 @@
 </text>
 </g>
 <g id="shape-106" data-name="图片 105">
-<image href="../images/image68.png" x="486.6" y="260.07" width="27.93" height="28" preserveAspectRatio="none" />
+<image href="image68.png" x="486.6" y="260.07" width="27.93" height="28" preserveAspectRatio="none" />
 </g>
 <g id="shape-107" data-name="图片 106">
-<image href="../images/image72.png" x="254.93" y="260.93" width="27.93" height="28" preserveAspectRatio="none" />
+<image href="image72.png" x="254.93" y="260.93" width="27.93" height="28" preserveAspectRatio="none" />
 </g>
 <g id="shape-108" data-name="文本框 107">
 <rect x="286.99" y="259.63" width="83.2" height="28.93" fill="none" />
@@ -530,6 +536,5 @@
 <text x="525.38" y="420.48" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
 <tspan fill="#FFFFFF" font-size="16">需求梳理</tspan>
 </text>
-</g>
 </g>
 </svg>

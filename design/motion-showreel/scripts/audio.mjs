@@ -16,6 +16,7 @@
 //          the bar before it) and how much the hit lifts the level.
 //   mux    node audio.mjs mux <video.mp4> <audio.wav> [--out final.mp4]
 //   loudness node audio.mjs loudness <file>   streaming LUFS / true peak / range as JSON (also works for long tracks)
+import { mediaTools } from './lib/ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync, spawn } from 'node:child_process';
@@ -82,7 +83,7 @@ function librosaBeats(file) {
 async function beats() {
   const file = pos[1]; if (!file || !fs.existsSync(file)) die('usage: audio.mjs beats <track>');
   const sr = 22050, hop = 256, nfft = 1024;
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', String(sr), '-'], { maxBuffer: 1 << 30 });
+  const raw = execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', String(sr), '-'], { maxBuffer: 1 << 30 });
   const y = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
   const spec = stft(y, nfft, hop), fps = sr / hop, n = spec.length;
   if (n < 50) die('track too short to analyse');
@@ -155,7 +156,7 @@ async function check() {
     // A stale image must not pass as the new result.
     try { fs.rmSync(png, { force: true }); }
     catch (error) { die(`could not write ${png}: ${error.message}`); }
-    const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...argv, png], { encoding: 'utf8' });
+    const r = spawnSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-i', file, ...argv, png], { encoding: 'utf8' });
     if (r.status !== 0 || !fs.existsSync(png) || fs.statSync(png).size === 0) die(`could not write ${png}${r.stderr ? ': ' + r.stderr.trim().split('\n').pop() : ''}`);
   };
   picture(['-filter_complex', 'showwavespic=s=1600x320:split_channels=1:colors=0x4fd1c5|0xf6ad55', '-frames:v', '1'], `${prefix}-wave.png`);
@@ -203,7 +204,7 @@ async function check() {
 }
 
 function measureLoudness(file) {
-  const meter = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-loglevel', 'info', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding: 'utf8' });
+  const meter = spawnSync(mediaTools().ffmpeg, ['-hide_banner', '-nostats', '-loglevel', 'info', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding: 'utf8' });
   if (meter.error || meter.status !== 0) die(`could not measure audio: ${meter.error?.message || meter.stderr.trim().split('\n').pop()}`);
   if (!meter.stderr.includes('Summary:')) die('could not measure audio: ffmpeg returned no ebur128 summary');
   const sum = meter.stderr.slice(meter.stderr.lastIndexOf('Summary:'));
@@ -219,7 +220,7 @@ async function loudness() {
 }
 
 async function analyseAudio(file) {
-  const ff = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vn', '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const ff = spawn(mediaTools().ffmpeg, ['-v', 'error', '-i', file, '-vn', '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
   let err = '', pending = Buffer.alloc(0), n = 0, clip = 0, count = 0, energy = 0, quietStart = -1;
   const fftWindow = new Float32Array(4096), bins = new Float64Array(2049), energies = [], quiet = [];
   const bucketSize = Math.round(SR * 0.01), quietSize = Math.round(SR * 0.05);
@@ -266,7 +267,7 @@ async function analyseAudio(file) {
 async function mux() {
   const [, v, a] = pos; if (!v || !a) die('usage: audio.mjs mux <video.mp4> <audio.wav> [--out final.mp4]');
   const out = typeof opt.out === 'string' ? opt.out : v.replace(/\.mp4$/, '') + '-final.mp4';
-  const vd = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v]).toString().trim();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', v, '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-af', 'apad', '-t', String(vd), '-movflags', '+faststart', out], { stdio: 'inherit' });
+  const vd = +execFileSync(mediaTools().ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v]).toString().trim();
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-i', v, '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-af', 'apad', '-t', String(vd), '-movflags', '+faststart', out], { stdio: 'inherit' });
   console.log(out);
 }

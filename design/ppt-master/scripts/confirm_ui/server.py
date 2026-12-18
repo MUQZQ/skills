@@ -53,6 +53,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from console_encoding import configure_utf8_stdio  # noqa: E402
+from resource_packs import PackUnavailable, available, pack_root  # noqa: E402
 from server_common import (  # noqa: E402
     claim_lock as _claim_lock,
     matches_server,
@@ -1170,6 +1171,7 @@ def _build_catalogs() -> dict:
             entry['use_en'] = fmt['use_case']
         canvas.append(entry)
     data['canvas'] = canvas
+    data['galleryAvailable'] = available('gallery')
     return data
 
 
@@ -1200,6 +1202,11 @@ def _ai_comparison_items(kind: str) -> list[dict[str, str]]:
     if not manifest.exists():
         return []
     data = json.loads(manifest.read_text(encoding='utf-8'))
+    try:
+        gallery = pack_root('gallery')
+    except PackUnavailable as exc:
+        logger.info('%s', exc)
+        return []
     items = []
     for item in data.get('items', []):
         filename = item.get('filename')
@@ -1207,7 +1214,7 @@ def _ai_comparison_items(kind: str) -> list[dict[str, str]]:
             continue
         if not re.fullmatch(r'[A-Za-z0-9_.-]+\.png', filename):
             continue
-        if not (_AI_IMAGE_COMPARISON_DIR / kind / filename).exists():
+        if not (gallery / kind / filename).is_file():
             continue
         item_id = Path(filename).stem
         items.append({
@@ -1364,7 +1371,11 @@ def create_app(
             return jsonify({'error': 'invalid comparison kind'}), 404
         if not re.fullmatch(r'[A-Za-z0-9_.-]+\.png', filename or ''):
             return jsonify({'error': 'invalid comparison filename'}), 404
-        return send_from_directory(_AI_IMAGE_COMPARISON_DIR / kind, filename)
+        try:
+            gallery = pack_root('gallery')
+        except PackUnavailable as exc:
+            return jsonify({'error': str(exc)}), 404
+        return send_from_directory(gallery / kind, filename)
 
     @app.route('/api/recommendations')
     def get_recommendations():

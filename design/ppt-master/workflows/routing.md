@@ -117,15 +117,19 @@ Object animation for generated SVG projects uses the animation stage. Native PPT
 | User input | Behavior |
 |---|---|
 | Explicit current workspace root containing `templates/design_spec.md` | Enter [`generate-pptx`](./generate-pptx.md) Step 3 |
+| 明确要求套用预置 QYF 编号，或指定已迁移的原版路径 | 仅在编号精确命中预置索引时，按 [QYF 指南](../references/qyf-profile.md) 定位工作区，将根路径交给 Step 3。缺包则暂停套版 |
 | Bare template/brand name or style label | Do not resolve it to a local path; treat it as a style brief |
 | “What templates exist?” | List indexed workspace paths as Q&A; do not advance a route |
 
-For that Q&A only, read the matching discovery indexes:
+仅在回答模板清单或核对明确指定的预置编号时读取对应索引。
 
 | Kind | Discovery index |
 |---|---|
 | Brand | [`brands_index.json`](../templates/brands/brands_index.json) |
 | Layout | [`layouts_index.json`](../templates/layouts/layouts_index.json) |
-| Deck | [`decks_index.json`](../templates/decks/decks_index.json) |
+| 本地 Deck | [用户登记目录](../templates/decks/decks_index.json) |
+| 可选 QYF Deck | [七套模板目录](../templates/decks/qyf_index.json) |
 
-**Forbidden — fuzzy resolution**: Never resolve a bare name to a local template directory on the user's behalf. The explicit workspace root is the only Step 3 template trigger, except the exact validated workspace handed off by Create Template in the current conversation.
+仅列出预置模板时标注资源包是否在本机，使用 `scripts/resource_packs.py --status`。没有选定模板前不解压，不能把目录中的条目当作已安装的路径。已经提供具体路径时直接沿用。
+
+禁止模糊匹配。只有用户提供的工作区、当前 Create Template 交回的工作区和上述选定的 QYF 工作区能进入安装阶段。

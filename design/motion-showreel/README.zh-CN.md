@@ -86,7 +86,7 @@
 8  交付
 ```
 
-默认工作区与导出确认见 [`references/editor.md`](./references/editor.md)。口播与独立轨混音见 [`references/narration.md`](./references/narration.md)；超过 2 分钟的章节构建、缓存与审片见 [`references/long-form.md`](./references/long-form.md)。旧短片的全部风格、两档配乐、卡点、循环和渲染参数继续保留。
+`WORKFLOW.md` 是阶段索引和共用规则，每次只完整读取 [`workflows/`](./workflows/) 中当前步骤的文件。默认工作区与导出确认见 [`references/editor.md`](./references/editor.md)。口播与独立轨混音见 [`references/narration.md`](./references/narration.md)；超过 2 分钟的章节构建、缓存与审片见 [`references/long-form.md`](./references/long-form.md)。旧短片的全部风格、两档配乐、卡点、循环和渲染参数继续保留。
 
 ---
 
@@ -157,17 +157,21 @@
 
 ```text
 skills/motion-showreel/
-├── SKILL.md                 工作流 + 底线 + 工具速查
+├── SKILL.md                 入口与底线
+├── WORKFLOW.md              阶段索引与共用规则
+├── workflows/               八个阶段文件，按步骤加载
 ├── README.md / README.zh-CN.md
 ├── manifest.json
 ├── references/
 │   ├── formats.md           用途（含口播讲解与分章长片）
 │   ├── styles/              INDEX.md + _template.md + 40 个风格文件
+│   ├── collaboration.md     可选 Skill 与协作边界
 │   ├── craft.md             节奏、运动、转场、镜头、排版、配色、质感、签名时刻、默认味清单
 │   ├── sound.md             声音方向、合成 API、Tone.js、戏剧曲线、律动 / 和声词汇、混音、声音默认味
 │   ├── narration.md         用户原稿 TTS、录音时间戳、关键词事件与人声优先混音
 │   ├── long-form.md         最长 20 分钟、章节清单、缓存和断点重建
 │   ├── stack.md             页面契约、确定性、各技术的坑、字体、多画幅、性能
+│   ├── tools.md             工具速查与 FFmpeg 发现
 │   ├── recipes.md           现成写法（遮罩逐字、形变链、粒子组字、无缝循环、WebGL 后期、Canvas 伪 3D……）
 │   ├── brief-template.md    每支片子的结构化提示词模板
 │   └── review.md            技术检查、审片表、独立审片、常见问题、交付清单
@@ -181,7 +185,7 @@ skills/motion-showreel/
 │   ├── preview.mjs          轻量调试：带声音播放、拖动、逐帧与预览倍速
 │   ├── build-long.mjs       持久章节缓存、失败重试、拼接与验收
 │   ├── inspect.mjs          qa · sheet · phone · strip · frames · motion · loop · grid · heat
-│   ├── lib/                 合成器、Tone.js 渲染、FFT、浏览器、项目工具、帧分析、文字钩子
+│   ├── lib/                 合成器、Tone.js 渲染、FFT、浏览器、项目工具、帧分析、文字钩子、FFmpeg 解析
 │   └── test/                回归测试（npm test）
 └── assets/starter/          页面、motion/timeline/narration 工具、预览控件、配乐与 build.sh
 ```
@@ -196,7 +200,7 @@ skills/motion-showreel/
 sh scripts/setup.sh        # 安装 Playwright + Chromium + Tone.js，再做环境检查
 ```
 
-依赖：**Node 20+**、npm、sh、**ffmpeg** 和 **ffprobe**（需要在 `PATH` 里）。初始化脚本不会替你安装系统软件。
+依赖：**Node 20+**、npm、sh、**ffmpeg** 和 **ffprobe**。工具会依次从 `MOTION_FFMPEG_DIR`、`PATH`、`~/.config/motion-showreel/ffmpeg-dir.txt` 和平台常见目录自动发现，见 [`references/tools.md`](./references/tools.md)。初始化脚本不会替你安装系统软件。
 
 然后直接说：
 

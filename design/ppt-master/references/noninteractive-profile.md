@@ -124,7 +124,7 @@ value already recorded earlier in the run is reused, never re-derived.
 |---|---|
 | Canvas | `ppt169` (`1280 x 720`, viewBox `0 0 1280 720`) for every ordinary QYF deck. Beautify matches the source aspect to a registered format (`ppt169` / `ppt43`) or uses the exact source pixel canvas without a format token. Edit Native PPTX keeps the source canvas. Image to PPTX uses the normalized frame canvas |
 | Language | The language of the request when present, otherwise the dominant source language. Write Chinese content in Chinese; keep `design_spec.md` headings and field names in English |
-| Page count | A count stated in the request or fixed 1:1 by the profile (Beautify, Image to PPTX, Edit Native) is authoritative. Otherwise derive it from the content plan (`plan-core.md` §3) at QYF density: cover + closing, one page per content unit, chapters above six units, clamped to 8–14 pages; when a narrower QYF deck is selected, its `page_count` in `templates/decks/decks_index.json` is the target and the content is fitted to it |
+| Page count | A count stated in the request or fixed 1:1 by the profile (Beautify, Image to PPTX, Edit Native) is authoritative. Otherwise derive it from the content plan (`plan-core.md` §3) at QYF density: cover + closing, one page per content unit, chapters above six units, clamped to 8–14 pages; when a narrower QYF deck is selected, its `page_count` in `templates/decks/qyf_index.json` is the target and the content is fitted to it |
 | Reading mode | `balanced` unless the request or delivery context explicitly indicates recorded/reading (`text`) or live projection (`presentation`) |
 
 ### 4.3 Template decision
@@ -132,7 +132,7 @@ value already recorded earlier in the run is reused, never re-derived.
 | Gate | Default |
 |---|---|
 | Template mode | `templates` with the QYF deck mapped from deck purpose ([`qyf-profile.md`](./qyf-profile.md) §1, fallback `qyf_ppt_html`). `free_design` only when the request explicitly supplies a non-QYF workspace root or explicitly asks for free design; then use that exact root or free design |
-| Template installation | Run [`apply-template-workspace`](../workflows/stages/apply-template-workspace.md) against the mapped root once, before Stage 2; never re-select a template after installation |
+| Template installation | Resolve the selected ID using `scripts/resource_packs.py decks <id>` as described in the QYF profile. If the package is missing, follow that profile’s missing-resource rule. For an available workspace run [`apply-template-workspace`](../workflows/stages/apply-template-workspace.md) against the mapped root once, before Stage 2; never re-select a template after installation |
 | Template application | Author the natural-language use plan from the installed spec and the request; prefer the full prototype set when content fits, otherwise the closest prototype per page; record it in `design_spec.md §I` |
 | Structure mode | `flat` for free design, brand-only, and style-only. `structured` only when the installed Layout or Deck owns structure; then author the complete explicit Master/Layout/slot contract the route requires |
 

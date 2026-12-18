@@ -1,4 +1,5 @@
 // Targeted long-form regressions. No full-length video render is needed.
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { buildLong, validateManifest, runCommand } from '../build-long.mjs';
 
 const S = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const quietFfmpeg = argv => execFileSync('ffmpeg', ['-v', 'error', '-y', ...argv], { stdio: 'ignore' });
+const quietFfmpeg = argv => execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', ...argv], { stdio: 'ignore' });
 function fixture(t, duration = 1) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'showreel-long-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -23,7 +24,7 @@ function fixture(t, duration = 1) {
       if (argv.includes('--determinism')) return; // Chapter cache tests replace rendering; acceptance remains real below.
       const id = path.basename(argv[1]), out = argv[argv.indexOf('--out') + 1], dur = argv[argv.indexOf('--duration') + 1];
       calls.push(id); if (failures.has(id)) throw new Error('injected renderer failure');
-      await runCommand('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc2=s=64x36:r=4:d=${dur}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', out]);
+      await runCommand(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc2=s=64x36:r=4:d=${dur}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', out]);
     } else await runCommand(command, argv);
   };
   return { root, spec, manifest, save, calls, failures, run };
@@ -69,7 +70,7 @@ test('chapter audio is local, missing tracks receive silence, changing audio reu
   quietFfmpeg(['-f', 'lavfi', '-i', 'sine=frequency=440:duration=0.5', audio]);
   f.spec.chapters[0].audio = 'a.wav'; f.save();
   const built = await buildLong(f.manifest, { run: f.run, skipQa: true });
-  const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', built.output]).toString());
+  const probe = JSON.parse(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', built.output]).toString());
   assert.ok(probe.streams.some(s => s.codec_type === 'audio'));
   assert.ok(Math.abs(+probe.format.duration - 1) < 0.05);
   quietFfmpeg(['-f', 'lavfi', '-i', 'sine=frequency=880:duration=0.5', audio]);

@@ -1,7 +1,6 @@
 # Sound Effect Library
 
-This directory is PPT Master's global sound-effect library. It contains 186
-CC0 sound effects prepared as PowerPoint-compatible WAV files:
+本目录保留音效索引、词表和授权说明。186 个 WAV 位于可选的 `sounds` 包。查目录无需安装音效包，只有将选定音效复制进项目时才读取 WAV。已有项目的本地音频可直接导出。参见[安装与恢复](../../scripts/README.md#可选资源)。
 
 | Namespace | Source | Files | Primary use |
 |---|---|---:|---|
@@ -16,7 +15,7 @@ planning-side identity map is [sound-vocabulary.md](./sound-vocabulary.md).
 
 ## Project-local selection
 
-The files here are a discovery library, not project inputs. Project creation
+The catalog is for discovery only. Project creation
 does not create a `sounds/` directory or copy the library. Copy only the sounds
 explicitly selected for a deck:
 

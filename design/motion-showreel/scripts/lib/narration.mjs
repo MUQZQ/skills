@@ -1,5 +1,6 @@
 // Narration preparation and mixing are independent of the existing music tools.
 // ffmpeg handles complete audio streams; no multi-minute Float32Array allocation.
+import { mediaTools } from './ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -14,13 +15,13 @@ const rel = (root, file) => path.relative(root, path.resolve(file)).split(path.s
 const round = n => +n.toFixed(6);
 const present = file => fs.existsSync(file) && fs.statSync(file).size > 0;
 export function ffmpeg(argv) {
-  try { return execFileSync('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...argv], { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1024 * 1024 }); }
+  try { return execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-nostdin', '-y', ...argv], { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1024 * 1024 }); }
   catch { throw new Error('ffmpeg audio processing failed; check that the input is decodable and ffmpeg is installed'); }
 }
 export function audioDuration(file) {
   if (!present(file)) throw new Error(`Missing or empty audio file: ${file}`);
   let result;
-  try { result = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', file], { encoding: 'utf8' })); }
+  try { result = JSON.parse(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', file], { encoding: 'utf8' })); }
   catch { throw new Error('Cannot inspect audio; check ffprobe and the input format'); }
   const duration = Number(result.format?.duration);
   if (!result.streams?.length || !(duration > 0 && Number.isFinite(duration))) throw new Error('Input has no decodable audio with a positive duration');

@@ -48,6 +48,16 @@ PPT Master is a routed presentation workflow. This entry owns global execution d
 6. **Deterministic routing** — Do not add a route-choice question when [`routing.md`](workflows/routing.md) resolves the request. If a route prerequisite is missing, state it and stop that route.
 7. **Owning-source recovery** — On failure, repair or regenerate the owning source artifact and resume from the route's declared pointer. Do not silently downgrade a required artifact.
 
+## 核心包与可选资源
+
+核心包保留四条路线、图标、图表、品牌和布局。普通出稿、自带模板的项目、原生填充和增强均可独立运行。只解压 `ppt-master.zip`，把需要的原版资源 ZIP 放在 `ppt-master/` 文件夹旁，首次使用时自动校验并缓存。ccs 直接读取同级资源目录。详见[安装与恢复](scripts/README.md#可选资源)。
+
+- `gallery` 只为配图风格提供对照图。缺包时保留文字选项。
+- `decks` 提供七套 QYF 模板。选定后按 [QYF 指南](references/qyf-profile.md) 取得工作区，用户提供的路径优先。
+- `sounds` 提供音效库。确定音效编号后才用 `sound_sync.py`，默认静音。
+
+指定资源缺失时说明包名，暂停依赖步骤。不要用其他模板冒充，也不自动下载。
+
 ## 独立运行与按需协作
 
 本包独立完成四条路线。先按 `workflows/routing.md` 选定唯一的路线，读取该路线流程。通常直接使用本包的策划、排版、图表和导出能力。仅在用户指定或当前阶段确有下列独立需求时选用对应能力。下表路径相对可选的 ccs 根目录，独立安装时无需该目录。

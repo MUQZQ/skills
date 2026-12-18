@@ -28,6 +28,7 @@
 // --subframes N blends N samples per frame (motion blur; render time × N). --shutter 0.5 = 180°.
 // --dpr 2 supersamples (renders 2× and downsizes with lanczos): crisper hairlines / 3D edges, ~3× slower.
 // --grain N adds temporal film grain in ffmpeg (keeps page frames compressible). 0 = none.
+import { mediaTools } from './lib/ffmpeg.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
@@ -339,13 +340,13 @@ async function video() {
     const a = k * per, b = Math.min(TOTAL, a + per);
     if (a >= b) return;
     const page = await open();
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', fmt === 'png' ? 'png' : 'mjpeg', '-framerate', String(FPS * SUB), '-i', '-',
+    const ff = spawn(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', fmt === 'png' ? 'png' : 'mjpeg', '-framerate', String(FPS * SUB), '-i', '-',
       '-vf', vf.join(','), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', String(CRF),
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path.join(tmp, `seg_${k}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
     procs.add(ff);
     let failed = null, exited = false;
     const closed = new Promise(r => ff.on('close', code => { exited = true; procs.delete(ff); if (code !== 0) failed ??= `ffmpeg exited with code ${code}`; r(code); }));
-    ff.on('error', e => { failed = e.code === 'ENOENT' ? 'ffmpeg not found on PATH' : e.message; });
+    ff.on('error', e => { failed = e.code === 'ENOENT' ? '找不到 FFmpeg，请运行 check-env.mjs' : e.message; });
     ff.stdin.on('error', () => { failed ??= 'ffmpeg closed its input early'; });
     for (let f = a; f < b && !failed && !aborted; f++) {
       for (let j = 0; j < SUB && !failed && !exited; j++) {
@@ -368,12 +369,12 @@ async function video() {
   if (audio) cmd.push('-ss', String(start), '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-af', 'apad', '-t', String(TOTAL / FPS));
   else cmd.push('-c', 'copy');
   cmd.push('-movflags', '+faststart', 'joined.mp4');
-  try { execFileSync('ffmpeg', cmd, { cwd: tmp, stdio: ['ignore', 'inherit', 'inherit'] }); }
+  try { execFileSync(mediaTools().ffmpeg, cmd, { cwd: tmp, stdio: ['ignore', 'inherit', 'inherit'] }); }
   catch { fail('ffmpeg could not join the segments'); }
   // verify before publishing: frame count and duration must match what was asked for
   const joined = path.join(tmp, 'joined.mp4');
   let got = 0;
-  try { got = parseInt(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', joined]).toString(), 10); } catch {}
+  try { got = parseInt(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', joined]).toString(), 10); } catch {}
   if (!Number.isFinite(got) || Math.abs(got - TOTAL) > 1) fail(`output has ${got} frames, expected ${TOTAL}; not published`);
   fs.renameSync(joined, out);
   const secs = (Date.now() - t0) / 1000;

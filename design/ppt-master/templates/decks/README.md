@@ -2,7 +2,7 @@
 
 **Deck = full-PPT replica.** Each deck reverse-engineers a specific organization's branded presentation and bundles its **identity + structure + middle** segments into one atomic asset. Use a deck when you want the complete look of a particular institution (color, typography, logo, page structure, voice) preserved as a whole.
 
-Single source of truth for what decks exist: [`decks_index.json`](./decks_index.json) (`deck_id → { summary, canvas_format, page_count, primary_color }`). This README explains the kind; it does **not** enumerate decks.
+[本地索引](./decks_index.json) 只登记用户工作区，由 `register_template.py` 维护。[预置索引](./qyf_index.json) 描述可选的七套 QYF 模板，重建本地索引不影响预置索引。按 [QYF 说明](../../references/qyf-profile.md) 获取所选工作区。
 
 Full data model: [template workflow](../../workflows/create-template.md).
 
@@ -10,7 +10,7 @@ Full data model: [template workflow](../../workflows/create-template.md).
 
 ## Trigger rule
 
-Deck selection is **opt-in by explicit path**. The main workflow defaults to free design. A deck is only used when the user gives an explicit directory path in their initial message (e.g. `skills/ppt-master/templates/decks/qyf_ppt_html/`). Bare names do not trigger. See [`SKILL.md`](../../SKILL.md) Step 3.
+按[路由第 7 节](../../workflows/routing.md#7-template-name-boundary) 选用明确的工作区或预置编号。仅提到模板名或品牌时沿用自由设计。
 
 `decks_index.json` is a **discovery aid**, not a trigger — it lets the AI answer "what decks exist?" by listing ids and paths. Listing alone never advances the pipeline.
 

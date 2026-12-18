@@ -117,7 +117,7 @@
 </g>
 </g>
 <g id="shape-25" data-name="同侧圆角矩形 25" transform="translate(824.4 405.07) scale(-1 1) translate(-824.4 -405.07)">
-<path d="M 803.4 119.93 L 845.4 119.93 L 845.4 690.2 L 845.4 690.2 L 803.4 690.2 L 803.4 690.2 L 803.4 119.93 Z" data-pptx-prst="round2SameRect" data-pptx-adj1="0" data-pptx-adj2="0" fill="#E7E6E6" stroke="none" stroke-width="1" />
+<path d="M 803.4 119.93 L 845.4 119.93 L 845.4 690.2 L 845.4 690.2 L 803.4 690.2 L 803.4 690.2 L 803.4 119.93 Z" data-pptx-prst="round2SameRect" data-pptx-frame="803.4 119.93 42 570.27" data-pptx-adj1="0" data-pptx-adj2="0" fill="#E7E6E6" stroke="none" stroke-width="1" />
 </g>
 <text x="824.4" y="409.73" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#595959" font-weight="bold">
 <tspan fill="#595959" font-size="18.67" font-weight="bold">围绕业务目标拆解阶段任务，形成可跟踪、可验收的推进路径。</tspan>

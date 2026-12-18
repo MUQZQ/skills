@@ -4,7 +4,7 @@ description: Conditional Generate-PPTX runbook for validating, installing, or fu
 
 # Apply Template Workspace Stage
 
-> Run only from [`generate-pptx.md`](../generate-pptx.md) Step 3 after the user supplies an explicit workspace-root path, or after Create Template hands off its exact validated workspace root in the current conversation. Never load this stage for free design, a bare template name, a style description, or a brand mention.
+> 仅处理[生成路线第 3 步](../generate-pptx.md) 确定的精确工作区根路径，包括按路由第 7 节定位的 QYF 预置工作区。所有来源必须通过下述预检。仅有名称或风格描述时不进入此步骤。
 
 ## 1. Gate and Normalize Inputs
 

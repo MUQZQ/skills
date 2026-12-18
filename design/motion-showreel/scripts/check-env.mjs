@@ -2,18 +2,23 @@
 // Check what motion-showreel needs: Node 20+, ffmpeg/ffprobe (+ filters), Playwright, a headless browser, WebGL.
 //   node check-env.mjs [project-dir]
 import { execFileSync } from 'node:child_process';
+import { mediaTools } from './lib/ffmpeg.mjs';
 import { loadChromium, launch, warnSoftwareGL } from './lib/browser.mjs';
 
 let ok = true;
 const line = (good, name, fix = '') => { ok &&= good; console.log(`[${good ? 'ok' : 'missing'}] ${name}${good || !fix ? '' : '  →  ' + fix}`); };
-const has = (bin, a = ['-version']) => { try { return execFileSync(bin, a, { stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch { return null; } };
+const has = (bin, a = ['-version']) => { try { return execFileSync(bin, a, { timeout: 10000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch { return null; } };
 
 line(+process.versions.node.split('.')[0] >= 20, `node ${process.versions.node} (need 20+)`, 'install Node 20+');
-const ffv = has('ffmpeg');
-line(!!ffv, 'ffmpeg', 'macOS: brew install ffmpeg · Windows: winget install ffmpeg · Linux: apt install ffmpeg');
-line(!!has('ffprobe'), 'ffprobe', 'ships with ffmpeg');
-if (ffv) {
-  const filters = has('ffmpeg', ['-hide_banner', '-filters']) || '';
+let tools;
+try { tools = mediaTools(); }
+catch (error) { line(false, 'FFmpeg / FFprobe', error.message); }
+if (tools) {
+  for (const [name, file] of Object.entries(tools)) {
+    const version = has(file);
+    line(version?.startsWith(name + ' version ') === true, name + ' · ' + file, '请检查程序版本及执行权限');
+  }
+  const filters = has(tools.ffmpeg, ['-hide_banner', '-filters']) || '';
   for (const f of ['tmix', 'loudnorm', 'ebur128', 'showspectrumpic', 'freezedetect', 'chromakey']) if (!filters.includes(` ${f} `)) console.log(`[warn] ffmpeg lacks the ${f} filter (a fuller ffmpeg build is recommended)`);
   if (!filters.includes(' drawtext ')) console.log('[info] ffmpeg has no drawtext: contact sheets will have no timestamps (harmless)');
 }

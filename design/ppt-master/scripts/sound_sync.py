@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Optional
 
 from console_encoding import configure_utf8_stdio
+from resource_packs import pack_root
 
 configure_utf8_stdio()
 
@@ -126,7 +127,7 @@ def list_sounds(query: str = "", global_dir: Path = _GLOBAL_SOUNDS_DIR) -> list[
 def sync_sounds(
     project_path: Path,
     sound_ids: list[str],
-    global_dir: Path = _GLOBAL_SOUNDS_DIR,
+    global_dir: Optional[Path] = None,
 ) -> tuple[list[str], list[str]]:
     """Copy selected sound IDs into `<project>/sounds/` after validating the full batch.
 
@@ -140,18 +141,21 @@ def sync_sounds(
     if not project_root.is_dir():
         raise RuntimeError(f"project is not a directory: {project_path}")
 
-    sounds = _load_sounds(global_dir)
+    sounds = _load_sounds(_GLOBAL_SOUNDS_DIR if global_dir is None else global_dir)
     catalog = {str(item["id"]): item for item in sounds}
     requested = list(dict.fromkeys(sound_ids))
     missing = [sound_id for sound_id in requested if sound_id not in catalog]
     if missing:
         return [], missing
 
+    if not requested:
+        return [], []
+    library = pack_root("sounds") if global_dir is None else global_dir
     validated: list[tuple[str, Path, Path, bool]] = []
     for sound_id in requested:
         item = catalog[sound_id]
         relative_path = Path(str(item["file"]))
-        source = global_dir / relative_path
+        source = library / relative_path
         expected_sha256 = str(item["sha256"])
         if not source.is_file():
             raise RuntimeError(f"library file not found for {sound_id}: {source}")

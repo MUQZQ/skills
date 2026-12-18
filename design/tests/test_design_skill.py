@@ -17,6 +17,37 @@ def section(text: str, heading: str, next_heading: str) -> str:
 
 
 class DesignSkillContractTest(unittest.TestCase):
+    def test_motion_step_order_and_confirmation_boundaries(self):
+        skill = ROOT / "design" / "motion-showreel"
+        workflow = (skill / "WORKFLOW.md").read_text(encoding="utf-8")
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("只完整加载当前步骤", entry)
+        self.assertLess(len(workflow.encode()), 6000)
+        self.assertIn("第 0 步", workflow)
+        links = re.findall(r"\[(\d+) [^\]]+\]\((workflows/[^)]+)\)", workflow)
+        self.assertEqual([i for i, _ in links], list("12345678"))
+        stages = {}
+        for i, filename in links:
+            path = skill / filename
+            stages[i] = path.read_text(encoding="utf-8")
+            self.assertTrue(stages[i].startswith(f"# 第 {i} 步"))
+            self.assertNotIn(stages[i], workflow)
+        self.assertIn("三项全关", workflow)
+        self.assertIn("最早受影响", workflow)
+        for file in [skill / "SKILL.md", skill / "WORKFLOW.md", *[skill / f for _, f in links]]:
+            for link in re.findall(r"\]\(([^)#]+)", file.read_text(encoding="utf-8")):
+                self.assertTrue((file.parent / link).is_file(), f"{file.name} -> {link}")
+        for step, rule in {
+            "1": "停下来等用户确认，再写 brief",
+            "3": "停下来等用户",
+            "4": "不执行 `build.sh`",
+            "5": "无声",
+            "6": "用户确认导出",
+            "7": "技术检查",
+            "8": "第三方素材",
+        }.items():
+            self.assertIn(rule, stages[step])
+
     def test_design_router_has_exact_skill_mappings(self) -> None:
         content = DESIGN_SKILL.read_text(encoding="utf-8")
         expected_routes = (

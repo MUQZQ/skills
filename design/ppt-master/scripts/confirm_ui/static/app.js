@@ -99,6 +99,7 @@
             image_strategy_custom_placeholder: "Describe the exact generated-image direction, subjects, composition, style cues, or things to avoid.",
             image_strategy_reference_hint: "Reference images show rendering only. Final AI images inherit the deck color scheme selected above.",
             image_strategy_no_reference: "No reference image for this custom choice.",
+            image_strategy_gallery_missing: "Preview unavailable. You can still select a style by its description.",
             image_source_summary: "Confirmed image sources",
             image_production_hint: "Image sources and rendering were confirmed in Stage 2. This stage only resolves the production path.",
             image_usage_notes: "Additional image requirements",
@@ -238,6 +239,7 @@
             image_strategy_custom_placeholder: "生成画像の方向性、被写体、構図、スタイル要素、避けたい要素を具体的に入力してください。",
             image_strategy_reference_hint: "参照画像はレンダリングのみを示します。最終AI画像の色は上で選んだデッキ配色を継承します。",
             image_strategy_no_reference: "このカスタム選択には参照画像がありません。",
+            image_strategy_gallery_missing: "参考画像がありません。説明からスタイルを選択できます。",
             image_source_summary: "確定済みの画像ソース",
             image_production_hint: "画像ソースとレンダリングはステージ2で確定済みです。ここでは制作経路だけを決めます。",
             image_usage_notes: "画像に関する補足要件",
@@ -377,6 +379,7 @@
             image_strategy_custom_placeholder: "描述生成图的具体方向、主体、构图、风格关键词或需要避免的内容。",
             image_strategy_reference_hint: "参考图只展示渲染风格；最终 AI 图片直接继承上方已选的整套 PPT 配色。",
             image_strategy_no_reference: "自定义选择没有参考图。",
+            image_strategy_gallery_missing: "参考图库不可用，可按文字描述选择风格。",
             image_source_summary: "已确认的图片来源",
             image_production_hint: "图片来源和渲染方向已在第二阶段确认；这里仅决定实际生产路径。",
             image_usage_notes: "图片补充要求",
@@ -667,7 +670,7 @@
     }
 
     function appendImageStrategyPreviews(card, candidate) {
-        if (candidate.rendering === "custom") return;
+        if (candidate.rendering === "custom" || (CAT && CAT.galleryAvailable === false)) return;
         var previews = [
             [t("image_strategy_rendering"), comparisonImageUrl("rendering", candidate.rendering)]
         ].filter(function (item) { return item[1]; });
@@ -681,7 +684,13 @@
             img.src = item[1];
             img.onerror = function () {
                 frame.remove();
-                if (!row.childElementCount) row.remove();
+                if (!row.childElementCount && row.parentNode === card) {
+                    row.remove();
+                    if (card.classList.contains("image-strategy-preview-visual")) {
+                        card.classList.add("image-strategy-preview-empty");
+                        card.appendChild(el("div", "toggle-desc", t("image_strategy_gallery_missing")));
+                    }
+                }
             };
             frame.appendChild(img);
             frame.appendChild(el("span", "image-strategy-preview-label", item[0]));
@@ -2133,7 +2142,11 @@
             visual.innerHTML = "";
             var row = appendImageStrategyPreviews(visual, strategy);
             visual.classList.toggle("image-strategy-preview-empty", !row);
-            if (!row) visual.appendChild(el("div", "toggle-desc", t("image_strategy_no_reference")));
+            if (!row) {
+                var hint = strategy.rendering === "custom" || !strategy.rendering
+                    ? "image_strategy_no_reference" : "image_strategy_gallery_missing";
+                visual.appendChild(el("div", "toggle-desc", t(hint)));
+            }
             title.textContent = strategy.name || t("image_strategy_ai_custom");
             var parts = [];
             if (strategy.rendering) {

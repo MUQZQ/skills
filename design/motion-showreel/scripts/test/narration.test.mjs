@@ -1,4 +1,5 @@
 // Run: node --test test/narration.test.mjs (real ffmpeg, mock TTS/ASR; no paid requests).
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import { audioDuration, splitScript, loadUserScript, synthesizeNarration, import
 
 const SCRIPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const workspace = t => { const p = fs.mkdtempSync(path.join(os.tmpdir(), 'msr-narration-')); t.after(() => fs.rmSync(p, { recursive: true, force: true })); return p; };
-const sine = (file, duration = 1, frequency = 440) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=frequency=${frequency}:duration=${duration}:sample_rate=48000`, '-ac', '2', '-c:a', 'pcm_s16le', file]);
+const sine = (file, duration = 1, frequency = 440) => execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=frequency=${frequency}:duration=${duration}:sample_rate=48000`, '-ac', '2', '-c:a', 'pcm_s16le', file]);
 const quiet = () => {};
 
 test('TTS only accepts declared user script and splits without adding words', t => {
@@ -73,7 +74,7 @@ test('TTS retry/cache uses text+voice+adapter and actual audio durations', async
     export async function synthesize({text,outFile}) {
       fs.appendFileSync(${JSON.stringify(calls)}, text+'\\n');
       if (!fs.existsSync(${JSON.stringify(path.join(root, 'once'))})) { fs.writeFileSync(${JSON.stringify(path.join(root, 'once'))}, 'yes'); throw new Error('retry once'); }
-      execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=0.25:sample_rate=48000','-c:a','pcm_s16le','-f','wav',outFile]);
+      execFileSync(${JSON.stringify(mediaTools().ffmpeg)},['-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=0.25:sample_rate=48000','-c:a','pcm_s16le','-f','wav',outFile]);
     }`);
   const options = { root, script, source: 'user', provider: adapter, voice: 'v1', retryDelayMs: 0, log: quiet };
   const first = await synthesizeNarration(options);
@@ -118,7 +119,7 @@ test('SRT/JSON and ASR import preserve real segment timing and reject invalid ra
 });
 
 function samples(file, start, end, frequency) {
-  const raw = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(start), '-t', String(end - start), '-i', file, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], { maxBuffer: 1 << 24 });
+  const raw = execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-ss', String(start), '-t', String(end - start), '-i', file, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], { maxBuffer: 1 << 24 });
   const data = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4);
   let a = 0, b = 0;
   for (let i = 0; i < data.length; i++) { const angle = 2 * Math.PI * frequency * i / 48000; a += data[i] * Math.cos(angle); b += data[i] * Math.sin(angle); }
@@ -128,7 +129,7 @@ function samples(file, start, end, frequency) {
 test('real ffmpeg mix independently tracks provenance and ducks BGM/SFX under voice', async t => {
   const root = workspace(t), voice = path.join(root, 'voice.wav'), bgm = path.join(root, 'music.wav'), sfx = path.join(root, 'fx.wav'), stamps = path.join(root, 'segments.json');
   // Silence outside a declared spoken segment keeps the frequency measurement honest.
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=4:sample_rate=48000', '-af', "volume=enable='not(between(t,1,2))':volume=0", voice]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=880:duration=4:sample_rate=48000', '-af', "volume=enable='not(between(t,1,2))':volume=0", voice]);
   sine(bgm, 4, 220); sine(sfx, 4, 330);
   fs.writeFileSync(stamps, JSON.stringify([{ id: 'spoken', text: 'spoken', start: 1, end: 2 }]));
   await importNarration({ root, audio: voice, timestamps: stamps, log: quiet });

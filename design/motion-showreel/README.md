@@ -86,7 +86,7 @@ Technical checks (all PASS) and an honest review log
 8  Delivery
 ```
 
-See [`references/editor.md`](./references/editor.md) for the default review workspace and export approval; [`references/narration.md`](./references/narration.md) for TTS, recording timestamps and independent-track mixing; [`references/long-form.md`](./references/long-form.md) for chapter caching, recovery and audio preparation over two minutes. All existing styles, audio engines, beat tools, loops and rendering controls remain available.
+`WORKFLOW.md` is a short stage index with the shared rules; load only the current stage file under [`workflows/`](./workflows/). See [`references/editor.md`](./references/editor.md) for the default review workspace and export approval; [`references/narration.md`](./references/narration.md) for TTS, recording timestamps and independent-track mixing; [`references/long-form.md`](./references/long-form.md) for chapter caching, recovery and audio preparation over two minutes. All existing styles, audio engines, beat tools, loops and rendering controls remain available.
 
 ---
 
@@ -158,16 +158,20 @@ The two tiers can be layered (Tone.js music underneath, synthesized SFX on top, 
 ```text
 skills/motion-showreel/
 ├── SKILL.md                 workflow, baseline rules, tool cheat sheet
+├── WORKFLOW.md              stage index and shared rules
+├── workflows/               eight stage files, loaded one at a time
 ├── README.md / README.zh-CN.md
 ├── manifest.json
 ├── references/
 │   ├── formats.md           Formats, including narration and chapter-based films
 │   ├── styles/              INDEX.md + _template.md + 40 style files
+│   ├── collaboration.md     optional skills and their boundaries
 │   ├── craft.md             rhythm, motion, transitions, camera, type, colour, texture, signature moments, default-look blocklist
 │   ├── sound.md             sound direction, synth API, Tone.js, arcs, groove / harmony vocabulary, mixing, audio defaults
 │   ├── narration.md         user-script TTS, recording timestamps, keyword events and voice-first mixing
 │   ├── long-form.md         up to 20 minutes, chapter manifests, caching and recovery
 │   ├── stack.md             page contract, determinism, per-tech pitfalls, fonts, multi-format, performance
+│   ├── tools.md             tool lookup and FFmpeg discovery
 │   ├── recipes.md           ready-made snippets (masked type, morph chains, particle type, seamless loops, WebGL post, canvas pseudo-3-D …)
 │   ├── brief-template.md    the structured prompt every piece starts from
 │   └── review.md            technical checks, review sheet, independent review, common problems, delivery checklist
@@ -181,7 +185,7 @@ skills/motion-showreel/
 │   ├── preview.mjs          lightweight audio playback, scrubbing, frame stepping and speed
 │   ├── build-long.mjs       Persistent chapter cache, retry, assembly and acceptance
 │   ├── inspect.mjs          qa · sheet · phone · strip · frames · motion · loop · grid · heat
-│   ├── lib/                 synth, Tone.js renderer, FFT, browser, project, frame analysis, text hook
+│   ├── lib/                 synth, Tone.js renderer, FFT, browser, project, frame analysis, text hook, FFmpeg resolver
 │   └── test/                regression tests (npm test)
 └── assets/starter/          page, motion/timeline/narration helpers, preview controls, scores and build.sh
 ```
@@ -196,7 +200,7 @@ Install the skill, then run the one-time setup from the skill folder:
 sh scripts/setup.sh        # Playwright + Chromium + Tone.js, then an environment check
 ```
 
-Requirements: **Node 20+**, npm, sh, **ffmpeg** and **ffprobe** on `PATH`. The setup script never installs system software for you.
+Requirements: **Node 20+**, npm, sh, **ffmpeg** and **ffprobe**. The tools are discovered automatically through `MOTION_FFMPEG_DIR`, `PATH`, `~/.config/motion-showreel/ffmpeg-dir.txt` and standard platform directories; see [`references/tools.md`](./references/tools.md). The setup script never installs system software for you.
 
 Then just ask:
 

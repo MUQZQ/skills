@@ -16,11 +16,11 @@ read that distribution's own profile file as well.
 
 ## 1. Canonical QYF Deck Library
 
-The QYF visual system ships as seven reusable deck workspaces under
-`${SKILL_DIR}/templates/decks/`. `qyf_ppt_html` is the master component
-library (39 pages); the other six are its derived, deck-purpose-focused
-variants. Discovery reads only `templates/decks/decks_index.json`; never scan
-the kind directories to invent catalog entries.
+七套 QYF 工作区位于可选的 `decks` 包。仅查阅[预置索引](../templates/decks/qyf_index.json)选型。用户已提供完整工作区或应用已安装模板时沿用该来源。普通自由设计及原生填充、增强不依赖预置模板。
+
+在所选路线需要使用预置模板并已确定编号后，运行 `python "${SKILL_DIR}/scripts/resource_packs.py" decks <id>`，将输出的工作区根路径传给模板安装步骤。旧版路径 `templates/decks/<id>` 确实存在时优先使用原路径。若该路径已迁移且编号与预置索引完全一致，用同一命令定位。不要扫描目录或猜测近似编号。
+
+要求指定套版时若缺包，按[安装与恢复](../scripts/README.md#可选资源)补齐后从模板安装继续。仅需 QYF 风格、允许自由设计时，可用核心包中的管理层图稿指南和现有品牌材料继续，记录未套用原模板，不虚构标识。下文的模板复用约束只在套用模板时生效。
 
 | Deck id | Use it for |
 |---|---|
@@ -32,26 +32,13 @@ the kind directories to invent catalog entries.
 | `rd-product-review` | Product review, capability map, product logic, factor review, decision matrix |
 | `group-knowledge-share` | Internal training, knowledge/collaboration sharing, key takeaways, practice checklist |
 
-Each deck is a current-contract reusable workspace: `<deck>/templates/*.svg`
-(prototypes, one Master + one Layout per page), `<deck>/templates/
-design_spec.md` (spec with `## V. Page Roster`), `<deck>/images/` (deck assets),
-and `<deck>/prompt_contract.md` (binding hard constraints). Pass the deck
-workspace root (not its inner `templates/`), exactly as the routing authority
-requires for template use.
+每套工作区保留 `templates/*.svg`、`templates/design_spec.md` 与 `images/`。七套共用主模板 `qyf_ppt_html/prompt_contract.md`。使用预置派生模板时从输出路径的同级主模板读取这份约束，遵守当前工作区和应用注入的约束。将工作区根目录传入安装步骤，原件保持只读。
 
 ### Selection rules
 
-1. When the user names a QYF deck id or a path inside `templates/decks/`, use
-   exactly that workspace root.
-2. Otherwise map the deck purpose with the table above. Pick the narrowest
-   derived deck whose stated application covers the request; fall back to
-   `qyf_ppt_html` when two or more derived desks fit equally or the deck is a
-   mixed-purpose report.
-3. Interactive (`ppt-master`) distribution: present the mapped QYF deck (and at
-   most two close alternates) at the route's template-confirmation gate.
-   Non-interactive (`ppt-master-headless`) distribution: apply the mapping
-   deterministically, record the decision in `design_spec.md`, and continue
-   without asking.
+1. 主流程遵循[路由第 7 节](../workflows/routing.md#7-template-name-boundary)。用户明确要求套用的编号可按上述方法定位。仅提及名称或品牌不构成套版请求。
+2. 明确要求推荐时，按用途推荐最匹配的模板。混合用途可推荐 `qyf_ppt_html`。交互式路线仅在用户明确选用后定位。
+3. 仅在启用了非交互式 QYF 配置时，按其模板决策表确定编号，记录在 `design_spec.md`，再按上述规则定位。已有工作区和指定来源始终优先。
 4. Never resolve a bare template name to a non-QYF library entry. A non-QYF
    workspace is used only when the user supplies its explicit root.
 
@@ -74,7 +61,7 @@ explicit user instructions.
   softener at `opacity=0.5`, the `#C00000` title bar (x≈0.07, y≈16.53, 8x37.67),
   title text at x≈17.2 / y≈44.7 / 26.67pt bold, and the lower-right company
   logo (x≈1140.19, y≈670.16, 115.68x31.37). Details and per-page-type rules
-  live in `${SKILL_DIR}/templates/decks/qyf_ppt_html/prompt_contract.md`; that
+  live in the shared master contract described in §1. That
   contract is mandatory and wins over this summary.
 - **Density**: QYF pages are compact, structured, internal-business-report
   dense. Do not turn them into airy keynote pages.

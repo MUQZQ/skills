@@ -1,4 +1,5 @@
 // Regression tests for the motion-showreel tools.  Run: cd scripts && npm test   (needs ffmpeg + Playwright)
+import { mediaTools } from '../lib/ffmpeg.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const S = path.resolve(HERE, '..');
 const PAGE = path.join(HERE, 'fixtures', 'page');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'msr-test-'));
 const node = (script, argv) => spawnSync(process.execPath, [path.join(S, script), ...argv], { encoding: 'utf8' });
-const frames = f => parseInt(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).toString(), 10);
+const frames = f => parseInt(execFileSync(mediaTools().ffprobe, ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).toString(), 10);
 const leftovers = dir => fs.readdirSync(dir).filter(n => n.startsWith('.segs-') || n.endsWith('.lock'));
 
 // ── argument parsing ──
@@ -46,7 +47,7 @@ test('motion: springs, tweens and stagger stay finite at the edges', () => {
 
 // ── inspect ──
 const tailFreeze = path.join(tmp, 'tailfreeze.mp4');
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=320x180:rate=30:duration=2', '-vf', 'tpad=stop_mode=clone:stop_duration=2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', tailFreeze]);
+execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=320x180:rate=30:duration=2', '-vf', 'tpad=stop_mode=clone:stop_duration=2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', tailFreeze]);
 
 test('inspect motion: a freeze that runs to the end of the video is reported', () => {
   const r = node('inspect.mjs', ['motion', tailFreeze, '--out', path.join(tmp, 'q')]);
@@ -326,7 +327,7 @@ test('audio check: images that cannot be written fail; bad --drops fail', () => 
 
 // ── loop seam: judged against the video's own frame steps ──
 test('inspect loop: fast periodic motion is seamless; a broken phase is a jump', () => {
-  const mk = (name, speed) => { const f = path.join(tmp, `${name}.mp4`); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `nullsrc=s=320x180:r=30:d=2,geq=lum='128+127*sin(2*PI*(X/20-T*${speed}))':cb=128:cr=128`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '10', f]); return f; };
+  const mk = (name, speed) => { const f = path.join(tmp, `${name}.mp4`); execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `nullsrc=s=320x180:r=30:d=2,geq=lum='128+127*sin(2*PI*(X/20-T*${speed}))':cb=128:cr=128`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '10', f]); return f; };
   const good = mk('loop-good', 2), bad = mk('loop-bad', 2.25);   // 4 whole cycles in 2 s vs 4.5 (inverted at the seam)
   const g = node('inspect.mjs', ['qa', good, '--out', path.join(tmp, 'lg'), '--loop', '--audio', 'none', '--timeline', 'none']);
   assert.equal(g.status, 0, g.stdout + g.stderr);
@@ -335,7 +336,7 @@ test('inspect loop: fast periodic motion is seamless; a broken phase is a jump',
   assert.equal(b.status, 1, b.stdout);
   assert.match(b.stdout, /FAIL\s+loop seam/);
   const still = path.join(tmp, 'loop-still.mp4');                // no motion at all, then a cut back to the start
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=gray:s=320x180:r=30:d=1', '-f', 'lavfi', '-i', 'color=c=white:s=320x180:r=30:d=1', '-filter_complex', '[0][1]concat=n=2:v=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', still]);
+  execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=gray:s=320x180:r=30:d=1', '-f', 'lavfi', '-i', 'color=c=white:s=320x180:r=30:d=1', '-filter_complex', '[0][1]concat=n=2:v=1', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', still]);
   assert.match(node('inspect.mjs', ['loop', still, '--out', path.join(tmp, 'ls')]).stdout, /visible jump/);
 });
 
@@ -375,7 +376,7 @@ test('build.sh AUDIO=layer: the Tone layer really ends up in the mix', async () 
 });
 
 // ── motion review material: per shot, flashes, churn ──
-const lavfi = (name, expr, d = 2) => { const f = path.join(tmp, `${name}.mp4`); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `nullsrc=s=320x180:r=30:d=${d},geq=lum='${expr}':cb=128:cr=128`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '12', f]); return f; };
+const lavfi = (name, expr, d = 2) => { const f = path.join(tmp, `${name}.mp4`); execFileSync(mediaTools().ffmpeg, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `nullsrc=s=320x180:r=30:d=${d},geq=lum='${expr}':cb=128:cr=128`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '12', f]); return f; };
 test('inspect motion: a one-frame flash is found; smooth motion has none', () => {
   const smooth = lavfi('smooth', '128+100*sin(X/8-T*6)');
   const flash = lavfi('flash', 'if(eq(N\\,30)\\,250\\,128+100*sin(X/8-T*6))');

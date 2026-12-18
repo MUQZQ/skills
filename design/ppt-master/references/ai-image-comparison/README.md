@@ -1,6 +1,6 @@
 # AI Image Comparison — Reference Gallery
 
-This directory preserves rendering, legacy palette, and type comparison assets. The current Confirm UI displays **rendering only**; deck colors come directly from the selected PPT color system. The palette gallery remains for legacy diagnostics and must not become a second confirmation control.
+本目录保留三类对照图的说明和清单。PNG 与 WebP 文件位于可选的 `gallery` 包。按[安装与恢复](../../scripts/README.md#可选资源)取得图库根目录后，按相同子目录和清单文件名读取。 The current Confirm UI displays **rendering only**; deck colors come directly from the selected PPT color system. The palette gallery remains for legacy diagnostics and must not become a second confirmation control.
 This directory uses **controlled-variable comparison** — vary one dimension while holding the other two fixed — so you can see exactly what each dimension contributes.
 
 > This is **not** an example project. The rendering set remains a selection reference; the palette set is legacy diagnostic material, and the type set is an internal composition reference.
@@ -13,7 +13,7 @@ This directory uses **controlled-variable comparison** — vary one dimension wh
 | [`palette/`](./palette/) | 14 | palette (14 color behaviors) | single-subject hero composition (§4.1 Primitive A), rendering=vector-illustration |
 | [`type/`](./type/) | 11 | type (11 internal compositions for `page_role: local`) | rendering=vector-illustration, palette=cool-corporate |
 
-Each subdirectory contains:
+核心目录中保留说明与清单，图片保存在资源包内。
 
 - `_subject.md` — the controlled variables and the subject used for this set
 - `_manifest.json` — generation manifest (status=Pending), runnable via `image_gen.py --manifest`
