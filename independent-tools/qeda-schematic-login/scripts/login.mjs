@@ -3,6 +3,7 @@
 // 只连接已有浏览器的 CDP 调试端口，不启动浏览器、不注册新实例。
 //
 // 用法：
+//   node login.mjs auto    [--target <页签 ID> --submit]（提交时从当前进程读取 QEDA_SCHEMATIC_CAPTCHA）
 //   node login.mjs check
 //   node login.mjs captcha --account <账号> [--out <放大图路径>]
 //   node login.mjs submit  --captcha <4位数字>
@@ -10,6 +11,12 @@
 //   node login.mjs open    --sheet <图页标题>
 //
 // 全局参数：--cdp <本机调试地址>（默认 http://127.0.0.1:9222）、--target <页签 ID>
+
+import { randomUUID } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { reserve } from './reservations.mjs'
 
 const SCHEMATIC = 'https://schematic.qyf.df2cloud.com'
 
@@ -26,7 +33,77 @@ function argValue(name, fallback) {
 const sub = process.argv[2]
 const cdpUrl = argValue('cdp', 'http://127.0.0.1:9222')
 const targetId = argValue('target', '')
-const isLoopback = hostname => ['127.0.0.1', '[::1]', 'localhost'].includes(hostname)
+const isLoopback = (hostname) => ['127.0.0.1', '[::1]', 'localhost'].includes(hostname)
+
+function testAccounts() {
+  let pool
+  try {
+    pool = JSON.parse(readFileSync(new URL('../accounts.json', import.meta.url), 'utf8'))
+  } catch {
+    throw new Error('POOL_INVALID 无法读取测试账号池')
+  }
+  if (pool?.site !== SCHEMATIC || !Array.isArray(pool.accounts)) {
+    throw new Error('POOL_INVALID 测试站点或账号池格式不匹配')
+  }
+  const seen = new Set()
+  const available = []
+  for (const row of pool.accounts) {
+    if (typeof row?.account !== 'string' || !/^AITest\d+$/i.test(row.account)) continue
+    const id = row.account.toLowerCase()
+    if (seen.has(id)) throw new Error('POOL_INVALID 测试账号重复')
+    seen.add(id)
+    if (row.status !== 'available' || typeof row.password !== 'string') continue
+    if (row.password.trim() && row.password !== pool.initialPassword) available.push(row)
+  }
+  if (!available.length) throw new Error('POOL_EMPTY 没有可直接登录的测试账号')
+  return available
+}
+
+// 只有已知未点击或拿到明确拒绝时才解除提交状态。
+class LoginRejected extends Error {}
+
+function selectTestAccount(current) {
+  const available = testAccounts()
+  const match = available.find((row) => row.account.toLowerCase() === current.toLowerCase())
+  if (!match) throw new LoginRejected('ACCOUNT_MISMATCH 当前身份不属于可用测试账号，保留原现场')
+  return match
+}
+
+const LOCALAPP = 'https://qedai.df2cloud.com'
+
+function localAppKey() {
+  const configDir = process.env.LOCALAPP_CONFIG_DIR?.trim() ||
+    join(process.env.APPDATA ?? join(homedir(), 'AppData', 'Roaming'), 'localapp')
+  const { currentProfile, profiles } = JSON.parse(readFileSync(join(configDir, 'profiles.json'), 'utf8'))
+  if (!profiles || Array.isArray(profiles) || typeof profiles !== 'object') return
+  const matches = Object.entries(profiles).filter(([, profile]) =>
+    [LOCALAPP, LOCALAPP + '/'].includes(profile?.serverUrl))
+  // 先确认身份再校验密钥，当前身份缺少密钥时不能代用他人的配置。
+  const selected = matches.find(([name]) => name === currentProfile) ?? (matches.length === 1 ? matches[0] : null)
+  const key = selected?.[1]?.apiKey
+  if (typeof key === 'string' && /^[\x21-\x7e]+$/.test(key)) return key
+}
+
+async function recordUsage(account, action) {
+  let reason = '缺少明确匹配的 LocalApp 个人配置'
+  try {
+    const key = localAppKey()
+    if (key) {
+      reason = '台账请求失败或返回异常'
+      const response = await fetch(LOCALAPP + '/serve/qinzuoquan/qeda-schematic-usage/api/mutations/%24usage.record', {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+        headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+        body: JSON.stringify({ params: { account, action } }),
+      })
+      if (response.ok && (await response.json())?.success === true) return
+    }
+  } catch (error) {
+    if (error.name === 'TimeoutError') reason = '台账请求超时'
+  }
+  console.warn('USAGE_FAILED ' + reason + '，本次登录仍有效')
+}
 
 async function listPages() {
   const cdp = new URL(cdpUrl)
@@ -105,34 +182,80 @@ async function pageState(evalJs) {
   })`)
 }
 
-async function authenticated(evalJs) {
+async function sessionAccount(evalJs) {
   return await evalJs(`(async () => {
-    if (location.origin !== ${JSON.stringify(SCHEMATIC)}) return false;
+    if (location.origin !== ${JSON.stringify(SCHEMATIC)}) return '';
     try {
       const response = await fetch('/gateway/systemManage/v1/sso/login', {
         credentials: 'same-origin', signal: AbortSignal.timeout(2500)
       });
-      if (!response.ok) return false;
+      if (!response.ok) return '';
       const {data} = await response.json();
       const name = data?.username ?? data?.userName;
-      return typeof name === 'string' && name.trim().length > 0;
+      return typeof name === 'string' ? name.trim() : '';
     } catch (error) {
-      if (error instanceof TypeError || error.name === 'TimeoutError') return false;
+      if (error instanceof TypeError || error.name === 'TimeoutError') return '';
       throw error;
     }
   })()`)
 }
 
+async function authenticated(evalJs) {
+  return Boolean(await sessionAccount(evalJs))
+}
+
 // ---------- check ----------
 async function runCheck() {
   const pages = await listPages()
-  if (!pages.length) { console.log('NO_SCHEMATIC_PAGE'); return }
+  if (!pages.length) {
+    console.log('NO_SCHEMATIC_PAGE')
+    return
+  }
   const page = findPage(pages)
   const { evalJs, ws } = await connect(page)
   const state = await pageState(evalJs)
-  const signedIn = !state.login && !state.transitioning && await authenticated(evalJs)
+  const signedIn = !state.login && !state.portalDenied && !state.transitioning && (await authenticated(evalJs))
   console.log(JSON.stringify({ ...state, type: page.type, authenticated: signedIn }))
   ws.close()
+}
+
+// 自动开发和验收只使用任务自己的测试档案。取码与提交间以目标页签、表单和账号池重新确认身份。
+async function runAuto() {
+  if (['--account', '--password', '--captcha'].some((flag) => process.argv.includes(flag))) {
+    throw new Error('auto 仅使用测试账号池')
+  }
+  const page = findPage(await listPages())
+  const { evalJs, ws } = await connect(page)
+  try {
+    const state = await pageState(evalJs)
+    if (state.portalDenied) throw new Error('LOGIN_PORTAL_DENIED 门户返回无权限')
+    const submitting = process.argv.includes('--submit')
+    if (!state.login) {
+      if (submitting) throw new Error('FORM_CHANGED 原登录表单已离开')
+      const loggedIn = await waitForLogin(evalJs, { target: page.id })
+      if (loggedIn) return
+    }
+    const current = await evalJs(`document.querySelector('input.el-input__inner')?.value ?? null`)
+    if (current === null) throw new Error('FORM_NOT_READY 登录表单未就绪')
+    if (submitting) {
+      if (!targetId || !current) throw new Error('FORM_CHANGED 缺少原登录页签或账号')
+      const row = selectTestAccount(current)
+      const { onSubmitError } = await reserve(cdpUrl, page.id, [row], 'submit')
+      try {
+        await submit(evalJs, row)
+        return await waitForLogin(evalJs, { target: page.id, expected: row.account })
+      } catch (error) {
+        onSubmitError(error instanceof LoginRejected)
+        throw error
+      }
+    }
+    const candidates = current ? [selectTestAccount(current)] : testAccounts()
+    const { row } = await reserve(cdpUrl, page.id, candidates, current ? 'prefill' : 'prepare')
+    await prepareCaptcha(evalJs, row, true)
+    console.log('TARGET=' + page.id)
+  } finally {
+    ws.close()
+  }
 }
 
 // ---------- captcha ----------
@@ -140,10 +263,17 @@ async function runCaptcha() {
   const account = argValue('account')
   const password = argValue('password', process.env.QEDA_SCHEMATIC_PASSWORD ?? '')
   if (!password) throw new Error('请通过 QEDA_SCHEMATIC_PASSWORD 提供当前账号的密码')
-  const outPath = process.argv.includes('--out') ? argValue('out') : 'qeda-captcha.png'
-  const pages = await listPages()
-  const page = findPage(pages, true)
+  const page = findPage(await listPages(), true)
   const { evalJs, ws } = await connect(page)
+  try {
+    await prepareCaptcha(evalJs, { account, password }, false)
+  } finally {
+    ws.close()
+  }
+}
+
+async function prepareCaptcha(evalJs, { account, password }, test) {
+  const outPath = argValue('out', join(tmpdir(), 'qeda-captcha-' + randomUUID() + '.png'))
   const count = await evalJs(`(function(){
     var set = function(el, v) {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v)
@@ -151,9 +281,14 @@ async function runCaptcha() {
       el.dispatchEvent(new Event('change', { bubbles: true }))
     }
     var ins = Array.from(document.querySelectorAll('input.el-input__inner'))
-    if (ins.length < 3) return ins.length
+    if (location.origin !== ${JSON.stringify(SCHEMATIC)} || !location.hash.includes('/login') ||
+        ins.length !== 3 || ins[1].type !== 'password') return 0
+    if (${test} && (location.pathname !== '/uiam/' || location.hash !== '#/login' ||
+        (ins[0].value && ins[0].value !== ${JSON.stringify(account)}) ||
+        (ins[1].value && (!ins[0].value || ins[1].value !== ${JSON.stringify(password)})))) return 0
     set(ins[0], ${JSON.stringify(account)})
     set(ins[1], ${JSON.stringify(password)})
+    if (${test}) ins[0].dataset.qedaPrepared = ins[0].value
     return ins.length
   })()`)
   if (typeof count !== 'number' || count < 3) throw new Error(`登录表单输入框数量异常：${count}`)
@@ -178,20 +313,28 @@ async function runCaptcha() {
     })
   })()`)
   if (!base64) throw new Error('未找到 data:image 验证码图片')
-  const { writeFileSync } = await import('node:fs')
-  writeFileSync(outPath, Buffer.from(base64.replace(/^data:image\/png;base64,/, ''), 'base64'))
+  writeFileSync(outPath, Buffer.from(base64.replace(/^data:image\/png;base64,/, ''), 'base64'), {
+    mode: 0o600,
+    flag: process.argv.includes('--out') ? 'w' : 'wx',
+  })
   console.log(`CAPTCHA_SAVED=${outPath}`)
-  console.log('请读取验证码（4 位数字，每位一种颜色），然后运行：node login.mjs submit --captcha <答案>')
-  ws.close()
 }
 
 // ---------- submit ----------
 async function runSubmit() {
-  const captcha = argValue('captcha')
-  if (!/^\d{4}$/.test(captcha)) throw new Error('验证码应为 4 位数字')
-  const pages = await listPages()
-  const page = findPage(pages, true)
+  const page = findPage(await listPages(), true)
   const { evalJs, ws } = await connect(page)
+  try {
+    await submit(evalJs)
+    await waitForLogin(evalJs)
+  } finally {
+    ws.close()
+  }
+}
+
+async function submit(evalJs, row) {
+  const captcha = row ? process.env.QEDA_SCHEMATIC_CAPTCHA : argValue('captcha')
+  if (!/^\d{4}$/.test(captcha)) throw new LoginRejected('验证码应为 4 位数字')
   const submitted = await evalJs(`(function(){
     var set = function(el, v) {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v)
@@ -199,19 +342,28 @@ async function runSubmit() {
       el.dispatchEvent(new Event('change', { bubbles: true }))
     }
     var ins = Array.from(document.querySelectorAll('input.el-input__inner'))
-    if (ins.length < 3) return 'inputs=' + ins.length
+    if (location.origin !== ${JSON.stringify(SCHEMATIC)} || !location.hash.includes('/login') ||
+        ins.length !== 3 || ins[1].type !== 'password') return 'FORM_CHANGED'
+    if (${Boolean(row)} && (location.pathname !== '/uiam/' || location.hash !== '#/login' ||
+        ins[0].dataset.qedaPrepared !== ins[0].value || ins[0].value !== ${JSON.stringify(row?.account)} ||
+        ins[1].value !== ${JSON.stringify(row?.password)})) return 'FORM_CHANGED'
     set(ins[2], ${JSON.stringify(captcha)})
     var button = document.querySelector('button.el-button--primary')
     if (!button) return 'no-button'
+    delete ins[0].dataset.qedaPrepared
     button.click()
     return 'submitted'
   })()`)
-  if (submitted !== 'submitted') throw new Error('提交失败：' + submitted)
+  if (submitted === 'FORM_CHANGED' || submitted === 'no-button') throw new LoginRejected('提交失败：' + submitted)
+  if (submitted !== 'submitted') throw new Error('未确认提交结果')
+}
+
+async function waitForLogin(evalJs, { target, expected } = {}) {
   let portalDenied = false
   let professionalSelected = false
   const deadline = Date.now() + 25000
   while (Date.now() < deadline) {
-    await new Promise(r => setTimeout(r, 700))
+    await new Promise((r) => setTimeout(r, 700))
     const state = await pageState(evalJs)
     portalDenied ||= state.portalDenied
     if (!professionalSelected && state.url === SCHEMATIC + '/versionSelect.html') {
@@ -224,18 +376,33 @@ async function runSubmit() {
         return true
       })()`)
     }
-    if (!state.login && !state.portalDenied && !state.transitioning && await authenticated(evalJs)) {
+    if (!state.login && !state.portalDenied && !state.transitioning) {
+      const actual = await sessionAccount(evalJs)
+      if (!actual) continue
+      if (target) {
+        const row = selectTestAccount(actual)
+        if (expected && row.account !== expected) throw new LoginRejected('ACCOUNT_MISMATCH 业务账号与提交账号不一致')
+        const { recovering } = await reserve(cdpUrl, target, [row], expected ? 'submitted' : 'confirm')
+        await recordUsage(row.account, expected || recovering ? 'login' : 'reuse')
+      }
       console.log('LOGIN_OK 方枢业务会话已确认')
-      ws.close()
-      return
+      return true
     }
-    if (state.login && await evalJs(`/验证码错误|密码错误/.test(document.body.innerText || '')`)) {
-      ws.close()
-      throw new Error('LOGIN_FAIL 登录表单拒绝，请重新核对凭据或获取验证码')
+    if (state.login) {
+      // 首页在检查期间跳回登录表单时，本次调用继续取号。
+      if (target && !expected) return false
+      const reason = await evalJs(`(() => {
+        const text = document.body.innerText || ''
+        if (/账号或密码验证失败|密码错误|锁定/.test(text)) return 'CREDENTIAL_REJECTED'
+        if (/验证码错误|验证码不正确|验证码已失效/.test(text)) return 'CAPTCHA_RETRY'
+        if (/二次验证|短信验证/.test(text) || /修改密码/.test(document.querySelector('.el-dialog__wrapper:not([style*="display: none"]) .el-dialog__title')?.innerText || '')) return 'EXTRA_AUTH_REQUIRED'
+        return ''
+      })()`)
+      if (reason) throw new LoginRejected(reason + ' 登录尚未完成')
     }
   }
-  ws.close()
-  throw new Error(portalDenied ? 'LOGIN_PORTAL_DENIED 门户返回无权限，尚未确认方枢业务会话' : 'LOGIN_TIMEOUT 尚未确认方枢业务会话')
+  if (portalDenied) throw new LoginRejected('LOGIN_PORTAL_DENIED 门户返回无权限，尚未确认方枢业务会话')
+  throw new Error('LOGIN_TIMEOUT 尚未确认方枢业务会话')
 }
 
 // ---------- enter ----------
@@ -330,10 +497,17 @@ async function runOpen() {
   ws.close()
 }
 
-const runners = { check: runCheck, captcha: runCaptcha, submit: runSubmit, enter: runEnter, open: runOpen }
+const runners = {
+  auto: runAuto,
+  check: runCheck,
+  captcha: runCaptcha,
+  submit: runSubmit,
+  enter: runEnter,
+  open: runOpen,
+}
 const runner = runners[sub]
 if (!runner) {
-  console.error('子命令应为：check | captcha | submit | enter | open')
+  console.error('子命令应为：auto | check | captcha | submit | enter | open')
   process.exit(2)
 }
 try {

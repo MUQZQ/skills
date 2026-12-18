@@ -50,7 +50,6 @@ LEAF_BUDGET_EXEMPT = {
     "independent-tools/branch-manager",
     "independent-tools/obs-window-recording",
     "independent-tools/playwright-testing",
-    "management/qeda-devops-collaboration",
     "management/disk-space-manager",
     "meta-skills/agents-sync",
     "meta-skills/skill-creator",
@@ -84,7 +83,7 @@ def _discover(directory: str, pattern: str = "test_*.py") -> tuple[str, ...]:
 
 TEST_COMMANDS = (
     _discover("tests"),
-    ("node", "--test", "tests/devops-cli.test.mjs"),
+    ("node", "--test", "tests/qeda-req-cli.test.mjs"),
     _discover("code-review/tests"),
     _discover("design/tests"),
     _discover("design/ui-ux-pro-max/scripts/tests"),
@@ -96,6 +95,7 @@ TEST_COMMANDS = (
     _discover("management/disk-space-manager/tests"),
     _discover("management/workspace-organizer/tests"),
     ("node", "--test", "independent-tools/branch-manager/tools/pr-watch.test.mjs"),
+    ("node", "--test", "independent-tools/qeda-schematic-login/scripts/login.test.mjs"),
     _discover("independent-tools/screenrecord-short-voiceover/tests"),
 )
 TEST_TIMEOUT_SECONDS = 600

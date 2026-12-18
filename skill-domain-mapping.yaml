@@ -158,7 +158,7 @@
     },
     "management": {
       "display_name": "管理",
-      "responsibility": "路由 QEDASDD 原生作业、QEDADevOps 协作、成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
+      "responsibility": "路由 QEDASDD 原生作业、QEDA Req 协作、成员任务管道、任务清单、排期呈现、个人数字资料整理和本机存储空间管理",
       "intents": [
         "滴答清单",
         "TickTick",
@@ -185,7 +185,7 @@
         "成员任务管道",
         "团队负载与任务断档",
         "QEDASDD 原生需求澄清与规格设计",
-        "QEDADevOps 需求、BUG 与 PR 关联"
+        "QEDA Req 需求、缺陷、迭代与个人待办"
       ],
       "entry_path": "management/SKILL.md",
       "routing_source": "management/references/management-mapping.yaml",

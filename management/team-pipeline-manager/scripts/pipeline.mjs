@@ -1,19 +1,18 @@
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { realpathSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { main } from "../../qeda-devops-collaboration/runtime/scripts/devops-collaborate.mjs";
-import { createPlatformApi } from "../../qeda-devops-collaboration/runtime/scripts/lib/gitea-sync-io.mjs";
-import { readTeamRow } from "../../qeda-devops-collaboration/runtime/scripts/team-reader.mjs";
-import {
-  planningLeaves,
-  planningMonth,
-  monthlyPlan,
-  currentPlanningMonth,
-} from "../../qeda-devops-collaboration/runtime/integrations/monthly-planning.mjs";
+const req = fileURLToPath(
+  new URL("../../qeda-req/scripts/req.mjs", import.meta.url),
+);
+const monthPattern = /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/;
+const migrated = new Map([
+  ["6", "AIP"],
+  ["8", "AIA"],
+]);
 
 const arrangements = new Set([
   "暂停接新任务",
@@ -54,7 +53,7 @@ export function readExceptions(text, team, ids, today) {
       cells.length !== 7 ||
       cells[0] ||
       cells.at(-1) ||
-      !/^\d+\/[^/\s]+$/.test(key) ||
+      !/^[^/\s]+\/[^/\s]+$/.test(key) ||
       !arrangements.has(rule) ||
       !validDate(from) ||
       !validDate(to) ||
@@ -63,7 +62,11 @@ export function readExceptions(text, team, ids, today) {
       warnings.push("状态表第" + (index + 1) + "行格式待核");
       continue;
     }
-    if (!key.startsWith(team + "/")) continue;
+    if (!key.startsWith(team + "/")) {
+      if (migrated.get(key.split("/")[0]) === team)
+        warnings.push("状态表第" + (index + 1) + "行旧成员标识待核");
+      continue;
+    }
     if (!ids.has(key)) {
       warnings.push("状态表第" + (index + 1) + "行身份待核");
       continue;
@@ -83,38 +86,54 @@ export function readExceptions(text, team, ids, today) {
   return { active, warnings };
 }
 
-export function snapshot(data, team, month, text, today) {
+export function snapshot(plan, search, team, month, text, today) {
+  const load = plan.load;
   if (
-    !["members", "tasks", "bugs", "stages"].every((k) => Array.isArray(data[k]))
+    !plan.actor ||
+    plan.actor !== search.actor ||
+    plan.project !== team ||
+    search.project !== team ||
+    !Number.isSafeInteger(plan.revision) ||
+    plan.revision !== search.revision ||
+    load?.month !== month ||
+    !Array.isArray(load.members) ||
+    !Array.isArray(plan.plans) ||
+    !Array.isArray(search.items) ||
+    search.items.length !== search.total
   )
-    throw Error("团队数据缺失");
-  const plan = monthlyPlan(data, month);
-  const people = new Map(plan.members.map((m) => [team + "/" + m.id, m]));
-  if (people.size !== plan.members.length || plan.members.some((m) => !m.id))
-    throw Error("成员标识冲突");
-  const { active, warnings } = readExceptions(text, team, people, today);
-  const stages = new Map(data.stages.map((s) => [s.id, s]));
-  const pending = new Map();
+    throw Error("项目数据缺失或快照不一致");
+  const people = new Map();
+  for (const m of load.members) {
+    if (
+      typeof m.user !== "string" ||
+      !m.user.trim() ||
+      people.has(m.user) ||
+      !Number.isFinite(m.days) ||
+      !Number.isFinite(m.capacity)
+    )
+      throw Error("成员标识或负载异常");
+    people.set(m.user, { ...m, pending: [] });
+  }
+  const keys = new Set([...people.keys()].map((user) => team + "/" + user));
+  const { active, warnings } = readExceptions(text, team, keys, today);
   const unassigned = [];
-  for (const item of planningLeaves(data)) {
-    const stage = stages.get(item.stageId);
-    if (item.status === "closed" || item.releaseVersion || stage?.isDone)
+  const iterations = Map.groupBy(plan.plans, (p) => p.name);
+  for (const item of search.items) {
+    if (
+      !["US", "BUG"].includes(item.type) ||
+      ["已完成", "已关闭", "已拒绝", "重复单"].includes(item.status)
+    )
       continue;
-    const key = team + "/" + item.assigneeId;
-    const task = {
-      编号: item.requirementKey || item.bugKey || item.id,
-      阶段: item.bugKey ? item.status : stage?.name,
-      目标月: planningMonth(item.iteration),
-      缺估算: !(Number(item.workload) > 0),
-      有阻塞记录: Boolean(item.blockedReason?.trim()),
-      SDD观测: item.sdd?.stage,
-    };
-    if (!people.has(key)) {
-      unassigned.push(task);
-      continue;
-    }
-    if (!pending.has(key)) pending.set(key, []);
-    pending.get(key).push(task);
+    const matches = iterations.get(item.iteration);
+    const start = matches?.length === 1 ? matches[0].start?.slice(0, 7) : "";
+    const target = monthPattern.test(item.iteration) ? item.iteration : start;
+    const pending = people.get(item.owner)?.pending ?? unassigned;
+    pending.push({
+      编号: item.id,
+      阶段: item.status,
+      目标月: monthPattern.test(target) ? target : null,
+      缺估算: !(item.estimate > 0),
+    });
   }
   return {
     团队: team,
@@ -122,21 +141,21 @@ export function snapshot(data, team, month, text, today) {
     状态日期: today,
     待核: warnings,
     未匹配或未分配: unassigned,
-    成员: plan.members.map((m) => {
-      const key = team + "/" + m.id;
+    成员: [...people.values()].map((m) => {
+      const key = team + "/" + m.user;
       return {
         成员标识: key,
-        姓名: m.name,
-        隐藏: m.hidden,
+        账号: m.user,
         临时安排: active.get(key) ?? (warnings.length ? "待核" : "无已知例外"),
         月计划人天: m.days,
         月容量: m.capacity,
-        提示: m.invalidAllocation
-          ? "投入待核"
-          : m.days > m.capacity
-            ? "复核月计划"
-            : undefined,
-        未关闭: pending.get(key) ?? [],
+        提示:
+          m.capacity <= 0
+            ? "无产能"
+            : m.days > m.capacity
+              ? "复核月计划"
+              : undefined,
+        未关闭: m.pending,
       };
     }),
   };
@@ -218,31 +237,18 @@ export function readOwners(repo) {
   return { commit, records };
 }
 
-export function attachOwners(report, members, { commit, records }) {
+export function attachOwners(report, { commit, records }) {
   const owners = Map.groupBy(records, (r) => r.账号);
-  const accounts = Map.groupBy(members, (m) => m.accountId);
-  const byId = new Map(
-    members.map((m) => [report.团队 + "/" + m.id, m.accountId]),
-  );
+  const accounts = new Set(report.成员.map((m) => m.账号));
   for (const person of report.成员) {
-    const account = byId.get(person.成员标识);
-    if (
-      !account ||
-      accounts.get(account).length !== 1 ||
-      !owners.has(account)
-    ) {
-      person.责任待核 = !account
-        ? "缺少账号"
-        : accounts.get(account).length !== 1
-          ? "账号重复"
-          : "Git 无对应登记";
+    const account = person.账号;
+    if (!owners.has(account)) {
+      person.责任待核 = "Git 无对应登记";
       continue;
     }
     person.责任登记 = owners.get(account);
   }
-  const unmatched = records.filter(
-    (r) => r.账号 && accounts.get(r.账号)?.length !== 1,
-  );
+  const unmatched = records.filter((r) => r.账号 && !accounts.has(r.账号));
   report.Git责任 = {
     提交: commit,
     匹配人数: report.成员.filter((m) => m.责任登记).length,
@@ -251,28 +257,44 @@ export function attachOwners(report, members, { commit, records }) {
   };
 }
 
+function query(command, ...args) {
+  return JSON.parse(
+    execFileSync(process.execPath, [req, command, "--no-login", ...args], {
+      encoding: "utf8",
+      windowsHide: true,
+      timeout: 90000,
+      maxBuffer: 32 * 1024 * 1024,
+      stdio: ["ignore", "pipe", "pipe"],
+    }),
+  );
+}
+
 async function run(args) {
+  const now = new Date();
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Shanghai",
+  }).format(now);
+
   const {
     values: { repo },
-    positionals: [raw, month = currentPlanningMonth(), ...extra],
+    positionals: [raw, month = today.slice(0, 7), ...extra],
   } = parseArgs({
     args,
     options: { repo: { type: "string" } },
     allowPositionals: true,
   });
-  const team = Number(raw);
+  const team = migrated.get(raw) ?? raw;
   if (
-    !/^[1-9]\d*$/.test(raw) ||
-    !Number.isSafeInteger(team) ||
-    planningMonth(month) !== month ||
+    !team ||
+    !/^[A-Za-z][A-Za-z0-9_-]*$/.test(team) ||
+    !monthPattern.test(month) ||
     extra.length
   )
     throw Error("参数错误");
-  const { server, loggedIn } = await main(["login-status"]);
-  if (!loggedIn) throw Error("登录失效");
-  if (process.env.QEDAWORK_API_KEY) throw Error("身份来源冲突");
-  const api = createPlatformApi({ server });
-  const row = await readTeamRow(api, team);
+  const selector = migrated.has(raw) ? ["--team-id", raw] : ["--project", team];
+  const plan = query("monthly-plan", ...selector, "--month", month);
+  if (!plan.actor || plan.project !== team) throw Error("项目或身份不匹配");
+  const search = query("search", ...selector, "--account", plan.actor);
   const path = join(
     homedir(),
     ".cc-switch",
@@ -284,12 +306,7 @@ async function run(args) {
     if (error.code !== "ENOENT") throw error;
     return null;
   });
-  const now = new Date();
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Shanghai",
-  }).format(now);
-  const data = JSON.parse(row.data);
-  const report = snapshot(data, team, month, text, today);
+  const report = snapshot(plan, search, team, month, text, today);
   if (repo) {
     let catalog;
     try {
@@ -299,12 +316,12 @@ async function run(args) {
         "Git 责任待核，请核对仓库路径、origin/main 与 openspec/features 清单格式，按技能手工核查",
       );
     }
-    if (catalog) attachOwners(report, data.members, catalog);
+    if (catalog) attachOwners(report, catalog);
   } else report.待核.push("未指定 --repo，Git 责任待核");
   console.log(
     JSON.stringify({
       观测时间: now.toISOString(),
-      修订: row.revision,
+      修订: plan.revision,
       ...report,
     }),
   );
@@ -316,7 +333,7 @@ if (
 )
   run(process.argv.slice(2)).catch(() => {
     console.error(
-      "管道读取失败，检查团队ID、月份、本人登录、旧 API Key 冲突、团队快照和本地表。不得推断成员空闲。",
+      "管道读取失败，检查项目代号、月份、QEDA Req 登录、项目快照和本地表。不得推断成员空闲。",
     );
     process.exitCode = 1;
   });

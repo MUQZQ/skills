@@ -1,6 +1,6 @@
 ---
 name: management
-description: 管理域统一入口。路由 QEDASDD 原生作业、QEDADevOps 团队协作、成员任务管道、滴答清单任务、甘特图、个人数字资料整理和本机存储空间管理。适用于每日任务、任务总览、排期，Windows 桌面、指定文件夹、Chrome 或 Edge 收藏夹整理，以及磁盘空间盘点、清理、去重和跨盘转移。
+description: 管理域统一入口。路由 QEDASDD 原生作业、QEDA Req 团队协作、成员任务管道、滴答清单任务、甘特图、个人数字资料整理和本机存储空间管理。适用于每日任务、任务总览、排期，Windows 桌面、指定文件夹、Chrome 或 Edge 收藏夹整理，以及磁盘空间盘点、清理、去重和跨盘转移。
 ---
 
 # 管理域
@@ -26,9 +26,9 @@ description: 管理域统一入口。路由 QEDASDD 原生作业、QEDADevOps �
 ## 边界
 
 - 需求澄清、规格设计、原生角色任务与项目变更接续交给 qedasdd-native。独立作业无需接入 DevOps，已纳管工作沿用原关联与授权。
-- 团队需求与 BUG 登记、编号与 PR 关联、个人工作项查询交给 qeda-devops-collaboration。
-- 团队管理先由 team-pipeline-manager（management/team-pipeline-manager/SKILL.md）对照特性责任、DevOps 负载和本地例外，给出分工与介入建议。明确要落单时交 qeda-devops-collaboration（management/qeda-devops-collaboration/SKILL.md）执行，依据回读结果再巡检。
-- 只有需要本人行动的事项才交 dida-task-manager（management/dida-task-manager/SKILL.md）。团队状态留在 DevOps，Git Issue 与 PR 用于追溯，日历默认只读。某步失败时只报告已核实事实及待解除的阻塞。
+- 团队需求与 BUG 登记、迭代、个人工作项查询及研发接续交给 qeda-req。接续仅提供上下文，PR、CI 和发布状态须独立核实。
+- 团队管理先由 team-pipeline-manager（management/team-pipeline-manager/SKILL.md）对照特性责任、QEDA Req 负载和本地例外，给出分工与介入建议。明确要落单时交 qeda-req（management/qeda-req/SKILL.md）执行，依据回读结果再巡检。
+- 只有需要本人行动的事项才交 dida-task-manager（management/dida-task-manager/SKILL.md）。团队状态留在 QEDA Req，Git Issue 与 PR 用于追溯，日历默认只读。某步失败时只报告已核实事实及待解除的阻塞。
 - 任务写入、删除、移动的授权闸门以叶子 Skill 为准；本域不越过叶子直接改数据。
 - 方法论层面的时间管理、优先级分析走 `method-router`，任务管理叶子负责具体任务数据的读写与对账。
 - 整理 Windows 桌面、文件夹或浏览器收藏夹时交由 workspace-organizer，整理授权只覆盖本次盘点和确认的对象。
