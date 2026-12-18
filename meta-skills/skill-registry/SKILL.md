@@ -7,7 +7,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 ## 概述
 
-客户端沿「根注册表 → 领域 → 叶子」这条链发现 Skill。根注册表 `skill-domain-mapping.yaml` 记录领域、`boundary`、`intents` 与叶子 `aliases`；叶子描述与路径由 frontmatter 与命名约定承载各领域的意图映射决定域内请求交给哪个叶子；README 的领域表与计数句、架构图上的数字都从注册表派生。这条链上任何一环没跟上，后果都是静默的：文件在仓库里，客户端却路由不到它；或者发布目录里多出一个没人登记的 `SKILL.md`。本 Skill 让每次结构变更把整条链走完，并用一条命令证明它一致。
+根注册表 `skill-domain-mapping.yaml` 保存领域边界、意图和入口。`skills_source` 从仓库根目录指向 `<领域>/skills.json`，该文件以规范叶子名为键，值只含 `aliases`。域意图映射决定路由，描述取自 frontmatter，路径按目录名推导。Python 消费方调用 `scripts/registry_view.py` 的 `load_registry(path)` 读取展开后的 `domains[领域]["skills"]`。检索索引由 [skill-indexer](../skill-indexer/SKILL.md) 维护。
 
 | 相邻 Skill | 分工 |
 |-----------|------|
@@ -25,7 +25,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 
 ## 前置条件
 
-- 在 `main` 的检出里工作。本仓只保留 `main` 一个分支，改动直接提交到 `main`，不为主题另开分支或 PR。
+- 开始前按仓库 [README 的维护流程](../../README.md#维护流程) 核对检出分支。
 - 待登记的 Skill 已写完，`SKILL.md` 以 `---` 开头，frontmatter 含 `name` 与 `description`。
 - 本机有 Python 3.12 或更高：两个契约测试用到了 `os.path.isjunction`。`--with-tests` 另需 `node` 运行其中两个套件。
 
@@ -39,14 +39,15 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 | 新增一个领域 | [新增领域](#新增领域) |
 | 提交前检查，或怀疑注册表与文档不一致 | [校验](#校验) |
 
-## 一条链上的六个环节
+## 登记环节
 
 每个工作流改的是同一条链。下表说明各环节何时需要动，工作流里只写它们之间的差别。
 
 | 环节 | 位置 | 何时改 |
 |------|------|------|
-| 根注册表 | `skill-domain-mapping.yaml` 的 `domains.<领域>` | 总是。领域含 `boundary`、`intents`；叶子条目只含 `aliases` |
-| 域意图映射 | 注册表里该领域的 `routing_source` | 域内意图路由变化时；只引用 `skill_name`，不写路径 |
+| 根注册表 | `skill-domain-mapping.yaml` 的 `domains.<领域>` | 领域、边界、意图或入口变化时 |
+| 叶子清单 | `<领域>/skills.json` | 叶子或别名变化时 |
+| 域意图映射 | 注册表里该领域的 `routing_source` | 域内意图路由变化时，按该域格式引用规范名称或执行链，路径由命名约定推导 |
 | 领域入口 | `<领域>/SKILL.md` | 路由写在入口文档里的领域，或领域的职责描述变化时 |
 | README | `README.md` 的两个生成区 | 总是，由 `--write` 写入 |
 | 架构图 | `skill-domain-architecture.drawio` 与两张 PNG | 计数或卡片变化时，手工改 |
@@ -63,16 +64,16 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 ### 新增 Skill
 
 1. 确认 Skill 已放在职责匹配的领域下，路径为 `<领域>/<skill>/SKILL.md`。
-2. 在根注册表该领域的 `skills` 下加一项，只写 `aliases`（从 frontmatter 描述提取的 2-3 个中文短词）。目录名与 frontmatter 的 `name` 必须一致，路径由 `<领域>/<skill>/SKILL.md` 约定推导，不在注册表重复。
+2. 在 `<领域>/skills.json` 加入 `"<skill>": {"aliases": ["短词一", "短词二"]}`。从描述中提取 2–3 个中文短词，目录名与 frontmatter 的 `name` 一致。
 3. 域内需要按意图区分它时，按上一节的写法更新域意图映射。
 4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README。
 5. 更新架构图：「领域到 Skill」页在该领域容器里加一个叶子方框，容器标题的计数加一；「领域总览」页该领域卡片的子 Skill 数加一，注册表卡片的总数加一。容器放不下时调高度，并给下方的容器让位。按 README「架构图」一节的命令重新导出两张 PNG。
-6. 走完[校验](#校验)，提交到 `main`，再交接 [`agents-sync`](../agents-sync/SKILL.md) 同步客户端。提交前按 `orchestration/code-review-before-commit` 选择审查模式。
+6. 按仓库的[提交前检查](../../README.md#提交前检查)完成[校验](#校验)，由 [`agents-sync`](../agents-sync/SKILL.md) 核对客户端。按 `orchestration/code-review-before-commit` 选择审查模式，通过检查后按仓库维护流程提交。
 
 ### 移动或改名
 
 1. 用 `git mv` 移动目录；frontmatter 的 `name` 改成与新目录名一致。
-2. 根注册表：删掉旧条目，在目标领域的 `skills` 下加新条目。
+2. 从原领域的 `skills.json` 删除旧条目，在目标领域清单加入新条目。
 3. 域意图映射：来源领域与目标领域的映射都要看；规范名称变了时，在全仓搜索旧名称，改掉所有引用。
 4. 架构图：把叶子方框从旧容器挪到新容器；来源与目标领域的容器计数、总览页卡片计数都要改，总数不变。
 5. 其余步骤同「新增 Skill」的第 4 步起。
@@ -80,13 +81,13 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 ### 下线
 
 1. 全仓搜索规范名称和相对路径，确认没有其它文档还引用它。
-2. 删除目录、根注册表条目和域意图映射里的对应项。
-3. 架构图：删掉叶子方框并改计数。领域的叶子全部下线时，同时删掉卡片、容器和注册表里的领域。
+2. 删除目录、领域 `skills.json` 条目和域意图映射里的对应项。
+3. 更新架构图的叶子方框和计数。保留空领域时，清单写 `{}`。撤销整个领域时同步删除领域登记和图中对应节点。
 4. 其余步骤同「新增 Skill」的第 4 步起。
 
 ### 新增领域
 
-1. 建目录和入口 `<领域>/SKILL.md`；在根注册表的 `domains` 下加一项，含 `display_name`、`responsibility`、`intents`、`entry_path`、`routing_source`、`skills`。
+1. 建 `<领域>/SKILL.md` 和 `<领域>/skills.json`。在根表 `domains` 下登记 `display_name`、`responsibility`、`boundary`、`intents`、`entry_path`、`routing_source`，并设置 `skills_source` 为 `<领域>/skills.json`。
 2. 按上一节的写法建域意图映射。
 3. 在 `tests/test_additional_skill_domains.py` 登记这个领域：JSON 域映射写进 `MAPPING_FILES`，其它写法加进 `test_agents_references_single_repository_mapping` 里逐个列出的领域集合。该测试逐个比对领域，漏了会直接失败。
 4. 架构图：总览页加一张卡片并连到注册表，Skill 页加一个容器；总览页注册表卡片里的域数、Skill 页标题里的领域数各加一。
@@ -107,8 +108,8 @@ python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests
 | 注册表可解析 | `--check` 先解析注册表并检查结构，语法或结构有误时直接报错退出 |
 | 条目与磁盘一致 | `--with-tests` 里的 `tests.test_skill_repository_layout` 与 `tests.test_additional_skill_domains`：登记路径指向的文件存在且带 `name`，`skill_name` 等于 frontmatter 的 `name`，域映射的叶子集合与注册表一致，发布目录里没有未登记的 `SKILL.md` |
 | README 与架构图计数 | `--check` 重新生成后比对 README 的两个生成区，并核对架构图里的领域数、Skill 总数、各领域的子 Skill 数，以及「领域到 Skill」页每个容器里实际画出的叶子方框数 |
-| 文件末尾换行 | `--check` 检查注册表与各域映射文件 |
-| 上下文体积预算 | `--check` 的 `budget_drift` 按 `BUDGET` 检查注册表、域路由层与叶子正文；超限走 `LEAF_BUDGET_EXEMPT` 棘轮豁免 |
+| 文件末尾换行 | `--check` 检查根表、叶子清单和域映射 |
+| 上下文体积预算 | `--check` 的 `budget_drift` 按 `BUDGET` 检查根表、域路由层与叶子正文。超限走 `LEAF_BUDGET_EXEMPT` 棘轮豁免 |
 | 测试套件 | `--with-tests` 逐条运行 `scripts/registry_view.py` 里 `TEST_COMMANDS` 列出的全部套件，任一失败、无法启动或超过 10 分钟未结束都以非零状态退出 |
 
 两项不由这条命令保证，别当成已经检查过：
@@ -129,7 +130,7 @@ python meta-skills/skill-registry/scripts/registry_view.py --check --with-tests
 | 现象 | 原因 | 处理 |
 |------|------|------|
 | `无法完成校验：无法解析根注册表` | 注册表的 JSON 语法有误 | 修好语法再校验；不要带着错误继续后续步骤 |
-| `无法完成校验：根注册表结构不完整…`，或 `…领域条目缺少字段…` | 注册表是合法 JSON，但缺 `domains`、某领域缺 `skills`、领域条目缺字段，或 `entry_path` 这类字段不是字符串 | 按提示补齐结构再校验 |
+| 领域结构或清单解析报错 | 字段缺失、路径越界或叶子条目有误 | 检查 `skills_source`、本域清单和别名数组 |
 | `无法完成校验：架构图不是合法的 XML` | `skill-domain-architecture.drawio` 被改坏 | 从版本库恢复，或用 draw.io 重新保存 |
 | `无法写入 README：README 缺少生成区 … 的起止标记` | 生成区的标记行被手工删改 | 从版本库恢复 `README.md` 的标记行，再运行 `--write` |
 | `drawio 的…不一致`（计数、叶子方框数，或重复出现的卡片） | 架构图里的数字、方框没跟上，或同一领域画了两张数字不同的卡片 | 按提示里两侧的数字定位并修改，重新导出 PNG |

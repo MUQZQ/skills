@@ -1,0 +1,51 @@
+{
+  "dida-task-manager": {
+    "aliases": [
+      "读取",
+      "巡检",
+      "个人管理行动与旧 Issue 跟踪卡清理"
+    ]
+  },
+  "gantt-chart": {
+    "aliases": [
+      "把任务",
+      "用户要求甘特图",
+      "任务时间线"
+    ]
+  },
+  "workspace-organizer": {
+    "aliases": [
+      "整理",
+      "桌面图标",
+      "桌面文件和指定文件夹"
+    ]
+  },
+  "disk-space-manager": {
+    "aliases": [
+      "盘点",
+      "清理",
+      "处理缓存与构建产物"
+    ]
+  },
+  "team-pipeline-manager": {
+    "aliases": [
+      "成员任务管道",
+      "团队交付阻塞",
+      "任务断档"
+    ]
+  },
+  "qeda-req": {
+    "aliases": [
+      "QEDA Req 团队协作",
+      "需求与 BUG 管理",
+      "迭代与月度负载"
+    ]
+  },
+  "qedasdd-native": {
+    "aliases": [
+      "QEDASDD 原生包",
+      "QEDASDD 需求分析",
+      "原生 SDD 规格设计"
+    ]
+  }
+}

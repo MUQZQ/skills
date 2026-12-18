@@ -1,9 +1,16 @@
 import json
 import os
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "meta-skills/skill-registry/scripts"))
+try:
+    from registry_view import load_registry
+finally:
+    sys.path.pop(0)
+
 ROOT_MAPPING = ROOT / "skill-domain-mapping.yaml"
 
 MAPPING_FILES = {
@@ -13,7 +20,7 @@ MAPPING_FILES = {
     "orchestration": "orchestration-mapping.yaml",
     "management": "management-mapping.yaml",
 }
-ROOT_MAPPING_DATA = json.loads(ROOT_MAPPING.read_text(encoding="utf-8"))
+ROOT_MAPPING_DATA = load_registry(ROOT_MAPPING)
 DOMAIN_CHILDREN = {
     domain: set(ROOT_MAPPING_DATA["domains"][domain]["skills"])
     for domain in MAPPING_FILES
@@ -58,7 +65,7 @@ class AdditionalSkillDomainContractTest(unittest.TestCase):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("skill-domain-mapping.yaml", agents)
         self.assertNotIn("| 元技能 | `meta-skills` |", agents)
-        mapping = json.loads(ROOT_MAPPING.read_text(encoding="utf-8"))
+        mapping = ROOT_MAPPING_DATA
         self.assertEqual(
             {
                 "code-review",
@@ -70,8 +77,6 @@ class AdditionalSkillDomainContractTest(unittest.TestCase):
             },
             set(mapping["domains"]),
         )
-        for domain, children in DOMAIN_CHILDREN.items():
-            self.assertEqual(children, set(mapping["domains"][domain]["skills"]))
 
     @unittest.skipIf(
         is_linked_worktree(), "工作树不是客户端的发布源，消费者检查只在主检出成立"

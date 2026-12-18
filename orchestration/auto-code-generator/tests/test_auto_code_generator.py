@@ -2,10 +2,17 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 SKILLS_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(SKILLS_ROOT / "meta-skills/skill-registry/scripts"))
+try:
+    from registry_view import load_registry
+finally:
+    sys.path.pop(0)
+
 AUTO_ROOT = SKILLS_ROOT / "orchestration" / "auto-code-generator"
 METHOD_ROOT = SKILLS_ROOT / "method-router"
 MANAGEMENT_ROOT = METHOD_ROOT / "management-collaboration"
@@ -67,7 +74,7 @@ def read_contract_text() -> str:
 
 def load_registry_skills() -> dict:
     # 规范 skill_name → (领域名, 注册表条目)。叶子路径由 <领域>/<叶子>/SKILL.md 约定推导。
-    registry = json.loads((SKILLS_ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"))
+    registry = load_registry(SKILLS_ROOT / "skill-domain-mapping.yaml")
     return {
         name: (domain_name, entry)
         for domain_name, config in registry["domains"].items()

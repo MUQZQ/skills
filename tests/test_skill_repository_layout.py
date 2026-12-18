@@ -26,18 +26,6 @@ CONSUMERS = (
     Path.home() / ".codebuddy" / "skills",
 )
 
-ROOT_MAPPING_DATA = json.loads(
-    (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-)
-DOMAIN_CHILDREN = {
-    domain: set(config["skills"])
-    for domain, config in ROOT_MAPPING_DATA["domains"].items()
-}
-ROOT_SKILLS = set(DOMAIN_CHILDREN)
-MOVED_CHILDREN = {
-    child: domain for domain, children in DOMAIN_CHILDREN.items() for child in children
-}
-
 
 def is_linked_worktree() -> bool:
     """并行工作树的 .git 是文件；客户端的领域 Junction 只指向主检出。"""
@@ -58,6 +46,19 @@ def load_registry_view():
     return module
 
 
+ROOT_MAPPING_DATA = load_registry_view().load_registry(
+    ROOT / "skill-domain-mapping.yaml"
+)
+DOMAIN_CHILDREN = {
+    domain: set(config["skills"])
+    for domain, config in ROOT_MAPPING_DATA["domains"].items()
+}
+ROOT_SKILLS = set(DOMAIN_CHILDREN)
+MOVED_CHILDREN = {
+    child: domain for domain, children in DOMAIN_CHILDREN.items() for child in children
+}
+
+
 def copy_repository_inputs(view, root: Path) -> None:
     """把校验会读到的几个文件按原样复制到临时目录，注册表和 README 除外。"""
     relatives = [
@@ -66,6 +67,7 @@ def copy_repository_inputs(view, root: Path) -> None:
     ]
     for config in ROOT_MAPPING_DATA["domains"].values():
         relatives.append(config["entry_path"])
+        relatives.append(config["skills_source"])
         if config["routing_source"].endswith("mapping.yaml"):
             relatives.append(config["routing_source"])
         for leaf in config["skills"]:
@@ -100,6 +102,20 @@ def fake_test_runner(outcomes: dict[str, object], timeouts: list[int]):
 
 
 class SkillRepositoryLayoutContractTest(unittest.TestCase):
+    def test_registry_loader_preserves_leaf_order_aliases_and_empty_domains(self):
+        view = load_registry_view()
+        skills = {"zulu": {"aliases": ["索引", "查询"]}, "alpha": {"aliases": ["登记"]}}
+        data = {"domains": {"example": {"skills": skills}, "empty": {"skills": {}}}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / view.REGISTRY_NAME
+            path.write_text(json.dumps(data), encoding="utf-8")
+            registry = view.load_registry(path)
+        self.assertEqual(data, registry)
+        self.assertEqual(
+            ["zulu", "alpha"], list(registry["domains"]["example"]["skills"])
+        )
+        self.assertEqual({"example": 2, "empty": 0}, view.domain_counts(registry))
+
     def test_root_contains_only_domain_or_independent_skills(self) -> None:
         actual = {
             path.name
@@ -136,6 +152,9 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
                 os.path.samefile(ROOT / "skill-domain-mapping.yaml", registry_copy)
             )
             self.assertEqual(
+                ROOT_MAPPING_DATA, load_registry_view().load_registry(registry_copy)
+            )
+            self.assertEqual(
                 (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"),
                 registry_copy.read_text(encoding="utf-8"),
             )
@@ -159,7 +178,15 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         registry = json.loads(
             (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
         )
+        self.assertEqual("2.0", registry["version"])
         for domain, children in DOMAIN_CHILDREN.items():
+            config = registry["domains"][domain]
+            self.assertNotIn("skills", config)
+            self.assertEqual(f"{domain}/skills.json", config["skills_source"])
+            catalog = json.loads(
+                (ROOT / config["skills_source"]).read_text(encoding="utf-8")
+            )
+            self.assertEqual(catalog, ROOT_MAPPING_DATA["domains"][domain]["skills"])
             for child in children:
                 with self.subTest(domain=domain, child=child):
                     # 叶子路径由 <领域>/<叶子>/SKILL.md 约定推导，注册表不再保存 path
@@ -187,13 +214,7 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             "## 方法论体系",
         ):
             self.assertNotIn(duplicated_section, agents)
-        mapping = json.loads(
-            (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
-        self.assertTrue(mapping["source_of_truth"])
-        self.assertEqual(set(DOMAIN_CHILDREN), set(mapping["domains"]))
-        for domain, children in DOMAIN_CHILDREN.items():
-            self.assertEqual(children, set(mapping["domains"][domain]["skills"]))
+        self.assertTrue(ROOT_MAPPING_DATA["source_of_truth"])
 
     def test_active_skill_registry_has_unique_names(self) -> None:
         paths = [ROOT / name / "SKILL.md" for name in ROOT_SKILLS]
@@ -265,14 +286,10 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
                     self.assertEqual(expected, result.stdout.strip())
 
     def test_root_mapping_describes_every_child_skill(self) -> None:
-        mapping = json.loads(
-            (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
         registered_names = []
         for domain, children in DOMAIN_CHILDREN.items():
             for directory_name in children:
                 with self.subTest(domain=domain, skill=directory_name):
-                    skill = mapping["domains"][domain]["skills"][directory_name]
                     skill_path = ROOT / domain / directory_name / "SKILL.md"
                     self.assertTrue(skill_path.read_bytes().startswith(b"---"))
                     frontmatter_name = re.search(
@@ -280,9 +297,7 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
                         skill_path.read_text(encoding="utf-8"),
                     )
                     self.assertIsNotNone(frontmatter_name)
-                    self.assertEqual(
-                        directory_name, frontmatter_name.group(1).strip()
-                    )
+                    self.assertEqual(directory_name, frontmatter_name.group(1).strip())
                     registered_names.append(directory_name)
         self.assertEqual(len(registered_names), len(set(registered_names)))
 
@@ -401,6 +416,8 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
     def test_registry_view_reports_a_missing_final_newline(self) -> None:
         view = load_registry_view()
         sources = [
+            config["skills_source"] for config in ROOT_MAPPING_DATA["domains"].values()
+        ] + [
             config["routing_source"]
             for config in ROOT_MAPPING_DATA["domains"].values()
             if config["routing_source"].endswith("mapping.yaml")
@@ -408,16 +425,18 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="ccs-registry-test-") as directory:
             root = Path(directory)
             for relative in sources:
-                (root / relative).parent.mkdir(parents=True)
+                (root / relative).parent.mkdir(parents=True, exist_ok=True)
                 (root / relative).write_text("{}\n", encoding="utf-8")
             (root / view.REGISTRY_NAME).write_text("{}\n", encoding="utf-8")
             self.assertEqual([], view.newline_drift(root, ROOT_MAPPING_DATA))
 
-            (root / sources[0]).write_text("{}", encoding="utf-8")
-            self.assertEqual(
-                [f"{sources[0]} 缺少文件末尾换行"],
-                view.newline_drift(root, ROOT_MAPPING_DATA),
-            )
+            for source in (sources[0], sources[-1]):
+                (root / source).write_text("{}", encoding="utf-8")
+                self.assertEqual(
+                    [f"{source} 缺少文件末尾换行"],
+                    view.newline_drift(root, ROOT_MAPPING_DATA),
+                )
+                (root / source).write_text("{}\n", encoding="utf-8")
 
     def test_registry_view_requires_the_method_block_table(self) -> None:
         view = load_registry_view()
@@ -565,6 +584,117 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             self.assertRaisesRegex(OSError, "无法启动 --test x.test.mjs"),
         ):
             view.run_test_suites(ROOT)
+
+    def test_layered_registry_expands_each_catalog_relative_to_the_registry(self):
+        view = load_registry_view()
+        skills = {"zulu": {"aliases": ["索引", "查询"]}, "alpha": {"aliases": ["登记"]}}
+        domains = {}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, catalog in (("example", skills), ("empty", {})):
+                source = f"{name}/skills.json"
+                domains[name] = {"skills_source": source}
+                (root / name).mkdir()
+                (root / source).write_text(json.dumps(catalog), encoding="utf-8")
+            path = root / view.REGISTRY_NAME
+            path.write_text(
+                json.dumps({"version": "2.0", "domains": domains}), encoding="utf-8"
+            )
+            registry = view.load_registry(path)
+        self.assertEqual(skills, registry["domains"]["example"]["skills"])
+        self.assertEqual(
+            ["zulu", "alpha"], list(registry["domains"]["example"]["skills"])
+        )
+        self.assertEqual({"example": 2, "empty": 0}, view.domain_counts(registry))
+
+    def test_layered_registry_rejects_ambiguous_or_unsafe_sources(self):
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / view.REGISTRY_NAME
+            for config in (
+                {},
+                {"skills": {}},
+                {"skills_source": "probe/skills.json", "skills": {}},
+                {"skills_source": "../skills.json"},
+                {"skills_source": "other/skills.json"},
+                {"skills_source": str(path.resolve())},
+                {"skills_source": None},
+            ):
+                with self.subTest(config=config):
+                    data = {"version": "2.0", "domains": {"probe": config}}
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "skills_source"):
+                        view.load_registry(path)
+
+    def test_registry_rejects_escaping_domains_entries_and_routes(self):
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / view.REGISTRY_NAME
+            for domain, config in (
+                ("../other", {"skills": {}}),
+                ("probe", {"skills": {}, "entry_path": "other/SKILL.md"}),
+                ("probe", {"skills": {}, "routing_source": "probe/../outside.yaml"}),
+                ("probe", {"skills": {}, "routing_source": "probe/..\\outside.yaml"}),
+            ):
+                with self.subTest(domain=domain, config=config):
+                    path.write_text(
+                        json.dumps({"domains": {domain: config}}), encoding="utf-8"
+                    )
+                    with self.assertRaisesRegex(ValueError, "无效"):
+                        view.load_registry(path)
+
+    def test_registry_rejects_links_outside_the_domain(self):
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / view.REGISTRY_NAME
+            path.write_text(
+                '{"domains":{"probe":{"skills_source":"probe/skills.json"}}}',
+                encoding="utf-8",
+            )
+            domain = root / "probe"
+            domain.mkdir()
+            outside = root / "other.json"
+            outside.write_text("{}", encoding="utf-8")
+            catalog = domain / "skills.json"
+            try:
+                catalog.symlink_to(outside)
+            except OSError as error:
+                self.skipTest(f"无法创建测试用符号链接：{error}")
+            with self.assertRaisesRegex(ValueError, "链接路径越界"):
+                view.load_registry(path)
+            catalog.unlink()
+            catalog.write_text('{"leaf":{"aliases":["a"]}}', encoding="utf-8")
+            (domain / "leaf").mkdir()
+            (domain / "leaf/SKILL.md").symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "链接路径越界"):
+                view.load_registry(path)
+
+    def test_layered_registry_reports_missing_and_invalid_catalogs(self):
+        view = load_registry_view()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / view.REGISTRY_NAME
+            path.write_text(
+                '{"domains":{"probe":{"skills_source":"probe/skills.json"}}}',
+                encoding="utf-8",
+            )
+            (root / "probe").mkdir()
+            for content in (
+                None,
+                "{",
+                "[]",
+                '{"../escape":{"aliases":["a"]}}',
+                '{"leaf":{"aliases":"a"}}',
+                '{"leaf":{"aliases":[" "]}}',
+            ):
+                with self.subTest(content=content):
+                    if content is not None:
+                        (root / "probe/skills.json").write_text(
+                            content, encoding="utf-8"
+                        )
+                    with self.assertRaisesRegex(ValueError, "probe.*skills.json"):
+                        view.load_registry(path)
 
     def test_registry_view_check_fails_closed_on_a_broken_registry(self) -> None:
         view = load_registry_view()
@@ -750,7 +880,10 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
             for leaf, body in (config.get("skills") or {}).items():
                 with self.subTest(domain=domain, skill=leaf):
                     self.assertEqual(set(body), {"aliases"})
-        self.assertNotIn("skill_name", ROOT_MAPPING_DATA["domains"]["method-router"]["skills"]["scqa"])
+        self.assertNotIn(
+            "skill_name",
+            ROOT_MAPPING_DATA["domains"]["method-router"]["skills"]["scqa"],
+        )
 
     def test_root_registry_declares_domain_boundary(self) -> None:
         """每个领域都要有一句职责边界，消解 management 与 method-router 这类相邻域歧义。"""

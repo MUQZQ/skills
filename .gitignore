@@ -15,3 +15,9 @@ independent-tools/branch-manager/tools/pr-watch.token
 .skill-evals/hifi-prototype-implementation-workspace/
 .skill-evals/skill-routing-workspace/
 .skill-evals/disk-space-manager-workspace/
+.skill-evals/skill-indexer-workspace/
+*.db
+!/indexes/skills.db
+*.db-journal
+*.db-shm
+*.db-wal

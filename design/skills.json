@@ -1,0 +1,38 @@
+{
+  "drawio-skill": {
+    "aliases": [
+      "流程图",
+      "架构图",
+      "Draw.io",
+      "UML"
+    ]
+  },
+  "frontend-design": {
+    "aliases": [
+      "前端视觉",
+      "UI 设计",
+      "视觉设计"
+    ]
+  },
+  "hifi-prototype-authoring": {
+    "aliases": [
+      "产出",
+      "完善",
+      "用户要求出高保真"
+    ]
+  },
+  "hifi-prototype-implementation": {
+    "aliases": [
+      "依据已确认的",
+      "高保真原型",
+      "节点或设计图实现前端"
+    ]
+  },
+  "ui-ux-pro-max": {
+    "aliases": [
+      "UI/UX",
+      "设计系统",
+      "视觉规范"
+    ]
+  }
+}

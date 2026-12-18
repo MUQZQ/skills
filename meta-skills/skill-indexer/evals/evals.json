@@ -1,0 +1,17 @@
+{
+  "skill_name": "skill-indexer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "检查便携库的向量覆盖率和完整性，不能改库。",
+      "expected_output": "报告总数、向量数、待补和过期状态，校验前后文件一致。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "这台机器没有模型，验证导出的索引还能找到增量向量化工具。",
+      "expected_output": "离线模式检索命中 skill-indexer，核对全文检索与预计算关联阶段。",
+      "files": []
+    }
+  ]
+}

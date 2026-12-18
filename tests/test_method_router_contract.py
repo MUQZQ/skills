@@ -3,16 +3,23 @@
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "meta-skills/skill-registry/scripts"))
+try:
+    from registry_view import load_registry
+finally:
+    sys.path.pop(0)
+
 MAPPING_PATH = ROOT / "method-router" / "references" / "method-mapping.yaml"
 METHOD_PATH = ROOT / "method-router" / "SKILL.md"
 README_PATH = ROOT / "README.md"
 DIAGRAM_PATH = ROOT / "skill-domain-architecture.drawio"
 SOURCE_BASIS_PATH = ROOT / "method-router" / "references" / "munger-source-basis.md"
-REGISTRY = json.loads((ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8"))
+REGISTRY = load_registry(ROOT / "skill-domain-mapping.yaml")
 SKILL_COUNT = sum(len(config["skills"]) for config in REGISTRY["domains"].values())
 METHOD_SKILL_COUNT = len(REGISTRY["domains"]["method-router"]["skills"])
 LEAF_SKILLS = (
@@ -350,12 +357,7 @@ class MethodRouterContractTest(unittest.TestCase):
                 self.assertNotIn("补充", rationale)
 
     def test_registry_and_route_references_match_the_root_authority(self) -> None:
-        root_mapping = json.loads(
-            (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
-        registered = set(
-            root_mapping["domains"]["method-router"]["skills"]
-        )
+        registered = set(REGISTRY["domains"]["method-router"]["skills"])
         registry_text = self.mapping.split("\nskill_registry:\n", 1)[1].split(
             "\ncomposition_rules:\n", 1
         )[0]
@@ -369,10 +371,7 @@ class MethodRouterContractTest(unittest.TestCase):
     def test_eight_leaf_skills_are_registered_with_physical_paths_and_decide_category(
         self,
     ) -> None:
-        root_mapping = json.loads(
-            (ROOT / "skill-domain-mapping.yaml").read_text(encoding="utf-8")
-        )
-        skills = root_mapping["domains"]["method-router"]["skills"]
+        skills = REGISTRY["domains"]["method-router"]["skills"]
         self.assertEqual(
             set(LEAF_NAMES), {name for name in skills if name in LEAF_NAMES}
         )

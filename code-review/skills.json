@@ -1,0 +1,78 @@
+{
+  "code-smells": {
+    "aliases": [
+      "代码坏味道检查",
+      "长函数",
+      "重复代码"
+    ]
+  },
+  "lang-go": {
+    "aliases": [
+      "编码规范",
+      "命名",
+      "错误处理"
+    ]
+  },
+  "lang-js": {
+    "aliases": [
+      "编码规范",
+      "命名",
+      "模块化"
+    ]
+  },
+  "lang-python": {
+    "aliases": [
+      "编码规范",
+      "命名",
+      "错误处理"
+    ]
+  },
+  "lang-react": {
+    "aliases": [
+      "前端编码规范",
+      "组件",
+      "状态管理"
+    ]
+  },
+  "lang-ts": {
+    "aliases": [
+      "编码规范",
+      "类型定义",
+      "泛型"
+    ]
+  },
+  "openspec-docs": {
+    "aliases": [
+      "文档审查规则",
+      "审查标准"
+    ]
+  },
+  "permissions-review": {
+    "aliases": [
+      "权限审查规则",
+      "角色定义",
+      "访问控制"
+    ]
+  },
+  "security-review": {
+    "aliases": [
+      "安全审查规则",
+      "密钥管理",
+      "输入验证"
+    ]
+  },
+  "solid-principles": {
+    "aliases": [
+      "五大原则审查",
+      "单一职责",
+      "开闭"
+    ]
+  },
+  "yaml-format": {
+    "aliases": [
+      "格式检查",
+      "语法正确性",
+      "缩进规范"
+    ]
+  }
+}
