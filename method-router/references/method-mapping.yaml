@@ -1,4 +1,5 @@
-# 方法论路由映射表 v3.13
+# 方法论路由映射表 v3.14
+# v3.14: 修正通用/专项路由平局，未命中先补证重路由，紧急场景仅跳过路由确认
 # v3.13: +dependency-scheduling 依赖与并行调度(manage/parallel_scheduling)，management-collaboration 收窄为分工、委派、时间盒与升级
 # v3.12: +有运行证据的非紧急技术故障诊断
 # v3.11: +验收前置，供通用交付路由和专业实施流程复用
@@ -10,11 +11,11 @@
 # v3.6: +确定性路由契约、显式上下文字段、类型兜底和可审计 rationale
 # v3.5: +Discovery Sprint，覆盖空白任务的联网调研、头脑风暴和首个实验
 # v3.4: +18 新框架（鱼骨图/二阶思考/Impact-Effort/六顶帽/帕累托/SMART/OKR/SBI/JTBD/SCAMPER/情景规划/Kano/SIPOC/费曼/对标/FTA/GTD/双环学习）+ goal/learning 分类
-version: '3.13'
+version: '3.14'
 authority_scope: domain_intent_routing
 source_of_truth: true
 registry_source: ../../skill-domain-mapping.yaml
-last_updated: '2026-12-09'
+last_updated: '2026-12-19'
 route_context:
   fields:
     type: required; classify to one of diagnose/decide/design/improve/risk/report/manage/goal/learning
@@ -32,8 +33,8 @@ resolution:
   preprocess: execute_meta_route_when_cynefin_pre_true
   default_priority: 500
   specificity: number_of_matched_condition_fields
-  tie_breaker: ask_user_with_top_3
-  no_match: type_fallback
+  tie_breaker: inspect_then_reroute_or_ask
+  no_match: inspect_then_reroute_or_ask
   explicit_user_skill: overrides_route_recommendation
 classification:
   diagnose:
@@ -222,29 +223,29 @@ urgency:
     - 宕机
     - 马上
     - 立刻
-    action: skip_confirmation
+    action: skip_route_confirmation
   normal:
     keywords: []
     action: show_route_then_execute_within_authorization
 fallbacks:
   diagnose:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   decide:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   design:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   improve:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   risk:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   report:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   manage:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   goal:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
   learning:
-    action: ask_user_with_top_3
+    action: inspect_then_reroute_or_ask
 routes:
 - type: improve
   priority: 900
@@ -597,6 +598,7 @@ routes:
     mandatory: false
   rationale: 因为需要重建既有架构假设，选择 First Principles 而非沿用历史类比
 - type: improve
+  priority: 400
   condition:
     domain: process
   chain:
@@ -608,6 +610,7 @@ routes:
     mandatory: false
   rationale: 因为目标是持续优化流程，选择 PDCA 而非一次性数据统计
 - type: improve
+  priority: 400
   condition:
     domain: data
   chain:
@@ -619,6 +622,7 @@ routes:
     mandatory: false
   rationale: 因为改进依赖可测数据与稳定过程，选择 DMAIC 而非经验型 PDCA 起步
 - type: risk
+  priority: 400
   condition:
     scope: code_change
   chain:
@@ -630,6 +634,7 @@ routes:
     mandatory: true
   rationale: 因为代码变更尚未发生且需提前暴露失败，选择 Pre-mortem 而非事后根因分析
 - type: risk
+  priority: 400
   condition:
     scope: systematic
   chain:
@@ -710,6 +715,7 @@ routes:
     mandatory: true
   rationale: 因为需要让讨论视角有序切换，选择 Six Hats 而非职责与排期管理
 - type: improve
+  priority: 600
   condition:
     sub_type: focus
   chain:
@@ -783,6 +789,7 @@ routes:
     mandatory: true
   rationale: 因为需要区分基本型期望型与惊喜型需求，选择 Kano 而非直接做优先级打分
 - type: risk
+  priority: 600
   condition:
     sub_type: long_term
   chain:
@@ -791,6 +798,7 @@ routes:
     mandatory: true
   rationale: 因为风险来自长期关键变量的不确定组合，选择 Scenario Planning 而非单一路径预测
 - type: risk
+  priority: 600
   condition:
     sub_type: top_down
   chain:
@@ -799,6 +807,7 @@ routes:
     mandatory: true
   rationale: 因为要从顶事件向下定位失效组合，选择 FTA 而非先做全流程 FMEA
 - type: improve
+  priority: 600
   condition:
     sub_type: process_define
   chain:
@@ -810,6 +819,7 @@ routes:
     mandatory: false
   rationale: 因为流程边界与上下游尚未定义，选择 SIPOC 后接 PDCA 而非直接进入改进循环
 - type: improve
+  priority: 600
   condition:
     sub_type: compare
   chain:

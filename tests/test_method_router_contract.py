@@ -72,6 +72,7 @@ def _parse_routes(text: str) -> list[dict]:
                 "type": _scalar(line.split(":", 1)[1]),
                 "condition": {},
                 "chain": [],
+                "steps": [],
             }
             section = ""
         elif current is None:
@@ -89,6 +90,14 @@ def _parse_routes(text: str) -> list[dict]:
             current["condition"][key] = _scalar(value)
         elif section == "chain" and line.startswith("  - skill_name: "):
             current["chain"].append(_scalar(line.split(":", 1)[1]))
+            current["steps"].append({"skill_name": current["chain"][-1]})
+        elif (
+            section == "chain"
+            and current["steps"]
+            and re.match(r"^    (order|mandatory): ", line)
+        ):
+            key, value = line.strip().split(":", 1)
+            current["steps"][-1][key] = _scalar(value)
         elif line.startswith("  rationale: "):
             current["rationale"] = _scalar(line.split(":", 1)[1])
             section = ""
@@ -107,13 +116,19 @@ def _resolve(routes: list[dict], context: dict, default_priority: int) -> dict:
             candidates.append(route)
     if not candidates:
         raise LookupError(context)
-    return max(
-        candidates,
-        key=lambda route: (
-            route.get("priority", default_priority),
-            len(route["condition"]),
-        ),
+    best_score = max(
+        (route.get("priority", default_priority), len(route["condition"]))
+        for route in candidates
     )
+    winners = [
+        route
+        for route in candidates
+        if (route.get("priority", default_priority), len(route["condition"]))
+        == best_score
+    ]
+    if len(winners) != 1:
+        raise LookupError(context)
+    return winners[0]
 
 
 class MethodRouterContractTest(unittest.TestCase):
@@ -143,8 +158,8 @@ class MethodRouterContractTest(unittest.TestCase):
         self.assertIn(
             "preprocess: execute_meta_route_when_cynefin_pre_true", self.mapping
         )
-        self.assertIn("tie_breaker: ask_user_with_top_3", self.mapping)
-        self.assertIn("no_match: type_fallback", self.mapping)
+        self.assertIn("tie_breaker: inspect_then_reroute_or_ask", self.mapping)
+        self.assertIn("no_match: inspect_then_reroute_or_ask", self.mapping)
 
     def test_acceptance_upfront_routes_across_delivery_domains(self) -> None:
         for domain in ("general", "data", "process", "code"):
@@ -347,6 +362,154 @@ class MethodRouterContractTest(unittest.TestCase):
             with self.subTest(overrides=overrides), self.assertRaises(LookupError):
                 _resolve(self.routes, technical_fault | overrides, 500)
 
+    def test_chain_orders_are_unique_contiguous_and_preserve_mandatory(
+        self,
+    ) -> None:
+        for route in self.routes:
+            with self.subTest(route=route):
+                expected_start = 0 if route["type"] == "meta" else 1
+                self.assertEqual(
+                    list(range(expected_start, expected_start + len(route["steps"]))),
+                    [step["order"] for step in route["steps"]],
+                )
+                self.assertEqual(
+                    route["chain"],
+                    [step["skill_name"] for step in route["steps"]],
+                )
+                self.assertTrue(
+                    all(type(step["mandatory"]) is bool for step in route["steps"])
+                )
+
+    def test_generic_routes_do_not_tie_with_specialist_routes(self) -> None:
+        scenarios = (
+            (
+                "improve",
+                {"domain": "process", "sub_type": "focus"},
+                "pareto",
+            ),
+            ("improve", {"domain": "data", "sub_type": "focus"}, "pareto"),
+            (
+                "improve",
+                {"domain": "process", "sub_type": "process_define"},
+                "sipoc",
+            ),
+            (
+                "improve",
+                {"domain": "data", "sub_type": "process_define"},
+                "sipoc",
+            ),
+            (
+                "improve",
+                {"domain": "process", "sub_type": "compare"},
+                "benchmarking",
+            ),
+            ("improve", {"domain": "data", "sub_type": "compare"}, "benchmarking"),
+            (
+                "risk",
+                {"scope": "code_change", "sub_type": "long_term"},
+                "scenario-planning",
+            ),
+            (
+                "risk",
+                {"scope": "systematic", "sub_type": "long_term"},
+                "scenario-planning",
+            ),
+            (
+                "risk",
+                {"scope": "code_change", "sub_type": "top_down"},
+                "fta",
+            ),
+            (
+                "risk",
+                {"scope": "systematic", "sub_type": "top_down"},
+                "fta",
+            ),
+        )
+        for route_type, conditions, expected in scenarios:
+            with self.subTest(context={"type": route_type, **conditions}):
+                route = _resolve(self.routes, {"type": route_type, **conditions}, 500)
+                self.assertEqual(expected, route["chain"][0])
+                self.assertEqual(600, route["priority"])
+        generic = {
+            (route["type"], key, value)
+            for route in self.routes
+            if route.get("priority") == 400
+            for key, value in route["condition"].items()
+        }
+        self.assertEqual(
+            {
+                ("improve", "domain", "process"),
+                ("improve", "domain", "data"),
+                ("risk", "scope", "code_change"),
+                ("risk", "scope", "systematic"),
+            },
+            generic,
+        )
+
+    def test_management_collaboration_mandatory_steps(self) -> None:
+        scenarios = (
+            ("time_management", ["management-collaboration"]),
+            ("escalation", ["management-collaboration", "ooda-loop"]),
+        )
+        for sub_type, expected in scenarios:
+            with self.subTest(sub_type=sub_type):
+                route = _resolve(
+                    self.routes, {"type": "manage", "sub_type": sub_type}, 500
+                )
+                mandatory = [
+                    step["skill_name"] for step in route["steps"] if step["mandatory"]
+                ]
+                self.assertEqual(expected, mandatory)
+
+    def test_still_tied_routes_reject_silent_choice_and_order_independence(
+        self,
+    ) -> None:
+        tied_routes = [
+            {
+                "type": "diagnose",
+                "condition": {"has_data": False},
+                "chain": ["5whys"],
+                "steps": [],
+            },
+            {
+                "type": "diagnose",
+                "condition": {"domain": "data"},
+                "chain": ["deep-analysis"],
+                "steps": [],
+            },
+        ]
+        context = {
+            "type": "diagnose",
+            "has_data": False,
+            "domain": "data",
+        }
+        # 两条测试链同优先级、同特异度，排列顺序不能决定结果。
+        for order, routes in (
+            ("forward", tied_routes),
+            ("reverse", list(reversed(tied_routes))),
+        ):
+            with self.subTest(order=order), self.assertRaises(LookupError):
+                _resolve(routes, context, 500)
+        unique = {"type": "diagnose", "urgency": "critical"}
+        for order, routes in (
+            ("forward", self.routes),
+            ("reverse", list(reversed(self.routes))),
+        ):
+            with self.subTest(order=order):
+                self.assertEqual(
+                    ["ooda-loop", "scqa"],
+                    _resolve(routes, unique, 500)["chain"],
+                )
+
+    def test_fallback_actions_inspect_evidence_before_asking(self) -> None:
+        fallback_text = self.mapping.split("\nfallbacks:\n", 1)[1].split(
+            "\nroutes:\n", 1
+        )[0]
+        self.assertEqual(9, fallback_text.count("action: inspect_then_reroute_or_ask"))
+        self.assertNotIn("ask_user_with_top_3", self.mapping)
+        self.assertIn("action: skip_route_confirmation", self.mapping)
+        self.assertNotIn("action: skip_confirmation", self.mapping)
+
     def test_each_route_explains_choice_and_rejected_alternative(self) -> None:
         self.assertGreaterEqual(len(self.routes), 40)
         for route in self.routes:
@@ -447,8 +610,8 @@ class MethodRouterContractTest(unittest.TestCase):
     def test_eight_leaf_routes_are_narrow_unique_and_learning_does_not_hit(
         self,
     ) -> None:
-        self.assertIn("version: '3.13'", self.mapping)
-        self.assertIn("last_updated: '2026-12-09'", self.mapping)
+        self.assertIn("version: '3.14'", self.mapping)
+        self.assertIn("last_updated: '2026-12-19'", self.mapping)
         decide_block = self.mapping.split("\n  decide:\n", 1)[1].split(
             "\n  design:\n", 1
         )[0]
@@ -538,12 +701,12 @@ class MethodRouterContractTest(unittest.TestCase):
         self.assertNotIn("最终报告无论入口统一使用 SCQA 模板", self.method)
         self.assertIn("highest_priority_then_specificity", self.method)
         self.assertIn("同一目的的替代 Skill", self.method)
-        self.assertIn("`has_data=true` 且 `domain=data`", self.method)
-        self.assertIn(
-            "`urgency=normal`、`has_data=true` 且 `scope=technical_fault`",
-            self.method,
-        )
-        self.assertIn("fishbone → 5whys → SCQA", self.method)
+        self.assertNotIn("### 主映射表", self.method)
+        self.assertNotIn("使用内置默认映射表", self.method)
+        self.assertIn("未命中、平局与补证重路由", self.method)
+        self.assertIn("inspect_then_reroute_or_ask", self.mapping)
+        self.assertIn("skip_route_confirmation", self.mapping)
+        self.assertIn("执行、写入、Git 和对外操作仍遵守原授权", self.method)
         self.assertIn("特异度等于匹配的条件字段数量", self.method)
         self.assertNotIn("confidence", self.method)
         self.assertNotIn("置信度", self.method)

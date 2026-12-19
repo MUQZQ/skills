@@ -90,7 +90,7 @@
       "entry_path": "independent-tools/SKILL.md",
       "routing_source": "independent-tools/references/tool-mapping.yaml",
       "skills_source": "independent-tools/skills.json",
-      "boundary": "边界清晰的单用途专业工具；跨域编排走 orchestration，方法论走 method-router"
+      "boundary": "边界清晰的单用途专业工具；非编码混合任务由主 Agent 按阶段协调，软件实施与 Git 交付走 orchestration，方法论走 method-router"
     },
     "literary-creation": {
       "display_name": "文学创作",

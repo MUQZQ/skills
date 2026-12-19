@@ -2,11 +2,11 @@
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "meta-skills/skill-registry/scripts"
@@ -28,6 +28,26 @@ class SearchTests(unittest.TestCase):
         self.assertIn(
             "meta-skills/agents-sync", search.search("同步skills", True)["candidates"]
         )
+
+    def test_design_mapping_keywords_are_discoverable_locally(self):
+        scenarios = (
+            ("交互规范", "design/ui-ux-pro-max"),
+            ("实现页面", "design/frontend-design"),
+            ("生成可审看原型", "design/hifi-prototype-authoring"),
+            ("UI 复刻", "design/hifi-prototype-implementation"),
+            ("产品宣传短片", "design/motion-showreel"),
+        )
+        for query, expected in scenarios:
+            with (
+                self.subTest(query=query),
+                patch.object(search, "request_model") as request,
+            ):
+                result = search.search(
+                    query, offline=True, db=self.folder / "missing.db"
+                )
+                self.assertEqual(["local"], result["stages"])
+                self.assertEqual(expected, result["candidates"][0])
+                request.assert_not_called()
 
     def test_bad_database_falls_back_without_network(self):
         with patch.object(search, "request_model") as request:
