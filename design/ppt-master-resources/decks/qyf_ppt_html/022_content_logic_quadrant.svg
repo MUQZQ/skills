@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="ggrad1" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#FFFFFF" />
+<stop offset="0" stop-color="#CCCCCC" />
+</linearGradient>
+<linearGradient id="ggrad2" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#FFFFFF" />
+<stop offset="0" stop-color="#CCCCCC" />
+</linearGradient>
+<filter id="fx1" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#356CFF" flood-opacity="0.3" />
+</filter>
+<filter id="fx2" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#356CFF" flood-opacity="0.3" />
+</filter>
+<filter id="fx3" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx4" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx5" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx6" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx7" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx8" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx9" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<filter id="fx10" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+</defs>
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">逻辑图</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-4" data-name="空心弧 3" transform="rotate(270 528.94 374.24) translate(528.94 374.24) scale(-1 1) translate(-528.94 -374.24)">
+<rect x="247.64" y="99.51" width="562.6" height="549.47" fill="url(#ggrad1)" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-5" data-name="空心弧 4" transform="rotate(90 751.27 374.24)">
+<rect x="469.97" y="99.51" width="562.6" height="549.47" fill="url(#ggrad2)" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-6" data-name="椭圆 5">
+<ellipse cx="536.47" cy="374.27" rx="121.7" ry="121.7" fill="#C00000" fill-opacity="0.86" stroke-width="1" stroke="none" filter="url(#fx1)" />
+</g>
+<g id="shape-7" data-name="矩形 6">
+<rect x="458.3" y="380.17" width="156.33" height="57.07" fill="none" stroke="none" stroke-width="1" />
+<text x="536.47" y="415.37" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="26.67" font-weight="bold">业务视角</tspan>
+</text>
+</g>
+<g id="shape-8" data-name="图片 12">
+<image href="image289.png" x="503.84" y="314.84" width="65.33" height="65.33" preserveAspectRatio="none" />
+</g>
+<g id="shape-9" data-name="椭圆 8">
+<ellipse cx="738.8" cy="374.27" rx="121.7" ry="121.7" fill="#C00000" fill-opacity="0.85" stroke-width="1" stroke="none" filter="url(#fx2)" />
+</g>
+<g id="shape-10" data-name="矩形 9">
+<rect x="661.7" y="380.17" width="156.33" height="57.07" fill="none" stroke="none" stroke-width="1" />
+<text x="739.87" y="415.37" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="26.67" font-weight="bold">技术视角</tspan>
+</text>
+</g>
+<g id="shape-11" data-name="图片 21">
+<image href="image289.png" x="707.24" y="314.84" width="65.33" height="65.33" preserveAspectRatio="none" />
+</g>
+<g id="shape-12" data-name="椭圆 11">
+<ellipse cx="271.24" cy="311.24" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx3)" />
+<text x="271.24" y="306.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">目标</tspan>
+</text>
+<text x="271.24" y="327.11" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">价值</tspan>
+</text>
+</g>
+<g id="shape-13" data-name="椭圆 12">
+<ellipse cx="271.24" cy="428.44" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx4)" />
+<text x="271.24" y="423.77" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">能力</tspan>
+</text>
+<text x="271.24" y="444.31" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">支撑</tspan>
+</text>
+</g>
+<g id="shape-14" data-name="椭圆 13">
+<ellipse cx="323.5" cy="532.71" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx5)" />
+<text x="323.5" y="528.04" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">流程</tspan>
+</text>
+<text x="323.5" y="548.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">协同</tspan>
+</text>
+</g>
+<g id="shape-15" data-name="椭圆 14" transform="translate(953.37 206.64) scale(-1 1) translate(-953.37 -206.64)">
+<ellipse cx="953.37" cy="206.64" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx6)" />
+<text x="953.37" y="201.97" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(953.37 206.64) scale(-1 1) translate(-953.37 -206.64)">
+<tspan fill="#000000" font-size="18.67">数据</tspan>
+</text>
+<text x="953.37" y="222.51" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(953.37 206.64) scale(-1 1) translate(-953.37 -206.64)">
+<tspan fill="#000000" font-size="18.67">资产</tspan>
+</text>
+</g>
+<g id="shape-16" data-name="椭圆 15" transform="translate(1005.64 311.24) scale(-1 1) translate(-1005.64 -311.24)">
+<ellipse cx="1005.64" cy="311.24" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx7)" />
+<text x="1005.64" y="306.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(1005.64 311.24) scale(-1 1) translate(-1005.64 -311.24)">
+<tspan fill="#000000" font-size="18.67">组织</tspan>
+</text>
+<text x="1005.64" y="327.11" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(1005.64 311.24) scale(-1 1) translate(-1005.64 -311.24)">
+<tspan fill="#000000" font-size="18.67">责任</tspan>
+</text>
+</g>
+<g id="shape-17" data-name="椭圆 16" transform="translate(1005.64 428.44) scale(-1 1) translate(-1005.64 -428.44)">
+<ellipse cx="1005.64" cy="428.44" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx8)" />
+<text x="1005.64" y="423.77" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(1005.64 428.44) scale(-1 1) translate(-1005.64 -428.44)">
+<tspan fill="#000000" font-size="18.67">系统</tspan>
+</text>
+<text x="1005.64" y="444.31" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(1005.64 428.44) scale(-1 1) translate(-1005.64 -428.44)">
+<tspan fill="#000000" font-size="18.67">平台</tspan>
+</text>
+</g>
+<g id="shape-18" data-name="椭圆 17" transform="translate(953.37 532.71) scale(-1 1) translate(-953.37 -532.71)">
+<ellipse cx="953.37" cy="532.71" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx9)" />
+<text x="953.37" y="528.04" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(953.37 532.71) scale(-1 1) translate(-953.37 -532.71)">
+<tspan fill="#000000" font-size="18.67">运营</tspan>
+</text>
+<text x="953.37" y="548.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" transform="translate(953.37 532.71) scale(-1 1) translate(-953.37 -532.71)">
+<tspan fill="#000000" font-size="18.67">指标</tspan>
+</text>
+</g>
+<g id="shape-19" data-name="椭圆 18">
+<ellipse cx="323.5" cy="206.64" rx="48.27" ry="48.27" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx10)" />
+<text x="323.5" y="201.97" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">治理</tspan>
+</text>
+<text x="323.5" y="222.51" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">制度</tspan>
+</text>
+</g>
+</svg>

@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">表格样式2</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-3" data-name="文本占位符 2" data-ph-type="body">
+<rect x="17.2" y="63" width="1231.73" height="68" fill="none" />
+<text x="25.20" y="104.00" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A">
+<tspan fill="#44546A" font-size="20">年度指标对比</tspan>
+</text>
+</g>
+<g id="shape-5" data-name="文本框 4">
+<rect x="851.4" y="217.07" width="357.93" height="434.33" rx="6.61" ry="6.61" fill="#F2F2F2" fill-opacity="0.65" />
+</g>
+<g id="shape-6" data-name="矩形: 圆角 23">
+<rect x="69.33" y="155.07" width="134.53" height="51.53" rx="8.59" ry="8.59" fill="#C00000" stroke-width="0.333" stroke="none" />
+<text x="78.93" y="186.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="21.33" font-weight="bold">效率</tspan>
+</text>
+</g>
+<g id="shape-7" data-name="矩形: 圆角 24">
+<rect x="254.2" y="155.07" width="222.93" height="51.53" rx="8.59" ry="8.59" fill="#F2F2F2" stroke-width="0.333" stroke="none" />
+<text x="263.8" y="186.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#262626" font-weight="bold">
+<tspan fill="#262626" font-size="21.33" font-weight="bold">质量</tspan>
+</text>
+</g>
+<g id="shape-41" data-name="矩形: 圆角 25">
+<rect x="526.47" y="155.07" width="275.53" height="51.53" rx="8.59" ry="8.59" fill="#F2F2F2" stroke-width="0.333" stroke="none" />
+<text x="536.07" y="186.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#262626" font-weight="bold">
+<tspan fill="#262626" font-size="21.33" font-weight="bold">体验</tspan>
+</text>
+</g>
+<g id="shape-45" data-name="文本框 44">
+<rect x="69.33" y="228.73" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="249.4" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2021</tspan>
+</text>
+</g>
+<g id="shape-46" data-name="文本框 45">
+<rect x="254.27" y="228.73" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="249.4" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">目标值</tspan>
+</text>
+</g>
+<g id="shape-47" data-name="文本框 46">
+<rect x="527.47" y="228.73" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="249.4" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">完成值</tspan>
+</text>
+</g>
+<g id="shape-48" data-name="文本框 47">
+<rect x="69.33" y="280.93" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="301.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2021</tspan>
+</text>
+</g>
+<g id="shape-49" data-name="文本框 48">
+<rect x="254.27" y="280.93" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="301.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">提升率</tspan>
+</text>
+</g>
+<g id="shape-50" data-name="文本框 49">
+<rect x="527.47" y="280.93" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="301.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">备注</tspan>
+</text>
+</g>
+<g id="shape-51" data-name="文本框 50">
+<rect x="69.33" y="333.13" width="1140" height="32.2" fill="#FBE5D6" fill-opacity="0.3" />
+<text x="78.93" y="353.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2021</tspan>
+</text>
+</g>
+<g id="shape-52" data-name="文本框 51">
+<rect x="254.27" y="333.13" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="353.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">达成</tspan>
+</text>
+</g>
+<g id="shape-53" data-name="文本框 52">
+<rect x="527.47" y="333.13" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="353.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">优化</tspan>
+</text>
+</g>
+<g id="shape-54" data-name="文本框 53">
+<rect x="69.33" y="385.33" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="406" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2021</tspan>
+</text>
+</g>
+<g id="shape-55" data-name="文本框 54">
+<rect x="254.27" y="385.33" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="406" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">跟踪</tspan>
+</text>
+</g>
+<g id="shape-56" data-name="文本框 55">
+<rect x="527.47" y="385.33" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="406" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">复盘</tspan>
+</text>
+</g>
+<g id="shape-57" data-name="文本框 56">
+<rect x="69.33" y="437.6" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="458.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2020</tspan>
+</text>
+</g>
+<g id="shape-58" data-name="文本框 57">
+<rect x="254.27" y="437.6" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="458.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">目标值</tspan>
+</text>
+</g>
+<g id="shape-59" data-name="文本框 58">
+<rect x="527.47" y="437.6" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="458.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">完成值</tspan>
+</text>
+</g>
+<g id="shape-60" data-name="文本框 59">
+<rect x="69.33" y="489.8" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="510.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2020</tspan>
+</text>
+</g>
+<g id="shape-61" data-name="文本框 60">
+<rect x="254.27" y="489.8" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="510.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">提升率</tspan>
+</text>
+</g>
+<g id="shape-62" data-name="文本框 61">
+<rect x="527.47" y="489.8" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="510.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">备注</tspan>
+</text>
+</g>
+<g id="shape-63" data-name="文本框 62">
+<rect x="69.33" y="542" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="562.67" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2020</tspan>
+</text>
+</g>
+<g id="shape-64" data-name="文本框 63">
+<rect x="254.27" y="542" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="562.67" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">达成</tspan>
+</text>
+</g>
+<g id="shape-65" data-name="文本框 64">
+<rect x="527.47" y="542" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="562.67" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">优化</tspan>
+</text>
+</g>
+<g id="shape-66" data-name="文本框 65">
+<rect x="69.33" y="594.2" width="134.53" height="31.87" fill="none" />
+<text x="78.93" y="614.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">2020</tspan>
+</text>
+</g>
+<g id="shape-67" data-name="文本框 66">
+<rect x="254.27" y="594.2" width="222.87" height="31.87" fill="none" />
+<text x="263.87" y="614.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">跟踪</tspan>
+</text>
+</g>
+<g id="shape-68" data-name="文本框 67">
+<rect x="527.47" y="594.2" width="274.33" height="31.87" fill="none" />
+<text x="537.07" y="614.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">复盘</tspan>
+</text>
+</g>
+<g id="shape-72" data-name="文本框 71">
+<rect x="851.07" y="280.93" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="301.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">同比提升明显</tspan>
+</text>
+</g>
+<g id="shape-73" data-name="文本框 72">
+<rect x="851.07" y="228.73" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="249.4" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">流程稳定运行</tspan>
+</text>
+</g>
+<g id="shape-77" data-name="文本框 76">
+<rect x="851.07" y="333.13" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="353.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">用户反馈良好</tspan>
+</text>
+</g>
+<g id="shape-78" data-name="文本框 77">
+<rect x="851.07" y="385.33" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="406" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">成本控制达标</tspan>
+</text>
+</g>
+<g id="shape-79" data-name="文本框 78">
+<rect x="851.07" y="437.6" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="458.27" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">仍需持续优化</tspan>
+</text>
+</g>
+<g id="shape-80" data-name="文本框 79">
+<rect x="851.07" y="489.8" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="510.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">纳入月度复盘</tspan>
+</text>
+</g>
+<g id="shape-81" data-name="文本框 80">
+<rect x="851.07" y="542" width="359.6" height="32.2" fill="none" />
+<text x="860.67" y="562.67" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">完善数据口径</tspan>
+</text>
+</g>
+<g id="shape-82" data-name="文本框 81">
+<rect x="851.07" y="594.2" width="359.6" height="31.87" fill="none" />
+<text x="860.67" y="614.87" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#262626">
+<tspan fill="#262626" font-size="18.67">扩大应用范围</tspan>
+</text>
+</g>
+<g id="shape-74" data-name="矩形: 圆角 54">
+<rect x="851.4" y="155.07" width="357.93" height="51.53" rx="8.59" ry="8.59" fill="#C00000" stroke-width="0.333" stroke="none" />
+<text x="861" y="186.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="21.33" font-weight="bold">成本</tspan>
+</text>
+</g>
+<g id="shape-84" data-name="直接连接符 83" transform="translate(639.38 365.33) scale(1 -1) translate(-639.38 -365.33)">
+<line x1="69.43" y1="365.33" x2="1209.33" y2="365.33" stroke-width="0.667" stroke="#C00000" fill="#5B9BD5" />
+</g>
+</svg>

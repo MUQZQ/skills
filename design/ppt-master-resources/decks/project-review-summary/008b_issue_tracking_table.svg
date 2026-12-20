@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.75" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">问题跟踪表</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="page-subtitle">
+<text x="25.2" y="104" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A">
+<tspan>适用于项目复盘、问题归因、整改动作和闭环状态；导出时可转换为 PowerPoint 原生表格</tspan>
+</text>
+</g>
+<g id="project-review-native-table" data-pptx-native="table">
+<metadata data-pptx-native="table">
+{
+  "name": "project-review-native-table",
+  "x": 70,
+  "y": 155,
+  "width": 1140,
+  "height": 405,
+  "strict_grid": true,
+  "column_widths": [
+    230,
+    170,
+    170,
+    170,
+    220,
+    180
+  ],
+  "row_heights": [
+    48,
+    58,
+    58,
+    58,
+    58,
+    58,
+    67
+  ],
+  "style": {
+    "font_family": "Microsoft YaHei",
+    "font_size": 15,
+    "header_font_size": 15,
+    "header_fill": "#D9D9D9",
+    "header_text": "#000000",
+    "body_fill": "#FFFFFF",
+    "body_text": "#000000",
+    "band_fill": "#F7F7F7",
+    "border_color": "#B2B2B2",
+    "border_width": 1,
+    "padding": {
+      "left": 12,
+      "right": 12,
+      "top": 4,
+      "bottom": 4
+    },
+    "valign": "middle"
+  },
+  "columns": [
+    {
+      "text": "问题项",
+      "bold": true
+    },
+    {
+      "text": "影响范围",
+      "bold": true,
+      "align": "r"
+    },
+    {
+      "text": "目标闭环",
+      "bold": true,
+      "align": "r"
+    },
+    {
+      "text": "剩余差距",
+      "bold": true,
+      "align": "r"
+    },
+    {
+      "text": "责任人",
+      "bold": true
+    },
+    {
+      "text": "状态",
+      "bold": true,
+      "align": "ctr"
+    }
+  ],
+  "rows": [
+    [
+      {
+        "text": "需求冻结滞后"
+      },
+      {
+        "text": "2 个模块",
+        "align": "r"
+      },
+      {
+        "text": "本周确认",
+        "align": "r"
+      },
+      {
+        "text": "待决策",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true
+      },
+      {
+        "text": "产品经理"
+      },
+      {
+        "text": "推进中",
+        "align": "ctr",
+        "fill": "#E2F0D9",
+        "color": "#548235",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "联调环境不稳"
+      },
+      {
+        "text": "测试阶段",
+        "align": "r"
+      },
+      {
+        "text": "稳定运行",
+        "align": "r"
+      },
+      {
+        "text": "2 个缺陷",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true
+      },
+      {
+        "text": "研发负责人"
+      },
+      {
+        "text": "需关注",
+        "align": "ctr",
+        "fill": "#FCE4D6",
+        "color": "#C00000",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "上线窗口冲突"
+      },
+      {
+        "text": "发布计划",
+        "align": "r"
+      },
+      {
+        "text": "窗口锁定",
+        "align": "r"
+      },
+      {
+        "text": "待协调",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true
+      },
+      {
+        "text": "项目经理"
+      },
+      {
+        "text": "推进中",
+        "align": "ctr",
+        "fill": "#FFF2CC",
+        "color": "#7F6000",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "验收口径分歧"
+      },
+      {
+        "text": "客户验收",
+        "align": "r"
+      },
+      {
+        "text": "标准一致",
+        "align": "r"
+      },
+      {
+        "text": "待评审",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true
+      },
+      {
+        "text": "交付经理"
+      },
+      {
+        "text": "需关注",
+        "align": "ctr",
+        "fill": "#FCE4D6",
+        "color": "#C00000",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "文档沉淀不足"
+      },
+      {
+        "text": "运维交接",
+        "align": "r"
+      },
+      {
+        "text": "资料齐套",
+        "align": "r"
+      },
+      {
+        "text": "3 份缺口",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true
+      },
+      {
+        "text": "实施团队"
+      },
+      {
+        "text": "推进中",
+        "align": "ctr",
+        "fill": "#FFF2CC",
+        "color": "#7F6000",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "整体闭环率",
+        "bold": true,
+        "fill": "#F2F2F2"
+      },
+      {
+        "text": "全项目",
+        "align": "r",
+        "bold": true,
+        "fill": "#F2F2F2"
+      },
+      {
+        "text": "90%",
+        "align": "r",
+        "bold": true,
+        "fill": "#F2F2F2"
+      },
+      {
+        "text": "+16pp",
+        "align": "r",
+        "color": "#C00000",
+        "bold": true,
+        "fill": "#F2F2F2"
+      },
+      {
+        "text": "项目组",
+        "bold": true,
+        "fill": "#F2F2F2"
+      },
+      {
+        "text": "需跟踪",
+        "align": "ctr",
+        "fill": "#F2F2F2",
+        "color": "#C00000",
+        "bold": true
+      }
+    ]
+  ]
+}
+</metadata>
+<rect x="70" y="155" width="1140" height="405" fill="#FFFFFF" stroke="#B2B2B2" stroke-width="1.2" />
+<rect x="70" y="155" width="1140" height="48" fill="#D9D9D9" opacity="0.75" />
+<rect x="70" y="493" width="1140" height="67" fill="#F2F2F2" opacity="0.9" />
+<line x1="70" y1="203" x2="1210" y2="203" stroke="#C00000" stroke-width="2" />
+<line x1="70" y1="261" x2="1210" y2="261" stroke="#B2B2B2" stroke-width="1" />
+<line x1="70" y1="319" x2="1210" y2="319" stroke="#B2B2B2" stroke-width="1" />
+<line x1="70" y1="377" x2="1210" y2="377" stroke="#B2B2B2" stroke-width="1" />
+<line x1="70" y1="435" x2="1210" y2="435" stroke="#B2B2B2" stroke-width="1" />
+<line x1="70" y1="493" x2="1210" y2="493" stroke="#B2B2B2" stroke-width="1" />
+<line x1="300" y1="155" x2="300" y2="560" stroke="#B2B2B2" stroke-width="1" />
+<line x1="470" y1="155" x2="470" y2="560" stroke="#B2B2B2" stroke-width="1" />
+<line x1="640" y1="155" x2="640" y2="560" stroke="#B2B2B2" stroke-width="1" />
+<line x1="810" y1="155" x2="810" y2="560" stroke="#B2B2B2" stroke-width="1" />
+<line x1="1030" y1="155" x2="1030" y2="560" stroke="#B2B2B2" stroke-width="1" />
+<text x="92" y="185" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">问题项</text>
+<text x="448" y="185" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">影响范围</text>
+<text x="618" y="185" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">目标闭环</text>
+<text x="788" y="185" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">剩余差距</text>
+<text x="832" y="185" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">责任人</text>
+<text x="1120" y="185" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">状态</text>
+<text x="92" y="237" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">需求冻结滞后</text>
+<text x="448" y="237" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">2 个模块</text>
+<text x="618" y="237" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">本周确认</text>
+<text x="788" y="237" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000">待决策</text>
+<text x="832" y="237" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">产品经理</text>
+<rect x="1066" y="218" width="108" height="28" rx="0" fill="#FFF2CC" />
+<text x="1120" y="237" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">推进中</text>
+<text x="92" y="295" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">联调环境不稳</text>
+<text x="448" y="295" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">测试阶段</text>
+<text x="618" y="295" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">稳定运行</text>
+<text x="788" y="295" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000">2 个缺陷</text>
+<text x="832" y="295" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">研发负责人</text>
+<rect x="1066" y="276" width="108" height="28" rx="0" fill="#FCE4D6" />
+<text x="1120" y="295" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">需关注</text>
+<text x="92" y="353" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">上线窗口冲突</text>
+<text x="448" y="353" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">发布计划</text>
+<text x="618" y="353" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">窗口锁定</text>
+<text x="788" y="353" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000">待协调</text>
+<text x="832" y="353" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">项目经理</text>
+<rect x="1066" y="334" width="108" height="28" rx="0" fill="#FFF2CC" />
+<text x="1120" y="353" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">推进中</text>
+<text x="92" y="411" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">验收口径分歧</text>
+<text x="448" y="411" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">客户验收</text>
+<text x="618" y="411" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">标准一致</text>
+<text x="788" y="411" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000">待评审</text>
+<text x="832" y="411" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">交付经理</text>
+<rect x="1066" y="392" width="108" height="28" rx="0" fill="#E2F0D9" />
+<text x="1120" y="411" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">需关注</text>
+<text x="92" y="469" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">文档沉淀不足</text>
+<text x="448" y="469" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">运维交接</text>
+<text x="618" y="469" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">资料齐套</text>
+<text x="788" y="469" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000">3 份缺口</text>
+<text x="832" y="469" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">实施团队</text>
+<rect x="1066" y="450" width="108" height="28" rx="0" fill="#FFF2CC" />
+<text x="1120" y="469" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000">推进中</text>
+<text x="92" y="531" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">整体闭环率</text>
+<text x="448" y="531" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">全项目</text>
+<text x="618" y="531" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">90%</text>
+<text x="788" y="531" text-anchor="end" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000" font-weight="bold">+16pp</text>
+<text x="832" y="531" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">项目组</text>
+<text x="1120" y="531" text-anchor="middle" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="15" fill="#C00000" font-weight="bold">需跟踪</text>
+</g>
+<g id="native-table-note">
+<text x="70" y="610" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="14" fill="#A6A6A6">
+<tspan>注：该页包含 data-pptx-native=&quot;table&quot; 元数据，可作为本场景纯文本表格的原生 PPT 表格示范。</tspan>
+</text>
+</g>
+</svg>

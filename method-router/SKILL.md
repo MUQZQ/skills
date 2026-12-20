@@ -35,8 +35,8 @@ description: >
 | 规则 | 内容 | 违反后果 |
 |------|------|:------:|
 | **R0** | 用户显式指定 > 路由推荐。用户说"用 5W2H"则跳过路由器直接执行 | 无视用户意图，信任崩塌 |
-| **R1** | 分类无法确定时必须降级为展示 Top 3 选项让用户选择，禁止猜测 | 方向性错误，分析全链路作废 |
-| **R2** | 紧急场景（线上故障/用户投诉）跳过确认，直接路由到最短路径 | 延误黄金处理时间 |
+| **R1** | 分类无法确定时先在已有授权内补证并重路由；仍影响目标、范围、授权或验收时才展示 Top 3 让用户选择，禁止凭空猜测 | 无谓等待或方向性错误 |
+| **R2** | 紧急场景（线上故障/用户投诉）只跳过路由选择确认，执行、写入、Git 和对外操作仍遵守原授权 | 延误处理或越权行动 |
 | **R3** | 同一目的的替代 Skill 不重复运行；互补 Skill 可以按映射链执行 | 输出冗余，用户困惑 |
 | **R4** | 所有路由决策必须输出 rationale，格式：`因为 {A}，选择 {B} 而非 {C}` | 黑盒决策无法改进 |
 
@@ -45,9 +45,9 @@ description: >
 | Agent 可能产生的想法 | 实际现实 | 违反规则 |
 |---------------------|---------|:------:|
 | "用户说分析一下，5W2H 和 5Whys 都挺合适，两个都跑吧" | 两份重叠报告 > 用户花额外时间判断哪个对 > 效率反而降低 | R3 |
-| "类型证据不足，但我感觉应该是 5W2H" | 缺少可审计证据时直接猜测会让整条分析链偏航 | R1 |
+| "类型证据不足，但我感觉应该是 5W2H" | 不先利用已有证据补证会让分析链偏航；补证后仍有实质歧义也不能猜测 | R1 |
 | "线上故障了，让我先仔细分类再路由" | 每延迟 1 分钟损失成倍放大。直接 OODA，理由事后补充 | R2 |
-| "用户没说是诊断还是决策，我自己判断就行" | "分析一下这个方案"可能是诊断（方案的问题）也可能是决策（A vs B）。语义歧义必须澄清 | R1 |
+| "用户没说是诊断还是决策，我自己判断就行" | "分析一下这个方案"可能是诊断（方案的问题）也可能是决策（A vs B）。先查已有目标与证据，仍影响后续动作才澄清 | R1 |
 | "5W2H 的输出不是 JSON，没法传给 SCQA，跳过衔接吧" | 路由器职责之一就是格式适配。让纯文本可被下游消费 | — |
 
 ---
@@ -63,14 +63,14 @@ Phase 0: 上下文感知 ──▶ 扫描可用 Skill + 项目上下文
     ▼
 Phase 1: 意图分类 ──▶ route_context（type / urgency / domain / has_data / complexity / sub_type / scope / cynefin_pre）
     │
-    ├── type=unknown 或选择平局 ──▶ 降级：展示 Top 3 + 理由 + 等待用户选择
+    ├── type=unknown、未命中或选择平局 ──▶ 先补证并重路由；实质歧义再展示 Top 3
     │
     ├── type 已确定且候选唯一
     │   └──▶
     │       ▼
     │   Phase 2: 方法路由 ──▶ 主 Skill + 辅助 Skill + 执行顺序 + rationale
     │       │
-    │       ├── urgency=critical ──▶ 跳过确认，直接执行
+    │       ├── urgency=critical ──▶ 仅跳过路由确认，仍在原授权内执行
     │       │
     │       └── urgency≠critical
     │           └──▶ 简述路由方案 → 在已有授权内直接执行；实质歧义才澄清
@@ -101,7 +101,7 @@ Phase 1: 意图分类 ──▶ route_context（type / urgency / domain / has_da
 
 1. 从根注册表解析已注册的权威路径，不递归扫描评估快照或副本；可用/缺失清单以 `references/method-mapping.yaml` 的 `skill_registry` 与 routes 引用为唯一事实源，不在此维护副本
 2. 读取 `references/method-mapping.yaml` 获取完整映射规则
-3. 如果映射文件不存在，使用内置默认映射表（Phase 1 中定义）
+3. 如果映射文件不存在，报告仓库规则不完整并停止依赖该映射的路由；不得改用未声明的内置映射或把猜测当作执行链
 
 ### 输出
 
@@ -161,7 +161,7 @@ route_context:
   cynefin_pre: true | false
 ```
 
-推导约定：`type` 由关键词与语义意图确定；`urgency` 命中 critical 关键词才为 `critical`，否则为 `normal`；`domain` 由项目上下文和请求对象确定；`has_data` 仅在出现报告、指标、日志或其他可分析数据时为 `true`，明确没有时为 `false`，其余为 `unknown`；`complexity=high` 仅在多因素交织或因果难以拆分时成立；`sub_type` 与 `scope` 只填写有直接证据的 YAML 条件值；`cynefin_pre=true` 表示先执行 `meta` 预处理链。无法确定 `type` 或多个候选同样成立时，进入 Top 3 降级。
+推导约定：`type` 由关键词与语义意图确定；`urgency` 命中 critical 关键词才为 `critical`，否则为 `normal`；`domain` 由项目上下文和请求对象确定；`has_data` 仅在出现报告、指标、日志或其他可分析数据时为 `true`，明确没有时为 `false`，其余为 `unknown`；`complexity=high` 仅在多因素交织或因果难以拆分时成立；`sub_type` 与 `scope` 只填写有直接证据的 YAML 条件值；`cynefin_pre=true` 表示先执行 `meta` 预处理链。无法确定 `type`、没有路由命中或多个候选在最高优先级且相同特异度下同时成立时，先执行“补证重路由”。只有仍影响目标、范围、授权或验收时，才进入 Top 3 选择。
 
 诊断时按权威映射识别 `scope=technical_fault`。故障时段内可关联的运行日志、状态、时序或对照记录可作为 `has_data=true` 的证据。日志和指标的存在本身不决定问题领域。只有故障现象且未交代证据可用性时，`has_data` 仍为 `unknown`。
 
@@ -171,7 +171,16 @@ route_context:
 
 当目标是制定或调整模型用量、额度或预算策略时，使用 `type=manage`、`sub_type=token_management`。仅统计历史用量、配置指定网关或管理认证令牌时，交给对应专业工具。
 
-### 降级输出格式（type 未确定或选择平局时）
+### 未命中、平局与补证重路由
+
+1. 复用用户原话、当前目标、已有任务记录和本次会话已经授权读取的上下文，确认是否误填 `type`、`domain`、`has_data`、`sub_type` 或 `scope`。只补齐能够从证据确定的条件，不把 `unknown` 强行改成具体值。
+2. 在已有授权内检查相关的项目文件、日志或指标，并对照映射中的排除项和示例。读取操作本身若超出授权，则保留缺口，不自行扩大权限。
+3. 用补充后的 `route_context` 重新执行一次完整路由，并输出新增证据与理由。仍无唯一结果时再展示最多三个有依据的方向，说明各自所需输入和影响；用户无需在证据已经明确时做形式化选择。
+4. 补证不得改变用户目标、制造数据、代替必需输入或把方法分析当成专业执行。候选方法会影响交付范围、写入、Git、外部发送或验收条件且授权不清时，必须先取得对应确认。
+
+选择影响后续动作时，可以沿用下面的格式；只是展示方法备选且不阻塞已授权工作时，无需强制询问。
+
+### 需要用户选择时的输出格式
 
 ```markdown
 🤔 不太确定你的问题属于哪种类型，以下是可能性最高的 3 个方向：
@@ -189,66 +198,9 @@ route_context:
 
 **目的**：根据分类结果，匹配最佳 Skill 和执行顺序。
 
-### 主映射表
+### 执行链权威
 
-| 类型 | 条件 | 实际执行链（按 order） |
-|------|------|------------------------|
-| **meta**（预处理） | `cynefin_pre=true` | Cynefin |
-| **diagnose** | `urgency=normal`、`has_data=true` 且 `scope=technical_fault` | deep-analysis |
-| **diagnose** | `has_data=true` 且 `domain=data` | deep-analysis → SCQA |
-| **diagnose** | `has_data=false` | 5whys → SCQA |
-| **diagnose** | `complexity=high` | MECE → 5whys → SCQA |
-| **diagnose** | `urgency=critical` | OODA Loop → SCQA（可选） |
-| **diagnose** | `sub_type=multi_factor` | fishbone → 5whys → SCQA（前两者必需，SCQA 可选） |
-| **decide** | `sub_type=priority` | Eisenhower Matrix → STAR（可选） |
-| **decide** | `sub_type=priority_quant` | RICE |
-| **decide** | `sub_type=comparison` | Pugh Matrix → ADR（可选） |
-| **decide** | `sub_type=tech_selection` | ADL Matrix → ADR（可选） |
-| **decide** | `sub_type=multidisciplinary_models` | multidisciplinary-models（多元思维模型） |
-| **decide** | `sub_type=mental_model_lattice` | mental-model-lattice（思维模型格栅） |
-| **decide** | `sub_type=inversion_thinking` | inversion-thinking（逆向思考） |
-| **decide** | `sub_type=circle_of_competence` | circle-of-competence（能力圈） |
-| **decide** | `sub_type=margin_of_safety` | margin-of-safety（安全边际） |
-| **decide** | `sub_type=incentive_analysis` | incentive-analysis（激励机制分析） |
-| **decide** | `sub_type=psychological_misjudgment` | psychological-misjudgment（心理误判检查） |
-| **decide** | `sub_type=checklist_patience` | checklist-patience（检查清单与耐心等待） |
-| **decide** | `sub_type=munger_full` | 八个独立叶子 Skill 按顺序组合执行 |
-| **decide** | `sub_type=quick_priority` | Impact/Effort |
-| **decide** | `sub_type=consequence_check` | Second-order → SCQA（可选） |
-| **design** | `scope=blank_slate` | Discovery Sprint |
-| **design** | `scope=new_system` | Design Thinking → ADR（可选） |
-| **design** | `scope=refactor` | First Principles → ADR（可选） |
-| **design** | `scope=user_insight` | JTBD → Design Thinking（可选） |
-| **design** | `scope=enhance_existing` | SCAMPER → Impact/Effort（可选） |
-| **design** | `scope=requirement_classify` | Kano |
-| **improve** | `sub_type=acceptance_upfront` 且 `scope=delivery` | 验收前置 |
-| **improve** | `sub_type=evidence-driven-full-loop` | evidence-driven-dev（实机验收/全面测试/系统审计的完整证据闭环） |
-| **improve** | `domain=process` | PDCA → A3（可选） |
-| **improve** | `domain=data` | DMAIC → A3（可选） |
-| **improve** | `sub_type=focus` | Pareto |
-| **improve** | `sub_type=process_define` | SIPOC → PDCA（可选） |
-| **improve** | `sub_type=compare` | Benchmarking → SMART（可选） |
-| **risk** | `scope=code_change` | Pre-mortem → SCQA |
-| **risk** | `scope=systematic` | FMEA → SCQA |
-| **risk** | `sub_type=long_term` | Scenario Planning |
-| **risk** | `sub_type=top_down` | FTA |
-| **manage** | `sub_type=role_split` / 默认 | Management Collaboration → SCQA（可选） |
-| **manage** | `sub_type=parallel_scheduling` | Management Collaboration → Dependency Scheduling → SCQA（可选） |
-| **manage** | `sub_type=time_management` | Management Collaboration → Eisenhower → SCQA（均可选） |
-| **manage** | `sub_type=escalation` | Management Collaboration → OODA Loop → SCQA（后两者可选） |
-| **manage** | `sub_type=improvement` | Management Collaboration → PDCA → SCQA（前两者必需，SCQA 可选） |
-| **manage** | `sub_type=structured_discussion` | Six Hats |
-| **manage** | `sub_type=personal_tasks` | GTD |
-| **manage** | `sub_type=token_management` | Token 管理 |
-| **report** | `sub_type=retrospective` | STAR → SCQA（可选） |
-| **report** | `sub_type=kpt` | KPT |
-| **report** | `sub_type=feedback` | SBI |
-| **report** | `sub_type=deep_retro` | Double-loop |
-| **report** | 默认 | SCQA |
-| **goal** | `sub_type=goal_setup` | OKR → SMART |
-| **goal** | `sub_type=goal_quality` | SMART |
-| **goal** | `sub_type=goal_backward` | Backward Planning |
-| **learning** | `sub_type=verify_understanding` | Feynman |
+完整分类、条件、优先级、`mandatory` 和执行顺序只在 `references/method-mapping.yaml` 维护。本入口不复制路由表；读取 YAML 后按下述算法解析，再按实际解析链执行。
 
 ### 组合规则
 
@@ -270,8 +222,8 @@ R_J: 空白任务先探索证据、候选和首个实验；问题明确后重新
 1. 若 `cynefin_pre=true`，先执行 `meta` 预处理链，再将域判断结果写回 `route_context`。
 2. 在 `routes` 中筛选 `type` 相同且所有条件都与 `route_context` 明确匹配的候选；`unknown` 不匹配任何具体条件。
 3. 使用 `highest_priority_then_specificity`：先按映射优先级降序，再按条件特异度降序；特异度等于匹配的条件字段数量，空条件最低。优先级和 fallback 以 YAML 为准。
-4. 仍有多个同优先级候选时，按条件特异度选唯一链；仍平局则展示 Top 3 及理由，等待用户选择。
-5. 无任何匹配时执行该 `type` 的 fallback 动作；当前映射统一展示 Top 3 并等待选择。fallback 不存在时降级为手动引导，不要把其他类型的路由当作兜底。
+4. 仍有多个同优先级候选时，按条件特异度选唯一链；最高优先级和特异度都相同则拒绝按排列顺序静默选择，先按“未命中、平局与补证重路由”补证。仍影响目标、范围、授权或验收时，展示 Top 3 及理由并等待用户选择。
+5. 无任何匹配时执行该 `type` 的 fallback 动作；当前映射统一先检查已有上下文、在授权内补证并重路由，实质歧义再询问。fallback 不存在时报告规则缺口，不要把其他类型的路由当作兜底。
 
 ### 路由输出格式
 
@@ -413,10 +365,10 @@ route_log:
 
 | 环节 | 失败条件 | 处理方式 |
 |------|---------|---------|
-| Phase 0 | `method-mapping.yaml` 不存在 | 使用内置默认映射表，标注"使用默认规则" |
+| Phase 0 | `method-mapping.yaml` 不存在 | 报告仓库规则不完整，停止依赖该映射的路由，不使用不存在的内置默认表 |
 | Phase 0 | 无任何可用 Skill | 手动执行对应方法论流程，问题驱动而非 Skill 驱动 |
-| Phase 1 | `type=unknown` 或候选同优先级且特异度仍相同 | 展示 Top 3 选项并等待用户选择 |
-| Phase 1 | 关键词跨类型命中 | 按 `highest_priority_then_specificity` 选择；仍平局则展示 Top 3 |
+| Phase 1 | `type=unknown`、未命中或候选同优先级且特异度仍相同 | 先在已有授权内补证并重路由；实质歧义再展示 Top 3 |
+| Phase 1 | 关键词跨类型命中 | 按语义、排除项和项目上下文确定类型；仍无法确定则补证后重路由，实质歧义再展示 Top 3 |
 | Phase 2 | 主 Skill 和备选都缺失 | 交付概念建议，按 mandatory/输入依赖阻断后继，恢复权威 Skill 后再执行；不计链路完成 |
 | Phase 3 | 子 Skill 加载超时 | 记录超时与输入缺口，按 `mandatory` 和实际依赖阻断后继；仅独立步骤或不影响后继的可选项允许继续 |
 | Phase 3 | 子 Skill 输出格式无法解析 | 保留原文并尝试无损适配；仍无法满足下游输入时阻断依赖后继，不制造缺失结论 |
@@ -429,7 +381,7 @@ route_log:
 
 ## 方法论块总览（按功能块分组，英文（中文名））
 
-> 按下表 10 个功能块组织，框架数量以根注册表为准；映射权威仍以 `references/method-mapping.yaml` 为准
+> 按下表 10 个功能块组织，框架数量以根注册表为准；分类条件、路由优先级、必需步骤与执行顺序只以 `references/method-mapping.yaml` 为执行权威
 
 | 块 | 框架 |
 |---|---|
@@ -448,7 +400,7 @@ route_log:
 
 | 文档 | 用途 |
 |------|------|
-| `references/method-mapping.yaml` | 完整的分类→框架映射配置 |
+| `references/method-mapping.yaml` | 唯一执行链权威，包含分类、条件、优先级、必需步骤、fallback 与完整映射 |
 | `discovery-sprint/SKILL.md` | 空白任务的联网证据探索、头脑风暴和首个实验 |
 | `deep-analysis/SKILL.md` | 5W2H 深度分析 |
 | `5whys/SKILL.md` | 5 Whys 根因追问 |

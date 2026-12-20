@@ -2,7 +2,7 @@
 name: design
 description: >
   设计领域统一入口。用户提出 UI/UX、页面视觉、前端交互、设计系统、流程图、架构图、
-  UML、数据可视化或办公文档设计任务时使用。根据目标产物和实施阶段选择一个主 Skill；
+  UML、数据可视化、动效视频或办公文档设计任务时使用。根据目标产物和实施阶段选择一个主 Skill；
   用户显式指定具体 Skill 时直接服从。
 ---
 
@@ -13,7 +13,7 @@ description: >
 本 Skill 只负责识别设计产物、判断实施阶段、选择主 Skill 和说明路由理由。
 具体设计知识、工具步骤、实现方式和验证细则全部由被选中的 Skill 负责。
 
-系统或产品问题定义、架构决策与重构方法进入 `method-router`；视觉、交互、图示或办公文档产物明确时由 `design` 直接路由。
+系统或产品问题定义、架构决策与重构方法进入 `method-router`；视觉、交互、图示、动效视频或办公文档产物明确时由 `design` 直接路由。
 同一阶段职责互斥；任务可先完成系统决策，再将结论交给设计阶段，不互相循环调用或丢失整体目标。
 
 ## 映射权威
@@ -48,14 +48,16 @@ description: >
 | `hifi-prototype-implementation` | 依据已确认的原型或设计稿实施，以及对现有界面做逐页独立验收与复审 |
 | `drawio-skill` | 流程图、架构图、UML、ER 与 Draw.io 产物 |
 | `visualize:visualize` | 对话内交互式可视化、图表、模拟器与解释工具 |
-| `presentations:Presentations` / `documents:documents` / `pdf:pdf` | 对应办公文档产物 |
+| `motion-showreel` | 用代码制作动效视频、产品片和动态排版，或将 PPT 内容改编为短片，交付 MP4 与源码 |
+| `ppt-master` | 可编辑 PPTX、模板、QYF 管理层汇报、原生增强及保留放映效果的视频导出 |
+| `presentations:Presentations` / `documents:documents` / `pdf:pdf` | 通用演示文稿、Word 和 PDF 等对应产物 |
 
 ## 裁决顺序
 
 1. 用户显式指定具体 Skill 时直接使用。
 2. 未显式指定时，先判断需求是否已经形成明确设计产物。
 3. 系统或产品问题定义、架构决策与重构方法交给 `method-router`。
-4. 视觉、交互、图示或办公文档产物明确时，根据主路由映射选择一个主 Skill。
+4. 视觉、交互、图示、动效视频或办公文档产物明确时，根据主路由映射选择一个主 Skill。
 5. 只执行所选主 Skill 的验收合同，不在父路由重复叶子规则。
 6. 输出路由理由后，将当前阶段交给主 Skill；当前主 Agent 继续承担整体目标与验收责任。
 
@@ -68,6 +70,7 @@ description: >
 | 同时命中高保真对齐与一般前端实现 | 有明确原型或设计稿作权威答案时选择 `hifi-prototype-implementation`，否则 `frontend-design` |
 | 在现有项目验收高保真，或单独搭建验收工程 | 对照实际界面验收用 `hifi-prototype-implementation`。交付物明确为独立 review 工程时交 `independent-tools` 处理 |
 | 同时命中系统方法与视觉产物 | 需要系统决策方法时选择 `method-router`，需要具体视觉或图示产物时选择 `design` |
+| 同时提到幻灯片和视频 | 根据是否保留原放映或另编分镜裁决。双交付按依赖分阶段，已有材料直接复用，每阶段由相应主 Skill 独立验收 |
 | 主 Skill 不可用 | 说明缺失项并给出职责最接近的可用 Skill，由用户确认 |
 | 项目规范与 Skill 冲突 | 项目规范优先，记录被覆盖的 Skill 规则 |
 
@@ -83,5 +86,5 @@ description: >
 
 ---
 
-*版本：1.2*
-*最后更新：2026-11-18*
+*版本：1.3*
+*最后更新：2026-12-18*

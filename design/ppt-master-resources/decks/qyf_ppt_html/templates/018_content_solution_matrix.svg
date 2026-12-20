@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">解决方案</tspan>
+</text>
+</g>
+<g id="018_content_solution_matrix-content" data-pptx-bounds="0 0 1280 720">
+<defs>
+<linearGradient id="ggrad1" x1="0" y1="0.5" x2="1" y2="0.5">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<linearGradient id="ggrad2" x1="0" y1="0.5" x2="1" y2="0.5">
+<stop offset="0" stop-color="#A6A6A6" />
+<stop offset="1" stop-color="#BFBFBF" />
+</linearGradient>
+<linearGradient id="ggrad3" x1="0" y1="0.5" x2="1" y2="0.5">
+<stop offset="0" stop-color="#A6A6A6" />
+<stop offset="1" stop-color="#BFBFBF" />
+</linearGradient>
+<linearGradient id="ggrad4" x1="0" y1="0.5" x2="1" y2="0.5">
+<stop offset="0" stop-color="#A6A6A6" />
+<stop offset="1" stop-color="#BFBFBF" />
+</linearGradient>
+<linearGradient id="ggrad5" x1="0.5372" y1="-0.0324" x2="0.4628" y2="1.0324">
+<stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0" />
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0.8" />
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0.8" />
+</linearGradient>
+<linearGradient id="ggrad6" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx1" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad7" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx2" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad8" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx3" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad9" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx4" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad10" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx5" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad11" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx6" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad12" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx7" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad13" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx8" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad14" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx9" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad15" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx10" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad16" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+<stop offset="1" stop-color="#CCCCCC" stop-opacity="0.5" />
+</linearGradient>
+<linearGradient id="ggrad17" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9" />
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9" />
+<stop offset="1" stop-color="#F2F2F2" />
+<stop offset="1" stop-color="#F2F2F2" />
+</linearGradient>
+<filter id="fx11" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.05" />
+</filter>
+<linearGradient id="ggrad18" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#E7E6E6" />
+<stop offset="1" stop-color="#D0CECE" />
+</linearGradient>
+<filter id="fx12" x="-25%" y="-25%" width="150%" height="150%">
+<feFlood flood-color="#181717" flood-opacity="0.1" result="flood" />
+<feComposite in="flood" in2="SourceAlpha" operator="out" result="inverted" />
+<feGaussianBlur in="inverted" stdDeviation="6" result="blurred" />
+<feOffset in="blurred" dx="-3.77" dy="-3.77" result="offset" />
+<feComposite in="offset" in2="SourceAlpha" operator="in" result="innerShadow" />
+<feMerge>
+<feMergeNode in="SourceGraphic" />
+<feMergeNode in="innerShadow" />
+</feMerge>
+</filter>
+<linearGradient id="ggrad19" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#DE504E" />
+<stop offset="1" stop-color="#C00000" />
+</linearGradient>
+<filter id="fx13" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx14" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx15" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx16" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx17" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx18" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+<filter id="fx19" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#000000" flood-opacity="0.11" />
+</filter>
+</defs>
+<g id="layout-shape-14" data-name="燕尾形 13">
+<polygon points="773.4,7.67 892.2,7.67 905.68,25.33 892.2,43 773.4,43 786.89,25.33" fill="url(#ggrad1)" stroke="none" stroke-width="1" />
+</g>
+<g id="layout-shape-15" data-name="燕尾形 3">
+<polygon points="895.47,7.67 1014.26,7.67 1027.75,25.33 1014.26,43 895.47,43 908.95,25.33" fill="url(#ggrad2)" stroke="none" stroke-width="1" />
+</g>
+<g id="layout-shape-16" data-name="燕尾形 15">
+<polygon points="1017,7.67 1135.8,7.67 1149.28,25.33 1135.8,43 1017,43 1030.49,25.33" fill="url(#ggrad3)" stroke="none" stroke-width="1" />
+</g>
+<g id="layout-shape-17" data-name="燕尾形 3">
+<polygon points="1138.27,7.67 1257.06,7.67 1270.55,25.33 1257.06,43 1138.27,43 1151.75,25.33" fill="url(#ggrad4)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-6" data-name="矩形 5">
+<rect x="-54.95" y="100.09" width="657.49" height="573.57" fill="url(#ggrad5)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-2" data-name="文本占位符 1" data-ph-type="body">
+<rect x="17.2" y="63" width="1231.73" height="68" fill="none" />
+<text x="25.20" y="104.00" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A">
+<tspan fill="#44546A" font-size="20">方案能力矩阵</tspan>
+</text>
+</g>
+<g id="shape-3" data-name="顶部导航文字" data-ph-type="body">
+<text x="745" y="31.67" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="18" fill="#44546A">
+<tspan fill="#44546A" font-size="18">能力分层</tspan>
+</text>
+<text x="839" y="31.67" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="18" fill="#44546A">
+<tspan fill="#44546A" font-size="18">责任清晰</tspan>
+</text>
+<text x="962" y="31.67" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="17" fill="#44546A">
+<tspan fill="#44546A" font-size="17">闭环治理动作</tspan>
+</text>
+<text x="1083" y="31.67" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="18" fill="#44546A">
+<tspan fill="#44546A" font-size="18">核心模块</tspan>
+</text>
+<text x="1205" y="31.67" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="18" fill="#44546A">
+<tspan fill="#44546A" font-size="18">评价指标</tspan>
+</text>
+</g>
+<g id="shape-15" data-name="椭圆 14">
+<circle cx="303" cy="240.68" fill="url(#ggrad6)" stroke="none" stroke-width="1" filter="url(#fx1)" r="14.69" />
+<text x="310.99" y="246.65" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">3 数据治理</tspan>
+</text>
+</g>
+<g id="shape-16" data-name="椭圆 15">
+<circle cx="214.84" cy="180.19" fill="url(#ggrad7)" stroke="none" stroke-width="1" filter="url(#fx2)" r="14.69" />
+<text x="222.82" y="186.17" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">2 流程编排</tspan>
+</text>
+</g>
+<g id="shape-17" data-name="椭圆 16">
+<circle cx="383.34" cy="128.55" fill="url(#ggrad8)" stroke="none" stroke-width="1" filter="url(#fx3)" r="14.69" />
+<text x="391.32" y="134.52" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">1 统一入口</tspan>
+</text>
+</g>
+<g id="shape-18" data-name="椭圆 17">
+<circle cx="107.85" cy="287.8" fill="url(#ggrad9)" stroke="none" stroke-width="1" filter="url(#fx4)" r="14.69" />
+<text x="115.83" y="293.77" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">4 运营看板</tspan>
+</text>
+</g>
+<g id="shape-19" data-name="椭圆 18">
+<circle cx="221.33" cy="347.63" fill="url(#ggrad10)" stroke="none" stroke-width="1" filter="url(#fx5)" r="14.69" />
+<text x="229.31" y="353.6" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">5 权限控制</tspan>
+</text>
+</g>
+<g id="shape-20" data-name="椭圆 19">
+<circle cx="78.46" cy="407.7" fill="url(#ggrad11)" stroke="none" stroke-width="1" filter="url(#fx6)" r="14.69" />
+<text x="86.44" y="413.67" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">6 接口服务</tspan>
+</text>
+</g>
+<g id="shape-21" data-name="椭圆 20">
+<circle cx="228.77" cy="463.93" fill="url(#ggrad12)" stroke="none" stroke-width="1" filter="url(#fx7)" r="14.69" />
+<text x="236.75" y="469.9" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">7 风险预警</tspan>
+</text>
+</g>
+<g id="shape-22" data-name="椭圆 21">
+<circle cx="131.51" cy="522.5" fill="url(#ggrad13)" stroke="none" stroke-width="1" filter="url(#fx8)" r="14.69" />
+<text x="139.49" y="528.47" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">8 质量监控</tspan>
+</text>
+</g>
+<g id="shape-23" data-name="椭圆 22">
+<circle cx="273.62" cy="579.04" fill="url(#ggrad14)" stroke="none" stroke-width="1" filter="url(#fx9)" r="14.69" />
+<text x="281.6" y="585.01" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">9 复盘优化</tspan>
+</text>
+</g>
+<g id="shape-5" data-name="椭圆 4">
+<circle cx="363.03" cy="641.78" fill="url(#ggrad15)" stroke="none" stroke-width="1" filter="url(#fx10)" r="14.69" />
+<text x="363.46" y="647.75" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">10 持续迭代</tspan>
+</text>
+</g>
+<g id="shape-27" data-name="空心弧 26" transform="rotate(270 727.97 398.5) translate(727.97 398.5) scale(-1 1) translate(-727.97 -398.5)">
+<rect x="506.55" y="182.25" width="442.83" height="432.5" fill="url(#ggrad16)" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-26" data-name="任意多边形 22">
+<path d="M 500.67 398.41 C 500.67 303.39 550.57 218.04 629.95 159.18 L 1150.72 159.18 C 1230.1 218.04 1280 303.39 1280 398.41 C 1280 493.47 1229.94 578.95 1150.4 637.81 L 630.27 637.81 C 550.73 578.95 500.67 493.47 500.67 398.41 Z" fill="url(#ggrad17)" stroke-width="1" stroke="#FFFFFF" stroke-opacity="0" />
+</g>
+<g id="shape-13" data-name="椭圆 12">
+<circle cx="680.45" cy="398.5" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx11)" r="146.55" />
+</g>
+<g id="shape-9" data-name="椭圆 8">
+<circle cx="529.57" cy="398.5" fill="url(#ggrad18)" stroke="none" stroke-width="1" filter="url(#fx12)" r="113.39" />
+<text x="517.36" y="387.3" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="32" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="32" font-weight="bold">痛点</tspan>
+<tspan x="517.36" dy="38.4" fill="#44546A" font-size="32" font-weight="bold">问题</tspan>
+</text>
+</g>
+<g id="shape-10" data-name="椭圆 9">
+<ellipse cx="678.4" cy="398.5" rx="113.39" ry="113.39" fill="url(#ggrad19)" stroke="none" stroke-width="1" />
+<text x="678.4" y="385.43" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="37.33" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="37.33" font-weight="bold">解决</tspan>
+<tspan x="678.4" dy="44.8" fill="#FFFFFF" font-size="37.33" font-weight="bold">方案</tspan>
+</text>
+</g>
+<g id="shape-28" data-name="圆角矩形 27">
+<rect x="713.81" y="140.49" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx13)" />
+<text x="824.91" y="169.45" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">数据分散</tspan>
+</text>
+</g>
+<g id="shape-29" data-name="圆角矩形 28">
+<rect x="830.17" y="218.39" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx14)" />
+<text x="941.27" y="247.36" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">流程割裂</tspan>
+</text>
+</g>
+<g id="shape-30" data-name="圆角矩形 29">
+<rect x="881.78" y="296.29" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx15)" />
+<text x="992.88" y="325.26" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">响应滞后</tspan>
+</text>
+</g>
+<g id="shape-31" data-name="圆角矩形 30">
+<rect x="899.58" y="374.2" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx16)" />
+<text x="1010.68" y="403.16" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">建设统一平台</tspan>
+</text>
+</g>
+<g id="shape-32" data-name="圆角矩形 31">
+<rect x="881.78" y="452.1" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx17)" />
+<text x="992.88" y="481.07" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">打通关键链路</tspan>
+</text>
+</g>
+<g id="shape-33" data-name="圆角矩形 32">
+<rect x="830.17" y="529.99" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx18)" />
+<text x="941.27" y="558.96" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">建立运营机制</tspan>
+</text>
+</g>
+<g id="shape-34" data-name="圆角矩形 33">
+<rect x="713.81" y="607.88" width="222.2" height="48.6" rx="24.3" ry="24.3" fill="#FFFFFF" stroke-width="1" stroke="#666666" filter="url(#fx19)" />
+<text x="824.91" y="636.85" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">形成指标闭环</tspan>
+</text>
+</g>
+</g>
+</svg>

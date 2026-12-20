@@ -62,6 +62,13 @@
       "规格或契约拆成可执行"
     ]
   },
+  "qedagent-instance-manager": {
+    "aliases": [
+      "QEDAgent Manager 实例管理",
+      "拉取、启动或重开 QEDAgent 实例",
+      "QEDAgent 插件热切换"
+    ]
+  },
   "qeda-schematic-login": {
     "aliases": [
       "登录启云方原理图站点",

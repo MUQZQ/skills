@@ -1,7 +1,7 @@
 """维护可移植的 Skill 词面与向量索引。"""
 
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 import hashlib
 import heapq
 import http.client
@@ -17,7 +17,10 @@ import tempfile
 
 from skill_metadata import candidates, terms
 
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DB = Path.home() / ".cc-switch/cache/skills.db"
+PORTABLE_DB = ROOT / "indexes/skills.db"
+MODEL_ENV = ("CCS_BASE_URL", "CCS_API_KEY", "CCS_EMBEDDING_MODEL")
 REGISTRY = Path(__file__).resolve().parents[2] / "skill-registry/scripts"
 BATCH_SIZE = 16
 NEIGHBORS = 4
@@ -383,10 +386,153 @@ def export(conn, target):
             os.link(snapshot, target)
 
 
+def load_user_environment():
+    """进程未配置模型时，读取 Windows 当前用户的完整配置组。"""
+    if os.name != "nt" or any(os.getenv(name) for name in MODEL_ENV):
+        return
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+            values = {}
+            for name in MODEL_ENV:
+                try:
+                    value, kind = winreg.QueryValueEx(key, name)
+                except FileNotFoundError:
+                    return
+                if kind not in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) or not value:
+                    return
+                values[name] = (
+                    os.path.expandvars(value) if kind == winreg.REG_EXPAND_SZ else value
+                )
+            os.environ.update(values)
+    except FileNotFoundError:
+        return
+
+
+def file_stamp(path):
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return stat.st_size, stat.st_mtime_ns
+
+
+def portable_current(path, entries, source):
+    if not path.exists():
+        return False
+    try:
+        with closing(readonly(path)) as conn:
+            conn.execute("BEGIN")
+            if metadata(conn) != metadata(source):
+                return False
+            current = status(conn, entries)
+            if current["stale"] or current["pending"] or not current["compatible"]:
+                return False
+            query = "SELECT path,hash,vector FROM docs ORDER BY path"
+            if conn.execute(query).fetchall() != source.execute(query).fetchall():
+                return False
+            status(conn, entries, check=True)
+            return True
+    except (sqlite3.Error, OSError, ValueError):
+        logging.warning("便携索引无法复用，将从工作索引重新导出")
+        return False
+
+
+@contextmanager
+def sync_lock(db):
+    """同一用户的同步进程串行发布，锁随进程退出自动释放。"""
+    db.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = db.with_name(db.name + ".sync-lock")
+    with closing(sqlite3.connect(lock_path, timeout=0)) as lock:
+        try:
+            lock.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError:
+            logging.error("无法取得索引同步锁，请等待其他同步任务结束")
+            raise
+        yield
+
+
+def seed_working_index(db):
+    """首次同步复用便携库中已生成的向量。"""
+    with closing(readonly(PORTABLE_DB)) as source:
+        source.execute("BEGIN")
+        if source.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+            raise ValueError("便携索引完整性检查失败")
+        saved, dimensions = metadata(source)
+        if not dimensions or not all(saved) or not compatible(saved, identity()):
+            raise ValueError("便携索引模型标识与当前配置不一致或无效")
+        for (blob,) in source.execute("SELECT vector FROM docs"):
+            unpack(blob, dimensions)
+        export(source, db)
+
+
+def sync_inputs_unchanged(entries, initial_stamp):
+    if dict(candidates()) != entries:
+        logging.error("同步期间注册信息已变化，请重新运行")
+        return False
+    if file_stamp(PORTABLE_DB) != initial_stamp:
+        logging.error("便携索引已被其他进程修改，保留其内容")
+        return False
+    return True
+
+
+def sync_registry(db, online):
+    """在锁内读取注册快照并同步索引。"""
+    with sync_lock(db):
+        return sync_snapshot(db, dict(candidates()), online)
+
+
+def sync_snapshot(db, entries, online):
+    """随注册变更增量更新工作库，并在向量齐全时原子更新便携库。"""
+    initial_stamp = file_stamp(PORTABLE_DB)
+    if online:
+        load_user_environment()
+    configured = all(os.getenv(name) for name in MODEL_ENV)
+    if not db.exists() and PORTABLE_DB.exists():
+        seed_working_index(db)
+    if db.exists():
+        with closing(readonly(db)) as conn:
+            saved, dimensions = metadata(conn)
+        if dimensions and not compatible(saved, identity()):
+            logging.error("模型配置与工作索引不一致，请先明确执行索引重建")
+            return 1
+
+    result = update(db, entries, online and configured)
+    if result["failed"] or result["pending"]:
+        logging.error("仍有 %s 项待向量化；保留原便携索引，检查模型服务后重新同步", result["pending"])
+        return 1
+
+    with closing(readonly(db)) as conn:
+        conn.execute("BEGIN")
+        checked = status(conn, entries, check=True)
+        if checked["stale"] or checked["pending"] or not checked["compatible"]:
+            logging.error("工作索引未通过完整校验")
+            return 1
+        if not portable_current(PORTABLE_DB, entries, conn):
+            PORTABLE_DB.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=PORTABLE_DB.parent) as directory:
+                snapshot = Path(directory) / "skills.db"
+                export(conn, snapshot)
+                with closing(readonly(snapshot)) as exported:
+                    exported.execute("BEGIN")
+                    checked = status(exported, entries, check=True)
+                if checked["stale"] or checked["pending"] or not checked["compatible"]:
+                    logging.error("导出索引未通过完整校验")
+                    return 1
+                if not sync_inputs_unchanged(entries, initial_stamp):
+                    return 1
+                os.replace(snapshot, PORTABLE_DB)
+        elif not sync_inputs_unchanged(entries, initial_stamp):
+            return 1
+    sys.stdout.write(json.dumps(result) + "\n")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "command", choices=["update", "rebuild", "status", "check", "export"]
+        "command", choices=["update", "rebuild", "status", "check", "export", "sync"]
     )
     parser.add_argument("target", nargs="?", type=Path, help="导出到新文件")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="SQLite 索引文件")
@@ -394,7 +540,11 @@ def main():
     args = parser.parse_intermixed_args()
     if (args.command == "export") != (args.target is not None):
         parser.error("仅 export 需要目标文件")
+    if args.command == "sync" and args.db.resolve() != DEFAULT_DB.resolve():
+        parser.error("sync 只维护默认工作库和仓库便携库")
     try:
+        if args.command == "sync":
+            return sync_registry(args.db, not args.offline)
         entries = dict(candidates())
         if args.command in ("update", "rebuild"):
             result = update(

@@ -28,6 +28,23 @@
       "节点或设计图实现前端"
     ]
   },
+  "motion-showreel": {
+    "aliases": [
+      "动效视频",
+      "动画作品集",
+      "产品动效",
+      "动态排版",
+      "PPT 改编短片"
+    ]
+  },
+  "ppt-master": {
+    "aliases": [
+      "可编辑演示文稿",
+      "PPT 模板填充",
+      "QYF 管理层汇报",
+      "PPT 原生放映导出"
+    ]
+  },
   "ui-ux-pro-max": {
     "aliases": [
       "UI/UX",

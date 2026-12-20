@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<filter id="fx1" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="5.33" stdDeviation="16" flood-color="#000000" flood-opacity="0.15" />
+</filter>
+<filter id="fx2" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="5.33" stdDeviation="16" flood-color="#000000" flood-opacity="0.15" />
+</filter>
+<filter id="fx3" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="5.33" stdDeviation="16" flood-color="#000000" flood-opacity="0.15" />
+</filter>
+<filter id="fx4" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="5.33" stdDeviation="16" flood-color="#000000" flood-opacity="0.15" />
+</filter>
+<filter id="fx5" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#356CFF" flood-opacity="0.05" />
+</filter>
+<linearGradient id="ggrad1" x1="0.4214" y1="1.0592" x2="0.5786" y2="-0.0592">
+<stop offset="0" stop-color="#E6E6E6" />
+<stop offset="1" stop-color="#FFFFFF" />
+</linearGradient>
+<linearGradient id="ggrad2" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx6" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad3" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx7" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad4" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx8" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad5" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx9" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<filter id="fx10" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0" dy="0" stdDeviation="21.33" flood-color="#356CFF" flood-opacity="0.05" />
+</filter>
+<linearGradient id="ggrad6" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx11" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#DE504E" flood-opacity="0.3" />
+</filter>
+</defs>
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">逻辑图</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-34" data-name="矩形 33">
+<rect x="152.34" y="181.87" width="246.51" height="114.39" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx1)" />
+<text x="171.23" y="225.75" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">业务需求进入统一入口</tspan>
+</text>
+</g>
+<g id="shape-35" data-name="矩形 34">
+<rect x="892.61" y="179.18" width="246.51" height="114.39" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx2)" />
+<text x="911.51" y="223.05" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">系统按规则自动编排任务</tspan>
+</text>
+</g>
+<g id="shape-36" data-name="矩形 35">
+<rect x="152.34" y="438.28" width="246.51" height="114.39" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx3)" />
+<text x="171.23" y="482.16" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">输出结果进入指标看板</tspan>
+</text>
+</g>
+<g id="shape-37" data-name="矩形 36">
+<rect x="892.61" y="435.58" width="246.51" height="114.39" fill="#FFFFFF" stroke="none" stroke-width="1" filter="url(#fx4)" />
+<text x="911.51" y="479.46" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A">
+<tspan fill="#44546A" font-size="18.67">根据反馈持续调整策略</tspan>
+</text>
+</g>
+<g id="shape-4" data-name="椭圆 3">
+<ellipse cx="640" cy="367.13" rx="208.73" ry="208.73" fill="none" stroke-width="1" stroke="#CCCCCC" stroke-dasharray="4 4" filter="url(#fx5)" />
+</g>
+<g id="shape-5" data-name="椭圆 4">
+<ellipse cx="639.87" cy="369.13" rx="187.73" ry="187.73" fill="url(#ggrad1)" stroke-width="1" stroke="#EBEEF2" />
+</g>
+<g id="shape-6" data-name="椭圆 5">
+<ellipse cx="487.57" cy="242.7" rx="53.57" ry="53.57" fill="url(#ggrad2)" stroke-width="1" stroke="none" filter="url(#fx6)" />
+<text x="487.57" y="248.7" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">输入</tspan>
+</text>
+</g>
+<g id="shape-7" data-name="椭圆 6">
+<ellipse cx="796.3" cy="242.7" rx="53.57" ry="53.57" fill="url(#ggrad3)" stroke-width="1" stroke="none" filter="url(#fx7)" />
+<text x="796.3" y="248.7" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">处理</tspan>
+</text>
+</g>
+<g id="shape-8" data-name="椭圆 7">
+<ellipse cx="487.57" cy="477.57" rx="53.57" ry="53.57" fill="url(#ggrad4)" stroke-width="1" stroke="none" filter="url(#fx8)" />
+<text x="487.57" y="483.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">输出</tspan>
+</text>
+</g>
+<g id="shape-9" data-name="椭圆 8">
+<ellipse cx="796.3" cy="477.57" rx="53.57" ry="53.57" fill="url(#ggrad5)" stroke-width="1" stroke="none" filter="url(#fx9)" />
+<text x="796.3" y="483.57" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="24" font-weight="bold">反馈</tspan>
+</text>
+</g>
+<g id="shape-10" data-name="上箭头 9">
+<polygon points="633.85,254.67 633.85,231.57 627.7,231.57 640,208.47 652.3,231.57 646.15,231.57 646.15,254.67" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-11" data-name="上箭头 10" transform="translate(640 499.77) scale(1 -1) translate(-640 -499.77)">
+<polygon points="633.85,522.87 633.85,499.77 627.7,499.77 640,476.67 652.3,499.77 646.15,499.77 646.15,522.87" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-12" data-name="上箭头 11" transform="rotate(90 507.67 359.97) translate(507.67 359.97) scale(1 -1) translate(-507.67 -359.97)">
+<polygon points="501.52,383.07 501.52,359.97 495.37,359.97 507.67,336.87 519.97,359.97 513.82,359.97 513.82,383.07" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-13" data-name="上箭头 12" transform="rotate(270 773.93 359.97) translate(773.93 359.97) scale(-1 -1) translate(-773.93 -359.97)">
+<polygon points="767.78,383.07 767.78,359.97 761.63,359.97 773.93,336.87 786.23,359.97 780.08,359.97 780.08,383.07" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-18" data-name="组合 17">
+<g id="shape-19" data-name="燕尾形 18">
+<polygon points="861.98,215.2 871,215.2 880.02,225.97 871,236.73 861.98,236.73 871,225.97" fill="#C00000" fill-opacity="0.75" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-20" data-name="燕尾形 19">
+<polygon points="875,215.2 884.02,215.2 893.04,225.97 884.02,236.73 875,236.73 884.02,225.97" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+</g>
+<g id="shape-27" data-name="六边形 26" transform="rotate(270 641.83 360.03)">
+<polygon points="735.27,360.03 688.55,433.56 595.12,433.56 548.4,360.03 595.12,286.51 688.55,286.51" fill="#FFFFFF" stroke-width="1" stroke="none" filter="url(#fx10)" />
+</g>
+<g id="shape-31" data-name="六边形 30" transform="rotate(270 641.23 360.7)">
+<polygon points="723.27,360.7 682.25,425.28 600.22,425.28 559.2,360.7 600.22,296.12 682.25,296.12" fill="url(#ggrad6)" stroke-width="1" stroke="none" filter="url(#fx11)" />
+</g>
+<g id="shape-32" data-name="矩形 31">
+<rect x="587.87" y="331.47" width="107.13" height="57.07" fill="none" stroke="none" stroke-width="1" />
+<text x="641.43" y="358.93" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="26.67" font-weight="bold">闭环</tspan>
+</text>
+<text x="641.43" y="390.93" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="26.67" fill="#FFFFFF" font-weight="bold">
+<tspan fill="#FFFFFF" font-size="26.67" font-weight="bold">优化</tspan>
+</text>
+</g>
+<g id="shape-33" data-name="组合 32">
+<g id="shape-38" data-name="燕尾形 37">
+<polygon points="861.98,471.31 871,471.31 880.02,482.07 871,492.84 861.98,492.84 871,482.07" fill="#C00000" fill-opacity="0.75" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-39" data-name="燕尾形 38">
+<polygon points="875,471.31 884.02,471.31 893.04,482.07 884.02,492.84 875,492.84 884.02,482.07" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+</g>
+<g id="shape-40" data-name="组合 39" transform="rotate(180 415.5 225.97)">
+<g id="shape-41" data-name="燕尾形 40">
+<polygon points="400,215.2 409.02,215.2 418.04,225.97 409.02,236.73 400,236.73 409.02,225.97" fill="#C00000" fill-opacity="0.75" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-42" data-name="燕尾形 41">
+<polygon points="413.01,215.2 422.03,215.2 431.05,225.97 422.03,236.73 413.01,236.73 422.03,225.97" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+</g>
+<g id="shape-43" data-name="组合 42" transform="rotate(180 415.5 482.07)">
+<g id="shape-44" data-name="燕尾形 43">
+<polygon points="400,471.31 409.02,471.31 418.04,482.07 409.02,492.84 400,492.84 409.02,482.07" fill="#C00000" fill-opacity="0.75" stroke-width="1" stroke="none" />
+</g>
+<g id="shape-45" data-name="燕尾形 44">
+<polygon points="413.01,471.31 422.03,471.31 431.05,482.07 422.03,492.84 413.01,492.84 422.03,482.07" fill="#CCCCCC" stroke-width="1" stroke="none" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">表格样式3</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-3" data-name="文本占位符 2" data-ph-type="body">
+<rect x="17.2" y="63" width="1231.73" height="68" fill="none" />
+<text x="25.20" y="104.00" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A">
+<tspan fill="#44546A" font-size="20">数据明细表</tspan>
+</text>
+</g>
+<g id="shape-4" data-name="表格 3">
+<rect x="70.67" y="155.47" width="284.67" height="44.8" fill="#D9D9D9" fill-opacity="0.65" />
+<rect x="355.33" y="155.47" width="284.67" height="44.8" fill="#D9D9D9" fill-opacity="0.65" />
+<rect x="640" y="155.47" width="284.67" height="44.8" fill="#D9D9D9" fill-opacity="0.65" />
+<rect x="924.67" y="155.47" width="284.67" height="44.8" fill="#D9D9D9" fill-opacity="0.65" />
+<rect x="70.67" y="200.27" width="284.67" height="32.93" fill="none" />
+<rect x="355.33" y="200.27" width="284.67" height="32.93" fill="none" />
+<rect x="640" y="200.27" width="284.67" height="32.93" fill="none" />
+<rect x="924.67" y="200.27" width="284.67" height="32.93" fill="none" />
+<rect x="70.67" y="233.2" width="284.67" height="33" fill="none" />
+<rect x="355.33" y="233.2" width="284.67" height="33" fill="none" />
+<rect x="640" y="233.2" width="284.67" height="33" fill="none" />
+<rect x="924.67" y="233.2" width="284.67" height="33" fill="none" />
+<rect x="70.67" y="266.2" width="284.67" height="32.93" fill="none" />
+<rect x="355.33" y="266.2" width="284.67" height="32.93" fill="none" />
+<rect x="640" y="266.2" width="284.67" height="32.93" fill="none" />
+<rect x="924.67" y="266.2" width="284.67" height="32.93" fill="none" />
+<rect x="70.67" y="299.13" width="284.67" height="32.93" fill="none" />
+<rect x="355.33" y="299.13" width="284.67" height="32.93" fill="none" />
+<rect x="640" y="299.13" width="284.67" height="32.93" fill="none" />
+<rect x="924.67" y="299.13" width="284.67" height="32.93" fill="none" />
+<rect x="70.67" y="332.07" width="284.67" height="33" fill="none" />
+<rect x="355.33" y="332.07" width="284.67" height="33" fill="none" />
+<rect x="640" y="332.07" width="284.67" height="33" fill="none" />
+<rect x="924.67" y="332.07" width="284.67" height="33" fill="none" />
+<text x="342.53" y="175.47" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">指标项</tspan>
+</text>
+<text x="627.2" y="175.47" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">当前值</tspan>
+</text>
+<text x="911.87" y="175.47" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">目标值</tspan>
+</text>
+<text x="1196.53" y="175.47" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">责任人</tspan>
+</text>
+<text x="342.53" y="218.57" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">95.2</tspan>
+</text>
+<text x="627.2" y="218.57" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">87.6</tspan>
+</text>
+<text x="911.87" y="218.57" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">76.4</tspan>
+</text>
+<text x="1196.53" y="218.57" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">68.9</tspan>
+</text>
+<text x="342.53" y="251.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">42.1</tspan>
+</text>
+<text x="627.2" y="251.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">31.8</tspan>
+</text>
+<text x="911.87" y="251.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">24.5</tspan>
+</text>
+<text x="1196.53" y="251.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">18.7</tspan>
+</text>
+<text x="342.53" y="284.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">12.4</tspan>
+</text>
+<text x="627.2" y="284.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">9.8</tspan>
+</text>
+<text x="911.87" y="284.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">7.6</tspan>
+</text>
+<text x="1196.53" y="284.5" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">5.3</tspan>
+</text>
+<text x="342.53" y="317.43" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">3.2</tspan>
+</text>
+<text x="627.2" y="317.43" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">2.1</tspan>
+</text>
+<text x="911.87" y="317.43" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">1.4</tspan>
+</text>
+<text x="1196.53" y="317.43" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">0.8</tspan>
+</text>
+<text x="342.53" y="350.37" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">0.5</tspan>
+</text>
+<text x="627.2" y="350.37" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">0.3</tspan>
+</text>
+<text x="911.87" y="350.37" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">0.1</tspan>
+</text>
+<text x="1196.53" y="350.37" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, Tahoma, sans-serif" font-size="14" fill="#000000">
+<tspan fill="#000000" font-size="14">0.0</tspan>
+</text>
+<line x1="355.33" y1="155.47" x2="355.33" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="70.67" y1="200.27" x2="355.33" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="640" y1="155.47" x2="640" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="355.33" y1="200.27" x2="640" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="355.33" y1="155.47" x2="355.33" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="924.67" y1="155.47" x2="924.67" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="640" y1="200.27" x2="924.67" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="640" y1="155.47" x2="640" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="924.67" y1="200.27" x2="1209.33" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="924.67" y1="155.47" x2="924.67" y2="200.27" stroke-width="1.333" stroke="#FFFFFF" />
+<line x1="70.67" y1="200.27" x2="355.33" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="70.67" y1="233.2" x2="355.33" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="355.33" y1="200.27" x2="640" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="355.33" y1="233.2" x2="640" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="640" y1="200.27" x2="924.67" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="640" y1="233.2" x2="924.67" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="924.67" y1="200.27" x2="1209.33" y2="200.27" stroke-width="1.333" stroke="#C00000" />
+<line x1="924.67" y1="233.2" x2="1209.33" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="70.67" y1="233.2" x2="355.33" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="70.67" y1="266.2" x2="355.33" y2="266.2" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="233.2" x2="640" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="355.33" y1="266.2" x2="640" y2="266.2" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="233.2" x2="924.67" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="640" y1="266.2" x2="924.67" y2="266.2" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="233.2" x2="1209.33" y2="233.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="924.67" y1="266.2" x2="1209.33" y2="266.2" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="70.67" y1="266.2" x2="355.33" y2="266.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="70.67" y1="299.13" x2="355.33" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="266.2" x2="640" y2="266.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="355.33" y1="299.13" x2="640" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="266.2" x2="924.67" y2="266.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="640" y1="299.13" x2="924.67" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="266.2" x2="1209.33" y2="266.2" stroke-width="1.333" stroke-linecap="butt" stroke="#B2B2B2" stroke-linejoin="round" />
+<line x1="924.67" y1="299.13" x2="1209.33" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="70.67" y1="299.13" x2="355.33" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="70.67" y1="332.07" x2="355.33" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="299.13" x2="640" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="332.07" x2="640" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="299.13" x2="924.67" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="332.07" x2="924.67" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="299.13" x2="1209.33" y2="299.13" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="332.07" x2="1209.33" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="70.67" y1="332.07" x2="355.33" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="70.67" y1="365.07" x2="355.33" y2="365.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="332.07" x2="640" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="355.33" y1="365.07" x2="640" y2="365.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="332.07" x2="924.67" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="640" y1="365.07" x2="924.67" y2="365.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="332.07" x2="1209.33" y2="332.07" stroke-width="1.333" stroke="#B2B2B2" />
+<line x1="924.67" y1="365.07" x2="1209.33" y2="365.07" stroke-width="1.333" stroke="#B2B2B2" />
+</g>
+</svg>

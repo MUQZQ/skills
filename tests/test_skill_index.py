@@ -188,6 +188,48 @@ class IndexTests(unittest.TestCase):
             index.lookup(target, "小说", self.entries, False)[0], ["a", "b"]
         )
 
+    def test_sync_seeds_portable_for_offline_removal(self):
+        index.update(self.db, self.entries, online=True)
+        portable = self.db.with_name("portable.db")
+        with closing(index.readonly(self.db)) as source:
+            index.export(source, portable)
+        self.db.unlink()
+        self.entries.pop("b")
+        self.request.reset_mock()
+        with (
+            patch.object(index, "PORTABLE_DB", portable),
+            patch.object(index, "candidates", return_value=self.entries.items()),
+        ):
+            self.assertEqual(index.sync_registry(self.db, online=False), 0)
+        self.request.assert_not_called()
+        with closing(index.readonly(portable)) as source:
+            self.assertEqual(index.status(source, self.entries, check=True)["pending"], 0)
+            paths = set(dict(source.execute("SELECT path,hash FROM docs")))
+            self.assertEqual(paths, {"a", "c"})
+
+    def test_sync_rejects_changed_source_and_keeps_portable(self):
+        index.update(self.db, self.entries, online=True)
+        portable = self.db.with_name("portable.db")
+        with closing(index.readonly(self.db)) as source:
+            index.export(source, portable)
+        before = portable.read_bytes()
+        self.entries.pop("b")
+        changed = {**self.entries, "d": "新内容"}
+        with (
+            patch.object(index, "PORTABLE_DB", portable),
+            patch.object(
+                index, "candidates", side_effect=[self.entries.items(), changed.items()]
+            ),
+            self.assertLogs(level="ERROR"),
+        ):
+            self.assertEqual(index.sync_registry(self.db, online=False), 1)
+        self.assertEqual(portable.read_bytes(), before)
+
+    def test_sync_rejects_concurrent_writer(self):
+        with index.sync_lock(self.db), self.assertLogs(level="ERROR"):
+            with self.assertRaises(sqlite3.OperationalError):
+                index.sync_registry(self.db, online=False)
+
     def test_cli_offline_export(self):
         def run(*args):
             return subprocess.run(

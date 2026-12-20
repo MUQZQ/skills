@@ -13,6 +13,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 |-----------|------|
 | [`skill-creator`](../skill-creator/SKILL.md) | 写 Skill 正文、eval 和描述；写完后交到这里登记 |
 | 本 Skill | 登记、移动、改名、下线 Skill，新增领域，提交前检查 |
+| [`skill-indexer`](../skill-indexer/SKILL.md) | 维护检索索引；注册器在写入生成区时调用其同步入口 |
 | [`agents-sync`](../agents-sync/SKILL.md) | 把权威源同步到各客户端；登记完成后交给它 |
 
 ## 铁律
@@ -66,7 +67,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 1. 确认 Skill 已放在职责匹配的领域下，路径为 `<领域>/<skill>/SKILL.md`。
 2. 在 `<领域>/skills.json` 加入 `"<skill>": {"aliases": ["短词一", "短词二"]}`。从描述中提取 2–3 个中文短词，目录名与 frontmatter 的 `name` 一致。
 3. 域内需要按意图区分它时，按上一节的写法更新域意图映射。
-4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README。
+4. 运行 `python meta-skills/skill-registry/scripts/registry_view.py --write` 更新 README，并自动调用 skill-indexer 增量同步向量和便携库。同步失败时先按提示补齐配置，再重新运行此命令。
 5. 更新架构图：「领域到 Skill」页在该领域容器里加一个叶子方框，容器标题的计数加一；「领域总览」页该领域卡片的子 Skill 数加一，注册表卡片的总数加一。容器放不下时调高度，并给下方的容器让位。按 README「架构图」一节的命令重新导出两张 PNG。
 6. 按仓库的[提交前检查](../../README.md#提交前检查)完成[校验](#校验)，由 [`agents-sync`](../agents-sync/SKILL.md) 核对客户端。按 `orchestration/code-review-before-commit` 选择审查模式，通过检查后按仓库维护流程提交。
 
@@ -83,7 +84,7 @@ description: 维护 Skill 体系的注册表与派生物。当新增、移动、
 1. 全仓搜索规范名称和相对路径，确认没有其它文档还引用它。
 2. 删除目录、领域 `skills.json` 条目和域意图映射里的对应项。
 3. 更新架构图的叶子方框和计数。保留空领域时，清单写 `{}`。撤销整个领域时同步删除领域登记和图中对应节点。
-4. 其余步骤同「新增 Skill」的第 4 步起。
+4. 运行「新增 Skill」第 4 步的命令；索引器会移除下线条目并更新关联，再完成校验和客户端核对。其余步骤同「新增 Skill」。
 
 ### 新增领域
 

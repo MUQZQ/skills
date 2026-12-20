@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720">
+<rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="qyf-master-bg" data-master="content-chrome">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" />
+</g>
+<g id="qyf-master-redbar" data-master="content-chrome">
+<rect x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="qyf-master-title" data-master="content-chrome">
+<rect x="17.2" y="7.67" width="1231.67" height="55.33" fill="none" />
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&amp;quot;微软雅黑&amp;quot;, &amp;quot;Microsoft YaHei&amp;quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">后续计划</tspan>
+</text>
+</g>
+<g id="qyf-master-logo" data-master="content-chrome">
+<image href="qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" />
+</g>
+<g id="shape-3" data-name="组合 2">
+<g id="shape-194" data-name="直接连接符 193" transform="translate(722.17 204.18) scale(1 -1) translate(-722.17 -204.18)">
+<line x1="200.6" y1="203.98" x2="1243.73" y2="204.38" stroke-width="3.333" stroke="#D9D9D9" fill="#5B9BD5" />
+</g>
+<g id="shape-195" data-name="直接连接符 194">
+<line x1="220.2" y1="209.19" x2="220.2" y2="624" stroke-width="2" stroke="#C4CCE6" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-196" data-name="直接连接符 195">
+<line x1="522" y1="205.58" x2="522" y2="621.2" stroke-width="2" stroke="#C4CCE6" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-197" data-name="直接连接符 196">
+<line x1="889.87" y1="203.98" x2="889.87" y2="621.27" stroke-width="2" stroke="#C4CCE6" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-198" data-name="文本框 197">
+<rect x="27.93" y="188.45" width="127.67" height="35.4" fill="none" />
+<text x="146" y="211.38" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#252B3A" font-weight="bold">
+<tspan fill="#252B3A" font-size="21.33" font-weight="bold">需求深化</tspan>
+</text>
+</g>
+<g id="shape-199" data-name="文本框 198">
+<rect x="27.87" y="242.19" width="127.8" height="35.4" fill="none" />
+<text x="146.07" y="265.12" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#252B3A" font-weight="bold">
+<tspan fill="#252B3A" font-size="21.33" font-weight="bold">能力扩展</tspan>
+</text>
+</g>
+<g id="shape-200" data-name="文本框 199">
+<rect x="15" y="472.39" width="140.6" height="61.27" fill="none" />
+<text x="146" y="495.33" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#252B3A" font-weight="bold">
+<tspan fill="#252B3A" font-size="21.33" font-weight="bold">数据治理</tspan>
+</text>
+</g>
+<g id="shape-201" data-name="文本框 200">
+<rect x="292.73" y="137.58" width="135.33" height="40.47" fill="none" />
+<text x="360.4" y="160.52" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">系统优化</tspan>
+</text>
+</g>
+<g id="shape-202" data-name="直接连接符 201">
+<line x1="174.27" y1="204.05" x2="198.47" y2="204.05" stroke-width="4" stroke="#C00000" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-203" data-name="文本框 202">
+<rect x="990.93" y="137.58" width="135.33" height="40.47" fill="none" />
+<text x="1058.6" y="160.52" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">推广培训</tspan>
+</text>
+</g>
+<g id="shape-207" data-name="直接连接符 206" transform="translate(704.33 475.53) scale(-1 1) translate(-704.33 -475.53)">
+<line x1="163.87" y1="475.53" x2="1244.8" y2="475.53" stroke-width="2" stroke="#C4CCE6" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-208" data-name="直接连接符 207" transform="translate(704.33 244.45) scale(-1 1) translate(-704.33 -244.45)">
+<line x1="163.87" y1="244.45" x2="1244.8" y2="244.45" stroke-width="2" stroke="#C4CCE6" stroke-dasharray="1 3" fill="#5B9BD5" />
+</g>
+<g id="shape-209" data-name="文本框 208">
+<rect x="640.6" y="137.58" width="134.33" height="40.47" fill="none" />
+<text x="707.77" y="160.52" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="21.33" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="21.33" font-weight="bold">运营复盘</tspan>
+</text>
+</g>
+<g id="shape-213" data-name="组合 212">
+<g id="shape-214" data-name="椭圆 213">
+<ellipse cx="889.73" cy="203.78" rx="15.6" ry="15.6" fill="#DE504E" fill-opacity="0.4" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-215" data-name="椭圆 214">
+<ellipse cx="889.69" cy="203.83" rx="9.5" ry="9.5" fill="#DE504E" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-216" data-name="组合 215">
+<g id="shape-217" data-name="椭圆 216">
+<ellipse cx="889.67" cy="265.2" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-218" data-name="组合 217">
+<g id="shape-256" data-name="椭圆 255">
+<ellipse cx="889.67" cy="371.58" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-257" data-name="直接连接符 256">
+<line x1="889.6" y1="270.48" x2="889.6" y2="366.29" stroke-width="1.333" stroke="#BFBFBF" fill="#5B9BD5" />
+</g>
+</g>
+</g>
+<g id="shape-259" data-name="组合 258">
+<g id="shape-260" data-name="椭圆 259">
+<ellipse cx="220.4" cy="274.11" rx="5.27" ry="5.28" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-261" data-name="直接连接符 260">
+<line x1="220.21" y1="259.39" x2="220.46" y2="268.83" stroke-width="1.333" stroke="#C00000" fill="#5B9BD5" />
+</g>
+</g>
+<g id="shape-263" data-name="椭圆 262">
+<ellipse cx="219.87" cy="360.46" rx="5.27" ry="5.27" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-265" data-name="组合 264">
+<g id="shape-266" data-name="椭圆 265">
+<ellipse cx="220.93" cy="502.52" rx="5.27" ry="5.28" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-267" data-name="直接连接符 266">
+<line x1="220.75" y1="487.79" x2="221" y2="497.24" stroke-width="1.333" stroke="#DE504E" fill="#5B9BD5" />
+</g>
+</g>
+<g id="shape-269" data-name="椭圆 268">
+<ellipse cx="220.4" cy="591.86" rx="5.27" ry="5.27" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-272" data-name="椭圆 271">
+<ellipse cx="522.73" cy="406.59" rx="5.27" ry="5.27" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-273" data-name="组合 272">
+<g id="shape-274" data-name="椭圆 273">
+<ellipse cx="522.67" cy="265.2" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-275" data-name="组合 274">
+<g id="shape-276" data-name="椭圆 275">
+<ellipse cx="522.67" cy="352.38" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-277" data-name="直接连接符 276">
+<line x1="522.73" y1="270.48" x2="522.73" y2="347.1" stroke-width="1.333" stroke="#BFBFBF" fill="#5B9BD5" />
+</g>
+</g>
+</g>
+<g id="shape-281" data-name="组合 280">
+<g id="shape-282" data-name="椭圆 281">
+<ellipse cx="522" cy="498.74" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-283" data-name="组合 282">
+<g id="shape-284" data-name="椭圆 283">
+<ellipse cx="522" cy="532.52" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-285" data-name="直接连接符 284">
+<line x1="522.06" y1="504.02" x2="522.06" y2="527.24" stroke-width="1.333" stroke="#BFBFBF" fill="#5B9BD5" />
+</g>
+</g>
+</g>
+<g id="shape-286" data-name="椭圆 285">
+<ellipse cx="522.73" cy="574.66" rx="5.27" ry="5.27" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-291" data-name="组合 290">
+<g id="shape-292" data-name="椭圆 291">
+<ellipse cx="889.73" cy="498.54" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-293" data-name="组合 292">
+<g id="shape-294" data-name="椭圆 293">
+<ellipse cx="889.73" cy="549.32" rx="5.27" ry="5.28" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-295" data-name="直接连接符 294">
+<line x1="889.67" y1="503.81" x2="889.67" y2="544.17" stroke-width="1.333" stroke="#BFBFBF" fill="#5B9BD5" />
+</g>
+</g>
+</g>
+<g id="shape-296" data-name="椭圆 295">
+<ellipse cx="890.47" cy="591.4" rx="5.27" ry="5.27" fill="#BFBFBF" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-300" data-name="iṥliḑè">
+<rect x="229.87" y="292.72" width="270.2" height="54.47" fill="none" />
+<text x="239.47" y="313.39" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">补充高频业务场景</tspan>
+</text>
+</g>
+<g id="shape-301" data-name="iṥliḑè">
+<rect x="229.87" y="350.46" width="215.93" height="32.2" fill="none" />
+<text x="239.47" y="371.12" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">扩展自动化流程</tspan>
+</text>
+</g>
+<g id="shape-302" data-name="iṥliḑè">
+<rect x="229.87" y="385.19" width="270.2" height="54.47" fill="none" />
+<text x="239.47" y="405.86" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">完善指标口径</tspan>
+</text>
+</g>
+<g id="shape-303" data-name="iṥliḑè">
+<rect x="229.87" y="485.33" width="215.93" height="32.2" fill="none" />
+<text x="239.47" y="505.99" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">优化性能与稳定性</tspan>
+</text>
+</g>
+<g id="shape-304" data-name="iṥliḑè">
+<rect x="229.87" y="520.06" width="270.2" height="54.47" fill="none" />
+<text x="239.47" y="540.73" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">组织分层培训</tspan>
+</text>
+</g>
+<g id="shape-305" data-name="iṥliḑè">
+<rect x="229.87" y="577.8" width="215.93" height="32.2" fill="none" />
+<text x="239.47" y="598.46" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">建立月度复盘</tspan>
+</text>
+</g>
+<g id="shape-306" data-name="iṥliḑè">
+<rect x="229.87" y="612.53" width="270.2" height="54.47" fill="none" />
+<text x="239.47" y="633.2" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">沉淀最佳实践</tspan>
+</text>
+</g>
+<g id="shape-299" data-name="iṥliḑè">
+<rect x="229.87" y="257.99" width="215.93" height="32.2" fill="none" />
+<text x="239.47" y="278.65" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">推动标准复制</tspan>
+</text>
+</g>
+<g id="shape-307" data-name="iṥliḑè">
+<rect x="537.73" y="257.99" width="215.93" height="32.2" fill="none" />
+<text x="547.33" y="278.65" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">持续跟踪效果</tspan>
+</text>
+</g>
+<g id="shape-308" data-name="iṥliḑè">
+<rect x="537.73" y="292.72" width="270.2" height="54.47" fill="none" />
+<text x="547.33" y="313.39" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">完善权限与审计</tspan>
+</text>
+</g>
+<g id="shape-309" data-name="iṥliḑè">
+<rect x="537.73" y="336.59" width="215.93" height="32.2" fill="none" />
+<text x="547.33" y="357.26" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">强化风险预警</tspan>
+</text>
+</g>
+<g id="shape-311" data-name="iṥliḑè">
+<rect x="537.73" y="485.33" width="215.93" height="32.2" fill="none" />
+<text x="547.33" y="505.99" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">优化服务体验</tspan>
+</text>
+</g>
+<g id="shape-313" data-name="iṥliḑè">
+<rect x="537.73" y="565.13" width="215.93" height="32.2" fill="none" />
+<text x="547.33" y="585.8" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">拓展接口能力</tspan>
+</text>
+</g>
+<g id="shape-314" data-name="iṥliḑè">
+<rect x="537.73" y="599.86" width="270.2" height="54.47" fill="none" />
+<text x="547.33" y="620.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">提升数据质量</tspan>
+</text>
+</g>
+<g id="shape-319" data-name="iṥliḑè">
+<rect x="540.6" y="391.46" width="215.93" height="32.2" fill="none" />
+<text x="550.2" y="412.12" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">形成运营机制</tspan>
+</text>
+</g>
+<g id="shape-320" data-name="iṥliḑè">
+<rect x="540.6" y="426.19" width="270.2" height="54.47" fill="none" />
+<text x="550.2" y="446.86" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">固化治理制度</tspan>
+</text>
+</g>
+<g id="shape-321" data-name="iṥliḑè">
+<rect x="537.73" y="520.06" width="215.93" height="32.2" fill="none" />
+<text x="547.33" y="540.73" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">完善交付文档</tspan>
+</text>
+</g>
+<g id="shape-322" data-name="iṥliḑè">
+<rect x="902.47" y="257.99" width="215.93" height="32.2" fill="none" />
+<text x="912.07" y="278.65" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">支撑后续迭代</tspan>
+</text>
+</g>
+<g id="shape-323" data-name="iṥliḑè">
+<rect x="902.47" y="292.72" width="324.8" height="54.47" fill="none" />
+<text x="912.07" y="313.39" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">明确责任分工</tspan>
+</text>
+</g>
+<g id="shape-324" data-name="iṥliḑè">
+<rect x="905.33" y="363.46" width="215.93" height="32.2" fill="none" />
+<text x="914.93" y="384.12" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">评估投入产出</tspan>
+</text>
+</g>
+<g id="shape-325" data-name="iṥliḑè">
+<rect x="905.33" y="398.19" width="322" height="54.47" fill="none" />
+<text x="914.93" y="418.86" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000">
+<tspan fill="#000000" font-size="18.67">推进场景落地</tspan>
+</text>
+</g>
+<g id="shape-330" data-name="iṥliḑè">
+<rect x="905.33" y="487.86" width="215.93" height="32.2" fill="none" />
+<text x="914.93" y="508.53" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">跟踪用户反馈</tspan>
+</text>
+</g>
+<g id="shape-331" data-name="iṥliḑè">
+<rect x="905.33" y="534.66" width="215.93" height="32.2" fill="none" />
+<text x="914.93" y="555.33" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">升级核心组件</tspan>
+</text>
+</g>
+<g id="shape-332" data-name="iṥliḑè">
+<rect x="905.33" y="574.53" width="215.93" height="32.2" fill="none" />
+<text x="914.93" y="595.2" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="18.67" font-weight="bold">复用通用能力</tspan>
+</text>
+</g>
+<g id="shape-355" data-name="直接连接符 354">
+<line x1="199.53" y1="203.58" x2="536.6" y2="203.58" stroke-width="3.333" stroke="#C00000" fill="#5B9BD5" />
+</g>
+<g id="shape-334" data-name="组合 333">
+<g id="shape-367" data-name="图片 366">
+<image href="image294.png" x="522.05" y="157.53" width="65.82" height="46.06" preserveAspectRatio="none" />
+</g>
+<g id="shape-447" data-name="圆角矩形 446">
+<rect x="501.73" y="105.71" width="139.2" height="33.3" rx="5.55" ry="5.55" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-448" data-name="文本框 447">
+<rect x="501.73" y="108.65" width="142.13" height="28.9" fill="none" />
+<text x="572.8" y="127.05" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">当前阶段</tspan>
+</text>
+</g>
+</g>
+<g id="shape-204" data-name="组合 203">
+<g id="shape-205" data-name="椭圆 204">
+<ellipse cx="220.4" cy="204.58" rx="15.6" ry="15.6" fill="#C00000" fill-opacity="0.4" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-206" data-name="椭圆 205">
+<ellipse cx="220.35" cy="204.63" rx="9.5" ry="9.5" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+</g>
+<g id="shape-210" data-name="组合 209">
+<g id="shape-211" data-name="椭圆 210">
+<ellipse cx="522.13" cy="203.78" rx="15.6" ry="15.6" fill="#DE504E" fill-opacity="0.4" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-212" data-name="椭圆 211">
+<ellipse cx="522.09" cy="203.83" rx="9.5" ry="9.5" fill="#DE504E" stroke="none" stroke-width="1" />
+</g>
+</g>
+</g>
+</svg>

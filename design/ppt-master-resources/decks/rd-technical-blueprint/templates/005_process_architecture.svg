@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">流程架构说明</tspan>
+</text>
+</g>
+<g id="005_process_architecture-content" data-pptx-bounds="0 0 1280 720">
+<defs>
+<marker id="marrow1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow7" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow8" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow9" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow10" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow11" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow12" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow13" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#767171" />
+</marker>
+<marker id="marrow14" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#767171" />
+</marker>
+<marker id="marrow15" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#767171" />
+</marker>
+<marker id="marrow16" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow17" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow18" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+<marker id="marrow19" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" />
+</marker>
+</defs>
+<g id="shape-5" data-name="矩形 4">
+<rect x="42.64" y="102.21" width="170.17" height="352.77" fill="#E7E6E6" stroke-width="1.333" stroke="#E7E6E6" />
+<text x="127.73" y="129.42" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">流程总览</tspan>
+</text>
+</g>
+<g id="shape-6" data-name="矩形 5">
+<rect x="285.7" y="102.21" width="245.2" height="352.77" fill="#FFFFFF" fill-opacity="0.5" stroke-width="1" stroke="#D0CECE" />
+<text x="408.3" y="129.42" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">策略配置</tspan>
+</text>
+</g>
+<g id="shape-7" data-name="矩形 6">
+<rect x="610.15" y="102.21" width="234.8" height="352.77" fill="#FFFFFF" fill-opacity="0.5" stroke-width="1" stroke="#D0CECE" />
+<text x="727.55" y="129.42" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">结果反馈</tspan>
+</text>
+</g>
+<g id="shape-8" data-name="矩形 7">
+<rect x="914.32" y="102.21" width="234.8" height="352.77" fill="#FFFFFF" fill-opacity="0.5" stroke-width="1" stroke="#D0CECE" />
+<text x="1031.72" y="129.42" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">输入管理</tspan>
+</text>
+</g>
+<g id="shape-9" data-name="矩形 8">
+<rect x="42.64" y="470.3" width="1207.88" height="56.69" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="1240.92" y="503.32" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">需求录入</tspan>
+</text>
+</g>
+<g id="shape-10" data-name="矩形 9">
+<rect x="42.64" y="533.92" width="1207.88" height="56.69" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="1240.92" y="566.93" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">规则校验</tspan>
+</text>
+</g>
+<g id="shape-11" data-name="矩形 10">
+<rect x="42.64" y="597.53" width="1207.88" height="56.69" fill="#CCCCCC" fill-opacity="0.5" stroke="none" stroke-width="1" />
+<text x="1240.92" y="630.55" text-anchor="end" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#44546A" font-weight="bold">
+<tspan fill="#44546A" font-size="18.67" font-weight="bold">任务拆解</tspan>
+</text>
+</g>
+<g id="shape-12" data-name="矩形 11">
+<rect x="1189.01" y="179.9" width="61.51" height="56.69" fill="#E7E6E6" stroke="none" stroke-width="1" />
+<text x="1219.77" y="212.25" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-13" data-name="矩形 12">
+<rect x="1189.01" y="270.51" width="61.51" height="56.69" fill="#E7E6E6" stroke="none" stroke-width="1" />
+<text x="1219.77" y="302.85" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-14" data-name="矩形 13">
+<rect x="1189.01" y="361.11" width="61.51" height="56.69" fill="#E7E6E6" stroke="none" stroke-width="1" />
+<text x="1219.77" y="393.46" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">自动派发</tspan>
+</text>
+</g>
+<g id="shape-15" data-name="矩形 14">
+<rect x="62.39" y="606.98" width="196.54" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="160.66" y="629.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">过程跟踪</tspan>
+</text>
+</g>
+<g id="shape-16" data-name="矩形 15">
+<rect x="280.23" y="606.98" width="196.54" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="378.49" y="629.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">结果验收</tspan>
+</text>
+</g>
+<g id="shape-17" data-name="矩形 16">
+<rect x="498.06" y="606.98" width="196.54" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="596.32" y="629.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">异常处理</tspan>
+</text>
+</g>
+<g id="shape-18" data-name="矩形 17">
+<rect x="715.89" y="606.98" width="196.54" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="814.16" y="629.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">数据归档</tspan>
+</text>
+</g>
+<g id="shape-19" data-name="矩形 18">
+<rect x="933.72" y="606.98" width="196.54" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="1031.99" y="629.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">看板展示</tspan>
+</text>
+</g>
+<g id="shape-20" data-name="矩形 19">
+<rect x="79.1" y="542.98" width="205.64" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="181.92" y="565.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">复盘优化</tspan>
+</text>
+</g>
+<g id="shape-21" data-name="矩形 20">
+<rect x="327.56" y="542.98" width="128.53" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="391.82" y="565.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">客户反馈</tspan>
+</text>
+</g>
+<g id="shape-22" data-name="矩形 21">
+<rect x="466.96" y="542.98" width="128.5" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="531.21" y="565.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">运营分析</tspan>
+</text>
+</g>
+<g id="shape-23" data-name="矩形 22">
+<rect x="671.66" y="542.98" width="205.12" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="774.22" y="565.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">接口调用</tspan>
+</text>
+</g>
+<g id="shape-24" data-name="矩形 23">
+<rect x="939.97" y="542.98" width="205.88" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="1042.91" y="565.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">权限控制</tspan>
+</text>
+</g>
+<g id="shape-25" data-name="矩形 24">
+<rect x="57.67" y="454.96" width="9.72" height="135.65" fill="#D0CECE" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-26" data-name="矩形 25">
+<rect x="296.42" y="454.96" width="9.72" height="135.65" fill="#D0CECE" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-27" data-name="矩形 26">
+<rect x="622.87" y="454.96" width="9.72" height="135.65" fill="#D0CECE" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-28" data-name="矩形 27">
+<rect x="919.37" y="454.96" width="9.72" height="135.65" fill="#D0CECE" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-29" data-name="矩形 28">
+<rect x="57.67" y="146.93" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="171.71" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">客户数据</tspan>
+</text>
+</g>
+<g id="shape-30" data-name="矩形 29">
+<rect x="57.67" y="196.1" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="220.89" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">订单数据</tspan>
+</text>
+</g>
+<g id="shape-31" data-name="矩形 30">
+<rect x="57.67" y="245.28" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="270.07" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">运营数据</tspan>
+</text>
+</g>
+<g id="shape-32" data-name="矩形 31">
+<rect x="57.67" y="294.45" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="319.24" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">行为数据</tspan>
+</text>
+</g>
+<g id="shape-33" data-name="矩形 32">
+<rect x="57.67" y="343.63" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="368.42" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">指标数据</tspan>
+</text>
+</g>
+<g id="shape-34" data-name="矩形 33">
+<rect x="57.67" y="392.8" width="140.37" height="41.57" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="106.81" y="417.59" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">日志数据</tspan>
+</text>
+</g>
+<g id="shape-47" data-name="矩形 46">
+<rect x="79.1" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="128.6" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">日志留痕</tspan>
+</text>
+</g>
+<g id="shape-48" data-name="矩形 47">
+<rect x="185.73" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="235.23" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">服务监控</tspan>
+</text>
+</g>
+<g id="shape-49" data-name="圆柱体 48">
+<rect x="452.36" y="169.65" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="484.49" y="207.66" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">消息提醒</tspan>
+</text>
+</g>
+<g id="shape-50" data-name="圆柱体 49">
+<rect x="452.36" y="260.29" width="64.25" height="68.03" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="484.49" y="298.3" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">风险识别</tspan>
+</text>
+</g>
+<g id="shape-51" data-name="圆柱体 50">
+<rect x="452.36" y="350.93" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="484.49" y="388.94" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">需求录入</tspan>
+</text>
+</g>
+<g id="shape-52" data-name="圆柱体 51">
+<rect x="378.04" y="169.65" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="410.17" y="207.66" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">规则校验</tspan>
+</text>
+</g>
+<g id="shape-53" data-name="圆柱体 52">
+<rect x="378.04" y="260.29" width="64.25" height="68.03" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="410.17" y="298.3" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">任务拆解</tspan>
+</text>
+</g>
+<g id="shape-54" data-name="圆柱体 53">
+<rect x="378.04" y="350.93" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="410.17" y="388.94" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">自动派发</tspan>
+</text>
+</g>
+<g id="shape-55" data-name="圆柱体 54">
+<rect x="303.72" y="169.65" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="335.85" y="207.66" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">过程跟踪</tspan>
+</text>
+</g>
+<g id="shape-56" data-name="圆柱体 55">
+<rect x="303.72" y="260.29" width="64.25" height="68.03" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="335.85" y="298.3" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">结果验收</tspan>
+</text>
+</g>
+<g id="shape-57" data-name="圆柱体 56">
+<rect x="303.72" y="350.93" width="64.25" height="68.03" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="335.85" y="388.94" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">异常处理</tspan>
+</text>
+</g>
+<g id="shape-58" data-name="圆柱体 57">
+<rect x="627.98" y="153.09" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="179.77" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">数据归档</tspan>
+</text>
+</g>
+<g id="shape-59" data-name="圆柱体 58">
+<rect x="627.98" y="201.14" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="227.82" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">看板展示</tspan>
+</text>
+</g>
+<g id="shape-60" data-name="圆柱体 59">
+<rect x="733.16" y="153.09" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="179.77" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">复盘优化</tspan>
+</text>
+</g>
+<g id="shape-61" data-name="圆柱体 60">
+<rect x="733.16" y="201.14" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="227.82" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">客户反馈</tspan>
+</text>
+</g>
+<g id="shape-62" data-name="圆柱体 61">
+<rect x="627.98" y="249.19" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="275.87" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">运营分析</tspan>
+</text>
+</g>
+<g id="shape-63" data-name="圆柱体 62">
+<rect x="733.16" y="297.24" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="323.92" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">接口调用</tspan>
+</text>
+</g>
+<g id="shape-64" data-name="圆柱体 63">
+<rect x="733.16" y="249.19" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="275.87" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">权限控制</tspan>
+</text>
+</g>
+<g id="shape-65" data-name="圆柱体 64">
+<rect x="627.98" y="297.24" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="323.92" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">日志留痕</tspan>
+</text>
+</g>
+<g id="shape-66" data-name="圆柱体 65">
+<rect x="733.16" y="345.29" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="371.97" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">服务监控</tspan>
+</text>
+</g>
+<g id="shape-67" data-name="圆柱体 66">
+<rect x="733.16" y="393.35" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="778.52" y="420.02" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">消息提醒</tspan>
+</text>
+</g>
+<g id="shape-2" data-name="圆柱体 67">
+<rect x="627.98" y="345.29" width="90.71" height="45.35" fill="#666666" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="371.97" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">风险识别</tspan>
+</text>
+</g>
+<g id="shape-69" data-name="圆柱体 68">
+<rect x="627.98" y="393.35" width="90.71" height="45.35" fill="#8497B0" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="673.34" y="420.02" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="16">需求录入</tspan>
+</text>
+</g>
+<g id="shape-72" data-name="立方体 71">
+<rect x="933.45" y="186.3" width="196.54" height="48.67" fill="#666666" fill-opacity="0.8" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="1031.72" y="215.3" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="18.67">流程协同</tspan>
+<tspan fill="#FFFFFF" font-size="18.67">服务目录</tspan>
+</text>
+</g>
+<g id="shape-73" data-name="立方体 72">
+<rect x="933.45" y="276.9" width="196.54" height="48.67" fill="#666666" fill-opacity="0.8" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="1031.72" y="305.9" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="18.67">模型运营</tspan>
+<tspan fill="#FFFFFF" font-size="18.67">服务目录</tspan>
+</text>
+</g>
+<g id="shape-74" data-name="立方体 73">
+<rect x="933.45" y="367.5" width="196.54" height="48.67" fill="#666666" fill-opacity="0.8" stroke-width="0.667" stroke="#FFFFFF" />
+<text x="1031.72" y="396.5" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="18.67" fill="#FFFFFF">
+<tspan fill="#FFFFFF" font-size="18.67">指标治理</tspan>
+<tspan fill="#FFFFFF" font-size="18.67">服务目录</tspan>
+</text>
+</g>
+<g id="shape-76" data-name="直线箭头连接符 75">
+<line x1="196.52" y1="168.11" x2="285.7" y2="168.11" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-77" data-name="文本框 76">
+<rect x="196.8" y="145.01" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="163.41" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-95" data-name="直线箭头连接符 94">
+<line x1="196.52" y1="216.99" x2="285.7" y2="216.99" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-96" data-name="文本框 95">
+<rect x="196.8" y="193.88" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="212.28" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-98" data-name="直线箭头连接符 97">
+<line x1="196.52" y1="265.08" x2="285.7" y2="265.08" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-99" data-name="文本框 98">
+<rect x="196.8" y="241.97" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="260.37" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-101" data-name="直线箭头连接符 100">
+<line x1="196.52" y1="314.8" x2="285.7" y2="314.8" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-102" data-name="文本框 101">
+<rect x="196.8" y="291.69" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="310.09" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-104" data-name="直线箭头连接符 103">
+<line x1="196.52" y1="364.58" x2="285.7" y2="364.58" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-105" data-name="文本框 104">
+<rect x="196.8" y="341.47" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="359.87" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-107" data-name="直线箭头连接符 106">
+<line x1="196.52" y1="413.59" x2="285.7" y2="413.59" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-108" data-name="文本框 107">
+<rect x="196.8" y="390.48" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="238.46" y="408.88" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-110" data-name="直线箭头连接符 109" transform="translate(572.3 189.71) scale(1 -1) translate(-572.3 -189.71)">
+<rect x="516.61" y="175.77" width="111.37" height="27.89" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-111" data-name="文本框 110">
+<rect x="514.26" y="179.51" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="555.93" y="197.91" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-115" data-name="直线箭头连接符 114" transform="rotate(90 519.08 230.75) translate(519.08 230.75) scale(-1 -1) translate(-519.08 -230.75)">
+<rect x="512.15" y="121.84" width="13.86" height="217.82" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-116" data-name="文本框 115">
+<rect x="510.75" y="221.47" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="552.42" y="239.87" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-125" data-name="直线箭头连接符 109" transform="translate(572.3 283.09) scale(1 -1) translate(-572.3 -283.09)">
+<rect x="516.61" y="271.87" width="111.37" height="22.43" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-130" data-name="直线箭头连接符 109" transform="rotate(90 519.08 324.12) translate(519.08 324.12) scale(-1 -1) translate(-519.08 -324.12)">
+<rect x="514.88" y="215.21" width="8.4" height="217.82" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-145" data-name="文本框 144">
+<rect x="510.75" y="311.36" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="552.42" y="329.76" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-159" data-name="直线箭头连接符 109" transform="rotate(90 519.08 417.49) translate(519.08 417.49) scale(-1 -1) translate(-519.08 -417.49)">
+<rect x="517.61" y="308.58" width="2.94" height="217.82" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-160" data-name="文本框 159">
+<rect x="510.75" y="405.56" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="552.42" y="423.96" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-165" data-name="直线箭头连接符 109" transform="translate(572.3 376.46) scale(1 -1) translate(-572.3 -376.46)">
+<rect x="516.61" y="367.97" width="111.37" height="16.97" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-168" data-name="文本框 167">
+<rect x="510.75" y="361.98" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="552.42" y="380.38" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-169" data-name="直线箭头连接符 168" transform="translate(1159.5 208.26) scale(1 -1) translate(-1159.5 -208.26)">
+<line x1="1129.99" y1="208.25" x2="1189.01" y2="208.28" stroke-width="1.333" stroke="#767171" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-175" data-name="直线箭头连接符 174" transform="translate(1159.5 298.87) scale(1 -1) translate(-1159.5 -298.87)">
+<line x1="1129.99" y1="298.85" x2="1189.01" y2="298.88" stroke-width="1.333" stroke="#767171" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-179" data-name="直线箭头连接符 178" transform="translate(1159.5 389.47) scale(1 -1) translate(-1159.5 -389.47)">
+<line x1="1129.99" y1="389.46" x2="1189.01" y2="389.48" stroke-width="1.333" stroke="#767171" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-182" data-name="直线箭头连接符 109" transform="rotate(270 803.4 183.04) translate(803.4 183.04) scale(-1 1) translate(-803.4 -183.04)">
+<rect x="773.45" y="52.98" width="59.9" height="260.11" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-187" data-name="文本框 186">
+<rect x="827.94" y="146.53" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="869.61" y="164.93" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">处理记录</tspan>
+</text>
+</g>
+<g id="shape-189" data-name="直线箭头连接符 109" transform="rotate(270 803.4 282.06) translate(803.4 282.06) scale(-1 1) translate(-803.4 -282.06)">
+<rect x="781.87" y="152.01" width="43.06" height="260.11" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-194" data-name="直线箭头连接符 109" transform="translate(878.66 335.78) scale(1 -1) translate(-878.66 -335.78)">
+<rect x="823.87" y="303.59" width="109.58" height="64.38" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-198" data-name="直线箭头连接符 109" transform="translate(878.66 405.11) scale(1 -1) translate(-878.66 -405.11)">
+<rect x="823.87" y="394.19" width="109.58" height="21.83" stroke-width="1.333" stroke="#666666" stroke-dasharray="4 4" fill="#5B9BD5" />
+</g>
+<g id="shape-204" data-name="文本框 203">
+<rect x="827.94" y="392.8" width="83.33" height="20.92" fill="none" stroke="none" />
+<text x="869.61" y="411.2" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#000000">
+<tspan fill="#000000" font-size="16">待办任务</tspan>
+</text>
+</g>
+<g id="shape-206" data-name="矩形 205">
+<rect x="327.56" y="481.89" width="128.32" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="391.72" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">规则校验</tspan>
+</text>
+</g>
+<g id="shape-207" data-name="矩形 206">
+<rect x="466.75" y="481.89" width="128.32" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="530.9" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">任务拆解</tspan>
+</text>
+</g>
+<g id="shape-208" data-name="矩形 207">
+<rect x="671.81" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="721.31" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">自动派发</tspan>
+</text>
+</g>
+<g id="shape-209" data-name="矩形 208">
+<rect x="778.44" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="827.94" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">过程跟踪</tspan>
+</text>
+</g>
+<g id="shape-210" data-name="矩形 209">
+<rect x="939.97" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="989.47" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">结果验收</tspan>
+</text>
+</g>
+<g id="shape-211" data-name="矩形 210">
+<rect x="1046.6" y="481.89" width="99.01" height="37.8" fill="#FFFFFF" stroke="none" stroke-width="1" />
+<text x="1096.1" y="504.79" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, sans-serif" font-size="16" fill="#44546A">
+<tspan fill="#44546A" font-size="16">异常处理</tspan>
+</text>
+</g>
+<g id="shape-120" data-name="图片 119">
+<image href="../images/image43.png" x="72.87" y="156.07" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+<g id="shape-170" data-name="图片 169">
+<image href="../images/image93.png" x="73.73" y="250.2" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+<g id="shape-92" data-name="图片 91">
+<image href="../images/image15.png" x="73.73" y="199.67" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+<g id="shape-3" data-name="图片 2">
+<image href="../images/image68.png" x="73.33" y="350.33" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+<g id="shape-4" data-name="图片 3">
+<image href="../images/image83.png" x="73.73" y="399.53" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+<g id="shape-149" data-name="图片 148">
+<image href="../images/image72.png" x="73.73" y="308.2" width="27.93" height="28" preserveAspectRatio="none" />
+</g>
+</g>
+</svg>

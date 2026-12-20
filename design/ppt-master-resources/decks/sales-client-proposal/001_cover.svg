@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1280" height="720" viewBox="0 0 1280 720"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="layout-shape-25" data-name="图片 24">
+<image href="qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5"/>
+</g>
+<g id="layout-shape-13" data-name="图片 12">
+<image href="qyf_cover_wave.png" x="0.07" y="38.2" width="1280" height="687.2" preserveAspectRatio="none"/>
+</g>
+<g id="layout-shape-14" data-name="图片 13">
+<image href="qyf_cover_ring.png" x="0.07" y="237" width="416" height="416" preserveAspectRatio="none" opacity="0.3"/>
+</g>
+<g id="layout-shape-22" data-name="圆角矩形 21">
+<rect x="0.07" y="187.52" width="8" height="56.69" rx="0" ry="0" fill="#C00000" stroke="none" stroke-width="1"/>
+</g>
+<g id="layout-shape-27" data-name="标题 3">
+<rect x="112.53" y="653" width="880.33" height="44.73" fill="none"/>
+<text x="122.13" y="680.03" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mj-cs, sans-serif" font-size="13.33" fill="#A6A6A6"><tspan fill="#A6A6A6" font-size="13.33">* </tspan><tspan fill="#A6A6A6" font-size="13.33">本材料中所有资料内容均为内部保密资料，请勿外发及截图</tspan></text>
+</g>
+<g id="layout-shape-28" data-name="组合 27">
+<g id="layout-shape-29" data-name="圆角矩形 28" transform="translate(1178.6 494.13) scale(-1 1) translate(-1178.6 -494.13)">
+<rect x="1177.67" y="456.33" width="1.87" height="75.6" rx="0" ry="0" fill="#C00000" stroke="none" stroke-width="1"/>
+</g>
+<g id="layout-shape-30" data-name="圆角矩形 29" transform="translate(1139.87 531) scale(-1 1) translate(-1139.87 -531)">
+<rect x="1102.07" y="530.07" width="75.6" height="1.87" rx="0" ry="0" fill="#C00000" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<g id="layout-shape-31" data-name="图片 30" transform="rotate(7 1078.37 375.63) translate(1078.37 375.63) scale(-1 1) translate(-1078.37 -375.63)">
+<image href="qyf_cover_tower.png" x="1000.93" y="278" width="154.87" height="195.27" preserveAspectRatio="none"/>
+</g>
+<g id="layout-shape-2" data-name="图片 1">
+<image href="qyf_logo_compact.png" x="1063.86" y="653.4" width="115.68" height="31.37" preserveAspectRatio="none"/>
+</g>
+<g id="layout-shape-5" data-name="图片 4">
+<image href="image6.png" x="-375.67" y="-142.53" width="365.53" height="862.53" preserveAspectRatio="none"/>
+</g>
+<g id="layout-shape-6" data-name="图片 5">
+<image href="image7.png" x="1300.8" y="0" width="1265.47" height="720" preserveAspectRatio="none"/>
+</g>
+<g id="shape-15" data-name="标题 14" data-ph-type="title">
+<rect x="112.53" y="171.67" width="1066.53" height="88.53" fill="none"/>
+<text x="120.53" y="230.63" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="42" fill="#C00000" font-weight="bold"><tspan fill="#C00000" font-size="42" font-weight="bold">客户方案模板</tspan></text>
+</g>
+<g id="shape-16" data-name="文本占位符 15" data-ph-type="body">
+<rect x="112.53" y="260.2" width="1066.53" height="61.07" fill="none"/>
+<text x="120.53" y="297.74" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="20" fill="#44546A"><tspan fill="#44546A" font-size="20">价值主张与落地方案</tspan></text>
+</g></svg>

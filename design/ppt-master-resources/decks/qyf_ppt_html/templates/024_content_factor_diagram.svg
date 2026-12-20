@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="qyf_content_master" data-pptx-master-name="QYF 2.0 Content" data-pptx-layout="content" data-pptx-layout-name="Content"><rect id="qyf-content-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-bg" href="../images/qyf_bg.png" x="0.07" y="0" width="1279.87" height="720" preserveAspectRatio="none" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-bg-softener" x="0" y="0" width="1280" height="720" fill="#FFFFFF" opacity="0.5" data-pptx-layer="master" data-pptx-editable="false" />
+<image id="qyf-master-logo" href="../images/qyf_logo_compact.png" x="1140.19" y="670.16" width="115.68" height="31.37" preserveAspectRatio="none" data-pptx-layer="master" data-pptx-editable="false" />
+<rect id="qyf-master-redbar" x="0.07" y="16.53" width="8" height="37.67" fill="#C00000" stroke="none" stroke-width="1" data-pptx-layer="layout" data-pptx-editable="false" />
+<g id="qyf-master-title" data-pptx-placeholder="title" data-pptx-bounds="17.2 7.67 1231.67 55.33">
+<text x="17.2" y="44.7" text-anchor="start" xml:space="preserve" font-family="&quot;微软雅黑&quot;, &quot;Microsoft YaHei&quot;, Arial, sans-serif" font-size="26.67" fill="#C00000" font-weight="bold" id="qyf-master-title-carrier" data-pptx-carrier="true">
+<tspan fill="#C00000" font-size="26.67" font-weight="bold">要素图</tspan>
+</text>
+</g>
+<g id="024_content_factor_diagram-content" data-pptx-bounds="0 0 1280 720">
+<defs>
+<linearGradient id="ggrad1" x1="0.4426" y1="1.0465" x2="0.5574" y2="-0.0465">
+<stop offset="0" stop-color="#D9D9D9" />
+<stop offset="1" stop-color="#FFFFFF" />
+</linearGradient>
+<linearGradient id="ggrad2" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx1" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad3" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx2" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad4" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx3" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad5" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx4" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="ggrad6" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#C00000" />
+<stop offset="1" stop-color="#DE504E" />
+</linearGradient>
+<filter id="fx5" x="-25%" y="-25%" width="150%" height="150%">
+<feDropShadow dx="0.16" dy="9.33" stdDeviation="15.33" flood-color="#000000" flood-opacity="0.3" />
+</filter>
+<linearGradient id="txtgrad7" x1="0.5" y1="0" x2="0.5" y2="1">
+<stop offset="1" stop-color="#F2F2F2" />
+<stop offset="1" stop-color="#000000" />
+</linearGradient>
+</defs>
+<g id="shape-101" data-name="椭圆 100" transform="rotate(347.09 650.33 332.94)">
+<ellipse cx="650.33" cy="332.94" rx="285.3" ry="83.16" fill="url(#ggrad1)" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-102" data-name="椭圆 101" transform="rotate(347.09 650.33 332.94)">
+<ellipse cx="650.33" cy="332.94" rx="523.98" ry="152.73" fill="none" stroke-width="1.667" stroke="#FFFFFF" />
+</g>
+<g id="shape-103" data-name="弧形 4" transform="rotate(347.09 650.33 332.94)">
+<path d="M 590.58 436.38 A 359.88 104.9 0 0 1 618.45 228.45" fill="none" stroke-width="1.667" stroke="#FFFFFF" />
+</g>
+<g id="shape-104" data-name="弧形 7" transform="rotate(347.09 661.6 327.4)">
+<path d="M 475.24 417.14 A 359.88 104.9 0 1 1 855.1 238.96" fill="none" stroke-width="1.667" stroke="#FBE5D6" stroke-opacity="0.2955" />
+</g>
+<g id="shape-105" data-name="椭圆 104">
+<ellipse cx="343.42" cy="383.26" rx="3.33" ry="3.33" fill="#D25800" fill-opacity="0.53" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-106" data-name="椭圆 105">
+<ellipse cx="551.43" cy="452.05" rx="3.89" ry="3.89" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-107" data-name="椭圆 106">
+<ellipse cx="925.27" cy="342.23" rx="2.87" ry="2.87" fill="#C00000" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-108" data-name="椭圆 107">
+<circle cx="169.46" cy="497.03" fill="url(#ggrad2)" stroke-width="1" stroke="none" filter="url(#fx1)" r="41.11" />
+</g>
+<g id="shape-109" data-name="椭圆 108">
+<circle cx="430.56" cy="523.24" fill="url(#ggrad3)" stroke-width="1" stroke="none" filter="url(#fx2)" r="41.11" />
+</g>
+<g id="shape-110" data-name="椭圆 109">
+<circle cx="667.47" cy="489.22" fill="url(#ggrad4)" stroke-width="1" stroke="none" filter="url(#fx3)" r="41.11" />
+</g>
+<g id="shape-111" data-name="椭圆 110">
+<circle cx="874.16" cy="427.44" fill="url(#ggrad5)" stroke-width="1" stroke="none" filter="url(#fx4)" r="41.11" />
+</g>
+<g id="shape-112" data-name="椭圆 111">
+<circle cx="1095.2" cy="315.79" fill="url(#ggrad6)" stroke-width="1" stroke="none" filter="url(#fx5)" r="41.11" />
+</g>
+<g id="shape-113" data-name="弧形 47" transform="rotate(347.09 650.33 332.94)">
+<path d="M 451.82 405.74 A 319.06 93 0 0 1 821.88 254.53" fill="none" stroke-width="1.667" stroke="#FBE5D6" stroke-opacity="0.6355" />
+</g>
+<g id="shape-114" data-name="弧形 48" transform="rotate(347.09 650.33 332.94)">
+<path d="M 438.04 402.46 A 319.29 93.07 0 0 1 347.67 362.58" fill="none" stroke-width="1" stroke="#D25800" />
+</g>
+<g id="shape-115" data-name="椭圆 114">
+<ellipse cx="768.2" cy="395.81" rx="3.33" ry="3.33" fill="#C00000" fill-opacity="0.58" stroke="none" stroke-width="1" />
+</g>
+<g id="shape-116" data-name="文本框 115">
+<rect x="581.37" y="161.02" width="108.2" height="203.47" fill="none" />
+<text x="635.47" y="301.82" text-anchor="middle" xml:space="preserve" font-family="&quot;Arial Bold&quot;, &quot;OPPOSans B&quot;, sans-serif" font-size="160" fill="url(#txtgrad7)" font-weight="bold">
+<tspan fill="url(#txtgrad7)" font-size="160" font-weight="bold">5</tspan>
+</text>
+</g>
+<g id="shape-117" data-name="文本框 116">
+<rect x="523.73" y="274.68" width="232.53" height="61.27" fill="none" />
+<text x="640" y="315.75" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="42.67" fill="#000000" font-weight="bold">
+<tspan fill="#000000" font-size="42.67" font-weight="bold">五个一体化</tspan>
+</text>
+</g>
+<g id="shape-118" data-name="图片 190">
+<image href="../images/image289.png" x="147.27" y="474.79" width="44.47" height="44.47" preserveAspectRatio="none" />
+</g>
+<g id="shape-119" data-name="图片 53">
+<image href="../images/image289.png" x="408.33" y="500.99" width="44.47" height="44.47" preserveAspectRatio="none" />
+</g>
+<g id="shape-120" data-name="图片 54">
+<image href="../images/image289.png" x="645.27" y="465.59" width="44.47" height="44.47" preserveAspectRatio="none" />
+</g>
+<g id="shape-121" data-name="图片 56">
+<image href="../images/image289.png" x="851.93" y="405.19" width="44.47" height="44.47" preserveAspectRatio="none" />
+</g>
+<g id="shape-122" data-name="图片 57">
+<image href="../images/image289.png" x="1074.33" y="294.26" width="44.47" height="44.47" preserveAspectRatio="none" />
+</g>
+<g id="shape-123" data-name="文本框 122">
+<rect x="79.55" y="552.35" width="175.39" height="41.64" fill="none" />
+<text x="167.24" y="585.55" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="24" fill="#44546A">
+<tspan fill="#44546A" font-size="24">目标一体化</tspan>
+</text>
+</g>
+<g id="shape-124" data-name="文本框 123">
+<rect x="339.28" y="577.42" width="179.94" height="41.64" fill="none" />
+<text x="429.25" y="610.62" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="24" fill="#44546A">
+<tspan fill="#44546A" font-size="24">流程一体化</tspan>
+</text>
+</g>
+<g id="shape-125" data-name="文本框 124">
+<rect x="574.86" y="552.35" width="182.93" height="44.47" fill="none" />
+<text x="666.33" y="585.55" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="24" fill="#44546A">
+<tspan fill="#44546A" font-size="24">数据一体化</tspan>
+</text>
+</g>
+<g id="shape-126" data-name="文本框 125">
+<rect x="780.37" y="488.48" width="195.24" height="41.64" fill="none" />
+<text x="877.99" y="521.68" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="24" fill="#44546A">
+<tspan fill="#44546A" font-size="24">系统一体化</tspan>
+</text>
+</g>
+<g id="shape-127" data-name="文本框 126">
+<rect x="1002.65" y="377.55" width="196.62" height="41.64" fill="none" />
+<text x="1100.97" y="410.75" text-anchor="middle" xml:space="preserve" font-family="&quot;微软雅黑&quot;, +mn-cs, sans-serif" font-size="24" fill="#44546A">
+<tspan fill="#44546A" font-size="24">运营一体化</tspan>
+</text>
+</g>
+</g>
+</svg>

@@ -21,3 +21,4 @@ independent-tools/branch-manager/tools/pr-watch.token
 *.db-journal
 *.db-shm
 *.db-wal
+.env

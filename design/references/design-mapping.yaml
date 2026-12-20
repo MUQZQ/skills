@@ -1,4 +1,4 @@
-version: "1.1"
+version: "1.2"
 authority_scope: domain_intent_routing
 registry_source: ../../skill-domain-mapping.yaml
 domain: design
@@ -59,6 +59,18 @@ routes:
     resolution: platform_skill_registry
     keywords: [交互式可视化, 模拟器, 图表工具, 可视化讲解]
 
+  motion_showreel:
+    artifacts: [motion_video, product_animation, animated_typography, logo_reel, slide_content_adaptation]
+    stages: [design, implementation, export]
+    primary_skill: motion-showreel
+    keywords: [动效视频, 动画作品集, UI 动效, 产品宣传短片, 动态排版, Logo 片头, PPT 改编短片, 代码动画]
+
+  ppt_master:
+    artifacts: [editable_pptx, presentation_template, filled_pptx, enhanced_pptx, qyf_executive_slides, native_slideshow_video]
+    stages: [design, implementation, revision, export]
+    primary_skill: ppt-master
+    keywords: [PPT Master, ppt-master, 可编辑 PPT, 制作 PPT 模板, 填充 PPT 模板, 增强 PPT, QYF 管理层汇报, PPT 原生放映导出, PPT 加旁白]
+
   presentation:
     artifacts: [slides, ppt, pptx, presentation]
     stages: [design, implementation, revision]
@@ -101,6 +113,15 @@ conflict_rules:
     when: 同时包含系统问题定义与视觉产物
     route_to: method-router
     exception: 视觉产物目标和系统决策已经明确时继续 design
+  presentation_and_motion:
+    when: 制作独立代码动画或将 PPT 内容改编为新分镜的短片
+    primary_skill: motion-showreel
+    exception: 保留原放映效果导出视频、为 PPT 增加旁白或转场时选 ppt-master。只说 PPT 转视频且意图不明时，仅确认保留放映还是重新编排
+    handoff: 同时需要文稿和独立短片时，先完成被依赖的产物，交接已确认版本，再由对应主 Skill 完成另一项。已有可用输入直接复用
+  presentation_template_and_generation:
+    when: 明确要求可编辑 PPTX、制作或填充模板、原生增强、QYF 管理层汇报页或保留放映效果的 PPT 视频导出
+    primary_skill: ppt-master
+    exception: 未指定上述要求的通用演示文稿交 presentations:Presentations。用户点名的 Skill 优先
   project_rule_conflict:
     when: 项目规范与领域映射冲突
     action: 项目规范优先并记录覆盖原因

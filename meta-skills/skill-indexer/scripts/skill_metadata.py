@@ -35,24 +35,49 @@ def description(path):
     return ""
 
 
+def _route_discovery_terms(source):
+    """读取域映射声明的发现词，不把专业路由规则当成检索指令。"""
+    text = source.read_text(encoding="utf-8")
+    if text.lstrip().startswith("{"):
+        return {
+            name: item.get("intent", [])
+            for name, item in json.loads(text)["routes"].items()
+        }
+
+    # 只识别 primary_skill/keywords 的轻量行式结构；复杂 YAML 仍由领域入口解释。
+    terms_by_skill = {}
+    primary = None
+    for line in text.splitlines():
+        match = re.fullmatch(r"    primary_skill: (.+)", line)
+        if match:
+            primary = match.group(1).strip().strip("'\"")
+            terms_by_skill.setdefault(primary, [])
+        elif primary:
+            match = re.fullmatch(r"    keywords: \[(.*)\]", line)
+            if match:
+                terms_by_skill[primary].extend(
+                    part.strip().strip("'\"")
+                    for part in match.group(1).split(",")
+                    if part.strip()
+                )
+            elif line.strip() and not line.startswith("    "):
+                primary = None
+    return terms_by_skill
+
+
 def candidates():
     for domain, config in load_registry(ROOT / REGISTRY_NAME)["domains"].items():
         yield (
             domain,
             " ".join([domain, config["display_name"], *config.get("intents", [])]),
         )
-        routes = {}
-        source = ROOT / config["routing_source"]
-        if source.suffix == ".yaml":
-            text = source.read_text(encoding="utf-8")
-            if text.lstrip().startswith("{"):
-                routes = json.loads(text)["routes"]
+        discovery_terms = _route_discovery_terms(ROOT / config["routing_source"])
         for name, item in config["skills"].items():
             path = f"{domain}/{name}"
             words = [
                 name,
                 *item.get("aliases", []),
-                *routes.get(name, {}).get("intent", []),
+                *discovery_terms.get(name, []),
                 description(ROOT / path / "SKILL.md"),
             ]
             yield path, " ".join(words).strip()
