@@ -41,6 +41,13 @@
       "迭代与月度负载"
     ]
   },
+  "bug-repair-ledger": {
+    "aliases": [
+      "Bug 修复台账",
+      "BUG 修复状态门禁",
+      "缺陷修复证据对账"
+    ]
+  },
   "qedasdd-native": {
     "aliases": [
       "QEDASDD 原生包",
