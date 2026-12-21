@@ -7,6 +7,10 @@ description: 在 LocalApp 的 QEDA Req 中查询个人待办、需求、缺陷�
 
 使用 Node.js 22.12+，从本技能目录执行 `node scripts/req.mjs`。即使业务仓库没有任何管理脚本也可以使用。下文省略此前缀。
 
+## 复核参考
+
+- `references/bug-repair-checklist.md` 补充复核和报告分类清单，状态回写读取。
+
 ## 接入和定位
 
 - 首次运行 `check-access`，首次需本人确认 QEDA Req 独立设备授权，后续复用并自动续期。若使用内置浏览器，加 `--no-browser`，将短时 verificationUrl 交给本人打开确认，命令会自动等待接回。登录失败不要改用他人凭据。不要打印或索取密钥。已有显式 QEDAWORK_API_KEY 时优先用该身份。使用 `login-status` 核对设备，`logout` 会仅撤销当前 QEDA Req 设备授权（管理页 https://qedai.df2cloud.com/auth/req-devices），仅按明确请求执行。

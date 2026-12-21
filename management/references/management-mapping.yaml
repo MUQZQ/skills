@@ -53,11 +53,20 @@
       "intent": [
         "QEDA Req 项目协作与个人待办",
         "RR、IR、US 与 BUG 的查询、登记和流转",
-        "开始修复指定 Req BUG、跟进关联 PR、合入后送复测及历史 BUG 补送复测",
+        "QEDA Req 平台中的 BUG 查询、登记和状态写入",
         "需求拆分、人员分派与工作量登记",
         "迭代计划、月度负载与研发接续"
       ],
       "skill_name": "qeda-req"
+    },
+    "bug-repair-ledger": {
+      "intent": [
+        "Bug 修复台账和逐单状态门禁",
+        "根因、PR、CI、测试和复测证据对账",
+        "多 BUG 公共 PR 的逐单覆盖判断",
+        "历史 BUG 补送复测的范围核对"
+      ],
+      "skill_name": "bug-repair-ledger"
     },
     "qedasdd-native": {
       "intent": [

@@ -30,7 +30,7 @@ ccs 是可供多个 Agent 客户端共享的 Skill 权威仓库。Agent 从通�
 <!-- END GENERATED registry_view:domains -->
 
 <!-- BEGIN GENERATED registry_view:counts：由 meta-skills/skill-registry/scripts/registry_view.py 生成，请勿手工编辑 -->
-当前根注册表包含 10 个领域、105 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
+当前根注册表包含 10 个领域、106 个注册 Skill；其中 `method-router` 注册 53 个方法论 Skill，按 10 个功能块组织。
 
 <!-- END GENERATED registry_view:counts -->
 
