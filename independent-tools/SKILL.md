@@ -1,6 +1,6 @@
 ---
 name: independent-tools
-description: 独立工具域统一入口。用于识别并路由边界清晰的专业工具任务，包括媒体转换、Git 分支、浏览器端到端测试、U 盘 Git 同步、环境管理、QEDAgent 实例管理与发布测试报告、OBS 窗口录制与录屏剪辑、Excel 发布测试报告、功能清单生成传统测试用例与脑图、QEDAI 报销登记与本地台账、Magpie 模型路由和 ZCode 套餐切换。只选择一个主工具，不承担跨域编排。
+description: 独立工具域统一入口。用于识别并路由边界清晰的专业工具任务，包括媒体转换、Git 分支、浏览器端到端测试、U 盘 Git 同步、环境管理、QEDAgent 实例管理与发布测试报告、OBS 窗口录制与录屏剪辑、Excel 发布测试报告、功能清单生成传统测试用例与脑图、QEDAI 报销登记与本地台账、功能级 Token 消耗分析、Magpie 模型路由和 ZCode 套餐切换。只选择一个主工具，不承担跨域编排。
 ---
 
 # 独立工具域
@@ -27,6 +27,7 @@ QEDA 体系内工具按交付链路分组；具体边界与前置条件以各叶
 
 | 分组 | Skill | 何时选它 |
 |------|-------|---------|
+| 功能成本 | `feature-token-audit` | 从实付和会话核对功能用量，定位重试和无关上下文 |
 | 测试用例与报告 | `qeda-feature-test-cases`、`release-test-report` | 出包前从功能清单产用例基线用前者；发布测试阶段回填实测出报告用后者 |
 | 浏览器与检视 | `playwright-testing`、`prhelp-review-to-guide` | ParamCompare 浏览器端到端测试用前者；从 PrHelp 提取检视记录与指导用后者 |
 | 实例管理 | `qedagent-instance-manager` | 通过 QEDAgent Manager 启动、查看、切换或关闭实例 |

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -405,4 +405,63 @@ test('test_隔离浏览器自动登录', { skip }, async (t) => {
       assert.deepEqual(events().slice(count).map(({ body }) => body.params), [{ account: expected, action: 'login' }])
     })
   }
+})
+
+const cli = fileURLToPath(new URL('./login.mjs', import.meta.url))
+
+// 每个用例都在独立进程内替换网络接口，不连接浏览器或业务站点。
+function run(args, pages = [], status = 200) {
+  const fixture = `
+    globalThis.fetch = async (url) => {
+      if (String(url) !== 'http://127.0.0.1:9222/json/list') throw new Error('意外请求')
+      return Response.json(${JSON.stringify(pages)}, { status: ${status} })
+    }
+    globalThis.WebSocket = class { constructor() { throw new Error('不应连接页签') } }
+  `
+  const preload = 'data:text/javascript,' + encodeURIComponent(fixture)
+  const result = spawnSync(process.execPath, ['--import', preload, cli, ...args], {
+    encoding: 'utf8', timeout: 10000,
+  })
+  assert.ifError(result.error)
+  return { code: result.status, out: result.stdout.trim(), err: result.stderr.trim() }
+}
+
+test('未识别的子命令返回用法错误', () => {
+  const result = run(['unknown'])
+  assert.equal(result.code, 2)
+  assert.match(result.err, /^子命令应为：.*check/)
+})
+
+test('拒绝非本机和非 HTTP 调试地址', () => {
+  for (const url of ['http://example.invalid', 'https://localhost:9222']) {
+    assert.deepEqual(run(['check', '--cdp', url]), {
+      code: 1, out: '', err: 'ERROR CDP 必须是本机 HTTP 调试地址',
+    })
+  }
+})
+
+test('调试端口返回错误时不误报为页面不存在', () => {
+  assert.deepEqual(run(['check'], [], 503), { code: 1, out: '', err: 'ERROR CDP 返回 503' })
+})
+
+const page = {
+  id: 'a', type: 'page', url: site + '/',
+  webSocketDebuggerUrl: 'ws://127.0.0.1:9222/mock',
+}
+const empty = { code: 0, out: 'NO_SCHEMATIC_PAGE', err: '' }
+
+test('只接受匹配类型、来源、调试端口和目标 ID 的页面', () => {
+  assert.deepEqual(run(['check'], [
+    { ...page, type: 'worker' },
+    { ...page, url: 'https://example.invalid/' },
+    { ...page, webSocketDebuggerUrl: 'ws://127.0.0.1:9999/mock' },
+    { ...page, url: 'invalid' },
+  ]), empty)
+  assert.deepEqual(run(['check', '--target', 'other'], [page]), empty)
+})
+
+test('独立页面和内嵌页同时匹配时拒绝代选', () => {
+  assert.deepEqual(run(['check'], [page, { ...page, id: 'b', type: 'webview' }]), {
+    code: 1, out: '', err: 'ERROR 存在多个方枢页签，请用 --target 指定调试目标 ID',
+  })
 })

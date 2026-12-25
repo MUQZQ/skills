@@ -74,13 +74,14 @@
     },
     "independent-tools": {
       "display_name": "独立工具",
-      "responsibility": "边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、Magpie 模型路由、QEDAgent 发布测试报告与实例管理）、ZCode 套餐切换",
+      "responsibility": "边界清晰的专业工具能力路由（媒体转换、Git 分支、浏览器测试、U 盘同步、环境管理、QEDAI 报销登记与本地台账、功能级 Token 消耗分析、Magpie 模型路由、QEDAgent 发布测试报告与实例管理）、ZCode 套餐切换",
       "intents": [
         "专业单用途工具",
         "媒体转换",
         "环境管理",
         "QEDAI 订阅费用报销登记",
         "本地报销台账与图片哈希查重",
+        "功能级 Token 消耗分析与费用归因",
         "Magpie 模型路由与分组",
         "Excel 发布测试报告与正式包冒烟",
         "从功能清单生成传统测试用例与功能脑图",

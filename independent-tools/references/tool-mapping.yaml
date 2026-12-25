@@ -29,6 +29,14 @@
       ],
       "skill_name": "dev-10-ssh"
     },
+    "feature-token-audit": {
+      "intent": [
+        "分析功能的 Token 消耗和单次调用费用",
+        "核对账单、网关与会话，查重复提取和失败重试",
+        "检查无用工具或 Skill 上下文及版本成本变化"
+      ],
+      "skill_name": "feature-token-audit"
+    },
     "magpie-model-routing": {
       "intent": [
         "Magpie 模型路由与主组轻量组配置",

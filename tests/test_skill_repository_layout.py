@@ -893,6 +893,27 @@ class SkillRepositoryLayoutContractTest(unittest.TestCase):
                 self.assertIsInstance(boundary, str)
                 self.assertTrue(boundary.strip())
 
+    def test_creator_scenario_guides_are_reachable_from_the_entry(self) -> None:
+        creator = ROOT / "meta-skills" / "skill-creator"
+        entry = (creator / "SKILL.md").read_text(encoding="utf-8")
+        self.assertRegex(entry, r"(?s)^---\n.+?\n---\n")
+        guides = {
+            "workflow-template.md": "工程化工作流",
+            "evaluation.md": "迭代循环",
+            "system-evaluation.md": "体系级任务验收",
+            "description-optimization.md": "生成触发",
+        }
+        links = set(re.findall(r"\]\(references/([^/)]+\.md)\)", entry))
+        for name, heading in guides.items():
+            with self.subTest(guide=name):
+                self.assertIn(name, links)
+                body = (creator / "references" / name).read_text(encoding="utf-8")
+                self.assertIn(heading, body)
+                self.assertNotIn(heading, entry)
+        self.assertNotIn(
+            "meta-skills/skill-creator", load_registry_view().LEAF_BUDGET_EXEMPT
+        )
+
     def test_registry_and_skill_body_stay_within_context_budget(self) -> None:
         """上下文体积预算防回弹：注册表、领域入口与叶子正文不得超过约定上限。"""
         import importlib.util

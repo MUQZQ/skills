@@ -27,6 +27,13 @@
       "开发机连接"
     ]
   },
+  "feature-token-audit": {
+    "aliases": [
+      "功能消耗Token分析",
+      "模型费用归因",
+      "上下文浪费排查"
+    ]
+  },
   "magpie-model-routing": {
     "aliases": [
       "检查",

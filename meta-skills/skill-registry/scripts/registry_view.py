@@ -52,7 +52,6 @@ LEAF_BUDGET_EXEMPT = {
     "independent-tools/playwright-testing",
     "management/disk-space-manager",
     "meta-skills/agents-sync",
-    "meta-skills/skill-creator",
     "method-router/pdca-tuning",
     "orchestration/auto-code-generator",
 }
