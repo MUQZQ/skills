@@ -113,6 +113,22 @@ python meta-skills/skill-registry/scripts/search_skills.py "同步skills" --offl
 注册表映射到客户端的 skills 根目录。一级领域使用目录 Junction，具体 Skill 通过父域目录树发现。
 客户端路径、修复和冲突处理以该 Skill 为准。
 
+### Windows 一键部署 CodexHost 协作组
+
+先在目标机安装 CPython 3.12+、CodexHost 及需要的客户端，启动 Host。把本仓库克隆或快进到
+`~/.cc-switch/skills`，双击 `meta-skills/agents-sync/setup-codexhost.cmd`（保留既有角色），或在仓库根目录执行下面一行严格检查冲突。CLI 不在 PATH 或默认安装目录时，先将
+`$env:CODEXHOST_CLI_PATH` 设为可信的 `codexhost.exe` 完整路径。
+
+```powershell
+python meta-skills/agents-sync/scripts/setup_codexhost.py --apply --inspect
+```
+
+- 省略 `--apply` 只预览。脚本按注册表为 Codex、Claude Code、Pi、ZCode 创建指令、注册表入口和领域 Junction，缺少的客户端目录也会建立。文件符号链接受限时尝试硬链接，跨卷时使用静态副本。静态副本或源文件被替换的硬链接需重新核对。
+- 在 `CODEXHOST_DATA_DIR`（默认 `~/.codexhost`）的 `roles` 下安装总控、实现、审查、研究、CCS 治理、白手套的通用模板。模板引用 CCS 协作规范，各角色默认模型和推理档位见脚本 `ROLES`，已有角色可保留旧设置。无需导出本机会话、凭据、权限或项目记忆。
+- 同名不同内容默认在写入前停止。加 `--keep-roles` 可保留已有角色及其自定义指令，仅补缺失角色。其他冲突需先核对并自行备份移开。中途失败可重跑。回退时只移除本次输出的新增文件和链接，保留链接目标。
+- `--inspect` 在预览或安装后检查 Host 模型与推理档位。退出码 2 表示参数错误或清单未匹配，后者请在 Host 调整对应角色后用 `--keep-roles --inspect` 复查。脚本不自动换模型。文件校验和清单匹配均不能证明模型实际调用成功。
+- 在 Host 界面新建或打开群，选择上述六个角色，指定总控为群主，先派一次只读任务验证回执。当前 CLI 不支持建群和添加成员。脚本不会替换席位或覆盖群记忆。
+
 ## 提交前检查
 
 本仓库是权威 Skill 源。提交前运行
